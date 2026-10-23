@@ -462,6 +462,31 @@ html.intro .c-cta{opacity:0;translate:0 16px}.mo .c-cta{transition:opacity .8s v
 @media(min-width:1024px){.cart4 .c-pal-s{display:flex!important;width:40px!important;height:2px!important;margin:16px 0 0!important;gap:2px}.cart4 .c-pal-s i{box-shadow:none!important}.cart4 .c-pal-s+.c-l{margin-top:8px!important}}
 /* Le numéro reste toujours au-dessus des cartes, sur ordinateur comme sur mobile */
 .counter{z-index:1000!important}
+/* Page projet v2 (24 oct.) */
+.pjt h1{color:var(--pc,#111)}
+.pl .zb:focus{position:static;width:auto;height:auto;clip:auto;margin-top:8px}
+@media(min-width:1024px){
+ .pjt{position:fixed;right:20px;bottom:14px;z-index:40;pointer-events:none;text-align:right;max-width:62vw;transition:opacity .6s var(--e),transform .8s var(--e)}
+ .pjt h1{color:var(--pc,#111)!important;font-size:clamp(64px,8.6vw,150px)!important;line-height:.86!important;margin:0!important;letter-spacing:-.03em!important}
+ .pjt .state{font-size:12px;color:rgba(0,0,0,.62);margin:8px 0 0}
+ .pjt.gone{opacity:0;transform:translateY(24px)}
+ .pjm{display:block!important;position:fixed!important;right:20px;top:50%;transform:translateY(-50%);width:46px!important;height:min(62vh,560px);max-height:none!important;overflow:hidden!important}
+ .pjs2{display:grid;gap:6px;will-change:transform}
+ .pjm button{width:46px!important;padding:0!important;opacity:.45!important;transition:opacity .4s var(--e)!important}
+ .pjm button[aria-current="true"],.pjm button:hover{opacity:1!important}
+ .pjm button i{outline:none!important}
+ .pjm .pja{position:absolute;left:-2px;top:0;width:0;height:0;z-index:2;pointer-events:none}
+ .pjm{overflow:visible!important}
+ .pjm .pja::before{content:"";position:absolute;right:8px;top:-.5px;width:14px;height:1.6px;background:#111}
+ .pjm .pja::after{content:"";position:absolute;right:8px;top:-3.2px;width:6px;height:6px;border-top:1.6px solid #111;border-right:1.6px solid #111;transform:rotate(45deg)}
+ .pjm .pjs2{clip-path:inset(0)}
+}
+.pnext{display:block!important;border-top:0!important;padding:18vh 0 14vh!important;text-decoration:none;color:inherit}
+.pnk{display:block;font-size:12px;line-height:16px;color:rgba(0,0,0,.62);margin-bottom:14px}
+.pnn{display:block;font-size:clamp(56px,10vw,190px)!important;line-height:.88!important;letter-spacing:-.03em!important}
+.pnn .rl{white-space:nowrap!important}
+.pjs,.pjm{transition:opacity .5s var(--e)}
+html.pnhover .pjs,html.pnhover .pjm,html.pnhover .pjt{opacity:0}
 /* Carrousel : l'image seule, sans cote, coins ni légende (demande de Camille, 23 oct.) */
 .card .lb,.card .cote,.card .mk{display:none!important}
 </style>
@@ -926,7 +951,8 @@ $('#tb').addEventListener('pointerover',pv);$('#tb').addEventListener('focusin',
 let mapIO=null;
 function fig(p,x,k,n){const fid='pl-'+k,dw=x.k==='d',small=dw&&x.w<1400?` style="max-width:${Math.round(Math.max(x.w*1.6,420))}px;margin-inline:auto;width:100%"`:'';
  const med=`<div class="med${dw?' dwg':''}${x.k==='w'?' wm':''}"${dw?` data-zoom="${fid}" aria-hidden="true"`:''} style="aspect-ratio:${R(x)}">${img(x,`${p.t} : ${x.t}`)}</div>`;
- return `<figure class="pl" id="${fid}" data-t="${esc(x.t)}" data-r="${R(x)}" data-d="${dw?1:0}" data-src="${x.f}"${small}>${med}<figcaption class="cart"><span>Pl. ${k}/${n}</span><span>${x.t}<br><span class="dim">${x.m}</span>${dw?`<br><button type="button" class="u hv" data-zoom="${fid}" aria-label="Agrandir : ${esc(x.t)}"><span data-roll>Agrandir</span></button>`:''}</span></figcaption></figure>`}
+ return `<figure class="pl" id="${fid}" data-t="${esc(x.t)}" data-r="${R(x)}" data-d="${dw?1:0}" data-src="${x.f}"${small}>${med}${dw?`<button type="button" class="sr zb" data-zoom="${fid}">Agrandir : ${esc(x.t)}</button>`:''}</figure>`}
+const idc=p=>{let best='#111',bs=.22;(p.c||[]).forEach(h=>{const n=parseInt(h.slice(1),16),r=(n>>16)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),L=.2126*r+.7152*g+.0722*b,S=mx?(mx-mn)/mx:0;if(S>bs&&L<.52){bs=S;best=h}});return best};
 function renderProject(slug){const p=byS(slug)||P[0],i=ALL.indexOf(p),nx=ALL[(i+1)%ALL.length],pr=ALL[(i-1+ALL.length)%ALL.length];
  const flat=p.imgs.flatMap(x=>Array.isArray(x)?x:x.mats?x.mats:x.f?[x]:[]),n=flat.length;let k=0;
  const body=p.imgs.map(x=>{
@@ -936,14 +962,24 @@ function renderProject(slug){const p=byS(slug)||P[0],i=ALL.indexOf(p),nx=ALL[(i+
   if(x.mats)return `<section aria-labelledby="h-mat"><div class="note"><h2 id="h-mat">Matières</h2><p>Les trois matières du projet, traduites en stratifiés.</p></div><div class="duo" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px">${x.mats.map(y=>fig(p,y,++k,n)).join('')}</div></section>`;
   return fig(p,x,++k,n)}).join('');
  const fk=[['Catégorie',p.cat],...fiche(p),...p.ex].filter(([,v])=>v);
- const side=`<aside class="pjs" aria-label="Fiche du projet"><p class="pab">${p.ab}</p>${fk4(p)}${band(p,'c-pal pj-pal')}${dataHTML(p,true)}</aside>`;
- const col=`<div class="pjc"><header class="pjt"><h1 id="h-projet" tabindex="-1" data-split>${p.t}</h1>${p.st?`<p class="state">${p.st}</p>`:''}</header>${body}
-  <a class="pnext hv" href="#/projet/${nx.s}"><span class="mini dim">${nx.atelier?'Atelier suivant':'Projet suivant'}, N° ${nx.n}</span><span class="pnn" data-roll>${nx.sh||nx.t}</span><span class="pni" aria-hidden="true">${img(nx.cover,'')}</span></a></div>`;
+ const ex=(p.ex||[]).filter(([k,v])=>v&&!['Budget','Mission'].includes(k)).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+ const side=`<aside class="pjs" aria-label="Fiche du projet"><p class="pab">${p.ab}</p>${fk4(p).replace('</dl>',ex+'</dl>')}${band(p,'c-pal pj-pal')}${dataHTML(p,true)}</aside>`;
+ const col=`<div class="pjc"><header class="pjt" style="--pc:${idc(p)}"><h1 id="h-projet" tabindex="-1">${p.sh||p.t}</h1>${p.st?`<p class="state">${p.st}</p>`:''}</header>${body}
+  <a class="pnext hv" href="#/projet/${nx.s}"><span class="pnk">${nx.atelier?'Atelier suivant':'Projet suivant'}</span><span class="pnn" data-roll>${nx.sh||nx.t}</span></a></div>`;
  const pj=$('#pj');pj.innerHTML=side+col+`<nav class="pjm" aria-label="Plan de la page"></nav>`;
- $('.pjm',pj).innerHTML=$$('.pl',pj).map(fg=>`<button type="button" data-to="${fg.id}" aria-label="Aller à : ${fg.dataset.t}" style="--r:${fg.dataset.r.replace('/',' / ')}"><i class="${fg.dataset.d==='1'?'d':''}"><img src="assets/${fg.dataset.src}" alt="" loading="lazy" decoding="async"></i></button>`).join('');
+ $('.pjm',pj).innerHTML=`<span class="pja" aria-hidden="true"></span><span class="pjs2">`+$$('.pl',pj).map(fg=>`<button type="button" data-to="${fg.id}" aria-label="Aller à : ${fg.dataset.t}" style="--r:${fg.dataset.r.replace('/',' / ')}"><i class="${fg.dataset.d==='1'?'d':''}"><img src="assets/${fg.dataset.src}" alt="" loading="lazy" decoding="async"></i></button>`).join('')+`</span>`;mapRun();
  rollAll(pj);document.title=`${p.t}, Enzo Martin`;
  if(mapIO)mapIO.disconnect();mapIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)$$('.pjm button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.to===en.target.id)))}),{rootMargin:'-40% 0px -55% 0px'});
  $$('.pl',pj).forEach(x=>mapIO.observe(x));const fb=$('.pjm button',pj);if(fb)fb.setAttribute('aria-current','true')}
+/* Mini-carte : la flèche se place, en continu, sur la vignette de l'image au centre de l'écran */
+let mapRaf=0,mapY=null;
+function mapRun(){cancelAnimationFrame(mapRaf);mapY=null;const tick=()=>{mapRaf=requestAnimationFrame(tick);const pj=$('#pj'),m=$('.pjm',pj);const hd=$('.pjt',pj);if(hd)hd.classList.toggle('gone',scrollY>40);if(!m||!m.getClientRects().length)return;
+ const figs=$$('.pl',pj),bts=$$('.pjs2 button',m);if(!figs.length)return;const c=innerHeight*.5;let i=0,fr=0;
+ for(let j=0;j<figs.length;j++){const r=figs[j].getBoundingClientRect(),nx=figs[j+1]?figs[j+1].getBoundingClientRect().top:r.bottom;if(c>=r.top||j===0){i=j;fr=Math.max(0,Math.min(1,(c-r.top)/Math.max(1,nx-r.top)))}}
+ const b=bts[i];if(!b)return;const ty=b.offsetTop+fr*b.offsetHeight;mapY=mapY===null?ty:mapY+(ty-mapY)*(RM?1:.12);
+ const st=$('.pjs2',m),H=m.clientHeight,SH=st.scrollHeight;const off=SH>H?Math.max(0,Math.min(SH-H,mapY-H/2)):0;st.style.transform=`translateY(${(-off).toFixed(1)}px)`;
+ $('.pja',m).style.transform=`translateY(${(mapY-off).toFixed(1)}px)`;bts.forEach((x,j)=>x.setAttribute('aria-current',String(j===i)));};tick()}
+document.addEventListener('pointerover',e=>{const on=!!(e.target.closest&&e.target.closest('.pnext'));d.classList.toggle('pnhover',on)});
 function openZoom(id){const fg=document.getElementById(id);if(!fg)return;const im=$('img',fg),w=+im.getAttribute('width'),zw=Math.round(Math.min(Math.max(w,1400),w*3));
  const c=im.cloneNode();c.removeAttribute('loading');c.style.width=zw+'px';$('#zoom-b').replaceChildren(c);$('#zoom-t').textContent=fg.dataset.t;$('#zoom').showModal()}
 document.addEventListener('click',e=>{const z=e.target.closest&&e.target.closest('[data-zoom]');if(z){openZoom(z.dataset.zoom);return}
