@@ -466,10 +466,8 @@ html.intro .c-cta{opacity:0;translate:0 16px}.mo .c-cta{transition:opacity .8s v
 .pjt h1{color:var(--pc,#111)}
 .pl .zb:focus{position:static;width:auto;height:auto;clip:auto;margin-top:8px}
 @media(min-width:1024px){
- .pjt{position:fixed;right:20px;bottom:14px;z-index:40;pointer-events:none;text-align:right;max-width:62vw;transition:opacity .6s var(--e),transform .8s var(--e)}
- .pjt h1{color:var(--pc,#111)!important;font-size:clamp(64px,8.6vw,150px)!important;line-height:.86!important;margin:0!important;letter-spacing:-.03em!important}
+ .pjt h1{font-size:clamp(40px,3.6vw,60px)!important;line-height:.95!important;margin:0!important}
  .pjt .state{font-size:12px;color:rgba(0,0,0,.62);margin:8px 0 0}
- .pjt.gone{opacity:0;transform:translateY(24px)}
  .pjm{display:block!important;position:fixed!important;right:20px;top:50%;transform:translateY(-50%);width:46px!important;height:min(62vh,560px);max-height:none!important;overflow:hidden!important}
  .pjs2{display:grid;gap:6px;will-change:transform}
  .pjm button{width:46px!important;padding:0!important;opacity:.45!important;transition:opacity .4s var(--e)!important}
@@ -486,7 +484,16 @@ html.intro .c-cta{opacity:0;translate:0 16px}.mo .c-cta{transition:opacity .8s v
 .pnn{display:block;font-size:clamp(56px,10vw,190px)!important;line-height:.88!important;letter-spacing:-.03em!important}
 .pnn .rl{white-space:nowrap!important}
 .pjs,.pjm{transition:opacity .5s var(--e)}
-html.pnhover .pjs,html.pnhover .pjm,html.pnhover .pjt{opacity:0}
+html.pnhover .pjs,html.pnhover .pjm{opacity:0}
+/* Colonne de gauche de la page projet (24 oct.) : présentation, mini nuancier, ligne grise, rubriques en 12 px — comme l'accueil */
+.pjs .pab{font-size:13px!important;line-height:19px!important;max-width:34ch!important;color:#222!important;margin:0!important}
+.pjs .pj-pal{display:flex!important;width:40px!important;height:2px!important;margin:18px 0 0!important;gap:2px}
+.pjs .pj-pal i{box-shadow:none!important}
+.pjs .pj-l{margin:8px 0 0;font-size:12px;line-height:16px;color:rgba(0,0,0,.62)}
+.pjs .fk{margin-top:32px!important;font-size:12px!important;line-height:16px!important;gap:6px 14px!important;grid-template-columns:76px minmax(0,1fr)!important}
+.pjs .fk dt{opacity:.62!important}
+.pjs .fk dd{color:#000!important;margin:0}
+@media(min-width:1024px){.pjs{padding-top:0!important;top:176px!important}.pjt{margin-top:-4px}}
 /* Carrousel : l'image seule, sans cote, coins ni légende (demande de Camille, 23 oct.) */
 .card .lb,.card .cote,.card .mk{display:none!important}
 </style>
@@ -963,7 +970,7 @@ function renderProject(slug){const p=byS(slug)||P[0],i=ALL.indexOf(p),nx=ALL[(i+
   return fig(p,x,++k,n)}).join('');
  const fk=[['Catégorie',p.cat],...fiche(p),...p.ex].filter(([,v])=>v);
  const ex=(p.ex||[]).filter(([k,v])=>v&&!['Budget','Mission'].includes(k)).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
- const side=`<aside class="pjs" aria-label="Fiche du projet"><p class="pab">${p.ab}</p>${fk4(p).replace('</dl>',ex+'</dl>')}${band(p,'c-pal pj-pal')}${dataHTML(p,true)}</aside>`;
+ const side=`<aside class="pjs" aria-label="Fiche du projet"><p class="pab">${p.ab}</p>${band(p,'c-pal pj-pal')}<p class="pj-l">${[lieuC(p)||'—',yr(p.date)||'—',p.m2?p.m2+' m²':'—'].join(' · ')}</p>${fk4(p).replace('<dl class="fk">','<dl class="fk"><dt>Catégorie</dt><dd>'+p.cat+'</dd>').replace('</dl>',ex+'</dl>')}</aside>`;
  const col=`<div class="pjc"><header class="pjt" style="--pc:${idc(p)}"><h1 id="h-projet" tabindex="-1">${p.sh||p.t}</h1>${p.st?`<p class="state">${p.st}</p>`:''}</header>${body}
   <a class="pnext hv" href="#/projet/${nx.s}"><span class="pnk">${nx.atelier?'Atelier suivant':'Projet suivant'}</span><span class="pnn" data-roll>${nx.sh||nx.t}</span></a></div>`;
  const pj=$('#pj');pj.innerHTML=side+col+`<nav class="pjm" aria-label="Plan de la page"></nav>`;
@@ -973,7 +980,7 @@ function renderProject(slug){const p=byS(slug)||P[0],i=ALL.indexOf(p),nx=ALL[(i+
  $$('.pl',pj).forEach(x=>mapIO.observe(x));const fb=$('.pjm button',pj);if(fb)fb.setAttribute('aria-current','true')}
 /* Mini-carte : la flèche se place, en continu, sur la vignette de l'image au centre de l'écran */
 let mapRaf=0,mapY=null;
-function mapRun(){cancelAnimationFrame(mapRaf);mapY=null;const tick=()=>{mapRaf=requestAnimationFrame(tick);const pj=$('#pj'),m=$('.pjm',pj);const hd=$('.pjt',pj);if(hd)hd.classList.toggle('gone',scrollY>40);if(!m||!m.getClientRects().length)return;
+function mapRun(){cancelAnimationFrame(mapRaf);mapY=null;const tick=()=>{mapRaf=requestAnimationFrame(tick);const pj=$('#pj'),m=$('.pjm',pj);if(!m||!m.getClientRects().length)return;
  const figs=$$('.pl',pj),bts=$$('.pjs2 button',m);if(!figs.length)return;const c=innerHeight*.5;let i=0,fr=0;
  for(let j=0;j<figs.length;j++){const r=figs[j].getBoundingClientRect(),nx=figs[j+1]?figs[j+1].getBoundingClientRect().top:r.bottom;if(c>=r.top||j===0){i=j;fr=Math.max(0,Math.min(1,(c-r.top)/Math.max(1,nx-r.top)))}}
  const b=bts[i];if(!b)return;const ty=b.offsetTop+fr*b.offsetHeight;mapY=mapY===null?ty:mapY+(ty-mapY)*(RM?1:.12);
