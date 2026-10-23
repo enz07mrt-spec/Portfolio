@@ -434,6 +434,21 @@ html.intro .c-cta{opacity:0;translate:0 16px}.mo .c-cta{transition:opacity .8s v
 .card{transition:translate 1s cubic-bezier(.165,.84,.44,1)}
 .card .face img{transition:transform 1s cubic-bezier(.165,.84,.44,1)!important}
 @media(hover:hover){.card.on:hover .fr img{transform:scale(1.185)}.card:not(.on):hover{translate:0 -16px}}
+/* Bloc de droite « légende d'architecte » (24 oct.) : titre, description, une ligne grise ; aligné sur la fiche de gauche */
+@media(min-width:1024px){
+ .cart4{top:calc(50% - 39px)!important;display:block!important}
+ .cart4 .c-t{margin:-.2em 0 0!important}
+ .cart4 .c-d{margin-top:10px!important;font-size:13px!important;line-height:19px!important;max-width:32ch!important;color:#222!important}
+ .cart4 .c-l{margin:14px 0 0;font-size:11px;line-height:14px;color:rgba(0,0,0,.5)}
+}
+/* Menu : changement de page plus souple (la flèche glisse hors de l'ancien titre puis entre devant le nouveau) */
+@media(min-width:1024px){
+ .nav a [data-roll]{transition:transform .9s cubic-bezier(.22,1,.36,1)!important}
+ .nav a::before,.nav a::after{transition:transform .55s cubic-bezier(.55,0,.75,.2),opacity .4s ease!important}
+ .nav a[aria-current]::before,.nav a[aria-current]::after{transition:transform .9s cubic-bezier(.22,1,.36,1) .18s,opacity .6s ease .18s!important}
+ .nav a [data-roll]{transition-delay:0s}
+ .nav a[aria-current] [data-roll]{transition-delay:.12s!important}
+}
 /* Carrousel : l'image seule, sans cote, coins ni légende (demande de Camille, 23 oct.) */
 .card .lb,.card .cote,.card .mk{display:none!important}
 </style>
@@ -834,7 +849,8 @@ const ficheHTML=fk4;
 const dataHTML=(p,soft)=>`<dl class="c-data">${[['Lieu',p.lieu],['Année',yr(p.date)],['Surface',p.m2?p.m2+' m²':''],[soft?'Catégorie':'Logiciel',soft?p.cat:(p.log?p.log.split(',')[0]:'')]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v||'—'}</dd></div>`).join('')}</dl>`;
 const band=(p,cls)=>`<span class="${cls}" role="img" aria-label="Palette : ${p.mn.join(', ')}">${p.c.map((c,i)=>`<i style="background:${c};flex:${[6,3,1][i]}"></i>`).join('')}</span>`;
 const wm=t=>t.split(' ').map(w=>`<span class="wm"><span>${w}</span></span>`).join(' ');
-const cartHTML=p=>`<p class="c-t"><span data-roll>${p.sh||p.t}</span></p><p class="c-d">${p.d}</p>${band(p,'c-pal')}<dl class="c-data"><div><dt>Lieu</dt><dd>${p.lieu||'—'}</dd></div><div><dt>Année</dt><dd>${yr(p.date)}</dd></div><div><dt>Surface</dt><dd>${p.m2?p.m2+' m²':'—'}</dd></div><div><dt>Logiciel</dt><dd>${p.log?p.log.split(',')[0]:'—'}</dd></div></dl>`;
+const lieuC=p=>(p.lieu||'').split(',')[0].trim();
+const cartHTML=p=>`<p class="c-t"><span data-roll>${p.sh||p.t}</span></p><p class="c-d">${p.d}</p><p class="c-l">${[lieuC(p),yr(p.date),p.m2?p.m2+' m²':''].filter(Boolean).join(' · ')}</p>`;
 const infoHTML=p=>`<p class="ic">${band(p,'m-pal')}<span>N° ${p.n}, ${p.cat}${p.date?', '+p.date.toLowerCase():''}</span></p><p class="in">${p.sh||p.t}</p><p class="ix">${p.d}</p>`;
 const live=$('#live');let lt;
 function sync(i,dir){if(i===last)return;const inst=last<0;last=i;const p=P[i];
