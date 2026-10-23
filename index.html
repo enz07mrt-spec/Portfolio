@@ -503,15 +503,15 @@ html.pnhover .pjs,html.pnhover .pjm{opacity:0}
 }
 /* Visionneuse d'images des pages projet (24 oct.) */
 .pl .med{cursor:zoom-in}
-.lb{position:fixed;inset:0;z-index:5000}
-.lb[hidden]{display:none}
-.lb-bg{position:absolute;inset:0;background:rgba(14,14,13,.72);-webkit-backdrop-filter:blur(14px) saturate(.8);backdrop-filter:blur(14px) saturate(.8);opacity:0;transition:opacity .55s cubic-bezier(.22,1,.36,1)}
-.lb.on .lb-bg{opacity:1}
+.vw{position:fixed;inset:0;z-index:5000}
+.vw[hidden]{display:none}
+.lb-bg{position:absolute;inset:0;background:rgba(20,20,18,.16);-webkit-backdrop-filter:blur(22px) brightness(.86);backdrop-filter:blur(22px) brightness(.86);opacity:0;transition:opacity .55s cubic-bezier(.22,1,.36,1)}
+.vw.on .lb-bg{opacity:1}
 .lb-f{position:absolute;margin:0;left:0;top:0;transform-origin:0 0;will-change:transform}
 .lb-f img{display:block;width:100%;height:100%;object-fit:contain}
 .lb-f.dw{background:#fff}
 .lb-n,.lb-q{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 4px;color:#fff;font-size:12px;line-height:16px;opacity:0;transition:opacity .45s var(--e) .15s}
-.lb.on .lb-n,.lb.on .lb-q,.lb.on .lb-c{opacity:1}
+.vw.on .lb-n,.vw.on .lb-q,.vw.on .lb-c{opacity:1}
 .lb-n[disabled]{opacity:0!important;pointer-events:none}
 .lb-p{left:20px;top:50%;transform:translateY(-50%)}.lb-x{right:20px;top:50%;transform:translateY(-50%)}
 .lb-q{right:20px;top:14px}
@@ -524,6 +524,18 @@ html.pnhover .pjs,html.pnhover .pjm{opacity:0}
 .lb-n:focus-visible,.lb-q:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .lb-f{overflow:hidden}.lb-f.wm img{object-fit:cover;object-position:center 15%}
 html.lbo #cur i{background:#fff}
+/* Mini-carte groupée + visionneuse v2 (24 oct.) */
+@media(min-width:1024px){
+ .pjm .pjg{display:block;width:46px;margin:14px 0 4px;font-size:12px;line-height:16px;color:rgba(0,0,0,.45);text-align:right;white-space:nowrap;direction:rtl;transition:color .4s var(--e)}
+ .pjm .pjg:first-child{margin-top:0}
+ .pjm .pjg.on{color:#000}
+}
+.lb-n{width:64px;height:64px;justify-content:center;padding:0}
+.lb-a{width:28px}
+.lb-n,.lb-q,.lb-c{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.lb-a{box-shadow:0 1px 6px rgba(0,0,0,.25)}
+/* Pas de barre de défilement visible (évite la bande claire à droite, notamment sous la visionneuse) */
+html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0}
 /* Carrousel : l'image seule, sans cote, coins ni légende (demande de Camille, 23 oct.) */
 .card .lb,.card .cote,.card .mk{display:none!important}
 </style>
@@ -701,11 +713,11 @@ html.lbo #cur i{background:#fff}
 </div>
 <button id="skip" class="hv" type="button" hidden><span data-roll>Passer l’intro</span></button>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visionneuse d'images" hidden>
+<div class="vw" id="lb" role="dialog" aria-modal="true" aria-label="Visionneuse d'images" hidden>
   <div class="lb-bg" data-lbx></div>
   <figure class="lb-f"><img id="lb-i" alt=""></figure>
-  <button type="button" class="lb-n lb-p hv" data-lbs="-1" aria-label="Image précédente"><span class="lb-a" aria-hidden="true"></span><span data-roll>Précédente</span></button>
-  <button type="button" class="lb-n lb-x hv" data-lbs="1" aria-label="Image suivante"><span data-roll>Suivante</span><span class="lb-a" aria-hidden="true"></span></button>
+  <button type="button" class="lb-n lb-p hv" data-lbs="-1" aria-label="Image précédente"><span class="lb-a" aria-hidden="true"></span></button>
+  <button type="button" class="lb-n lb-x hv" data-lbs="1" aria-label="Image suivante"><span class="lb-a" aria-hidden="true"></span></button>
   <p class="lb-c" id="lb-c" aria-live="polite"></p>
   <button type="button" class="lb-q hv" data-lbx aria-label="Fermer la visionneuse"><span data-roll>Fermer</span></button>
 </div>
@@ -998,6 +1010,7 @@ function fig(p,x,k,n){const fid='pl-'+k,dw=x.k==='d',small=dw&&x.w<1400?` style=
  const med=`<div class="med${dw?' dwg':''}${x.k==='w'?' wm':''}"${dw?` data-zoom="${fid}" aria-hidden="true"`:''} style="aspect-ratio:${R(x)}">${img(x,`${p.t} : ${x.t}`)}</div>`;
  return `<figure class="pl" id="${fid}" data-t="${esc(x.t)}" data-r="${R(x)}" data-d="${dw?1:0}" data-src="${x.f}"${small}>${med}${dw?`<button type="button" class="sr zb" data-zoom="${fid}">Agrandir : ${esc(x.t)}</button>`:''}</figure>`}
 const idc=p=>{let best='#111',bs=.22;(p.c||[]).forEach(h=>{const n=parseInt(h.slice(1),16),r=(n>>16)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),L=.2126*r+.7152*g+.0722*b,S=mx?(mx-mn)/mx:0;if(S>bs&&L<.52){bs=S;best=h}});return best};
+const grp=fg=>fg.closest('[aria-labelledby="h-mat"]')?'Matières':fg.dataset.d==='1'?'Plans':'Rendus';
 function renderProject(slug){const p=byS(slug)||P[0],i=ALL.indexOf(p),nx=ALL[(i+1)%ALL.length],pr=ALL[(i-1+ALL.length)%ALL.length];
  const flat=p.imgs.flatMap(x=>Array.isArray(x)?x:x.mats?x.mats:x.f?[x]:[]),n=flat.length;let k=0;
  const body=p.imgs.map(x=>{
@@ -1012,7 +1025,7 @@ function renderProject(slug){const p=byS(slug)||P[0],i=ALL.indexOf(p),nx=ALL[(i+
  const col=`<div class="pjc"><header class="pjt" style="--pc:${idc(p)}"><h1 id="h-projet" tabindex="-1">${p.sh||p.t}</h1>${p.st?`<p class="state">${p.st}</p>`:''}</header>${body}
   <a class="pnext hv" href="#/projet/${nx.s}"><span class="pnk">${nx.atelier?'Atelier suivant':'Projet suivant'}</span><span class="pnn" data-roll>${nx.sh||nx.t}</span></a></div>`;
  const pj=$('#pj');pj.innerHTML=side+col+`<nav class="pjm" aria-label="Plan de la page"></nav>`;
- $('.pjm',pj).innerHTML=`<span class="pja" aria-hidden="true"></span><span class="pjs2">`+$$('.pl',pj).map(fg=>`<button type="button" data-to="${fg.id}" aria-label="Aller à : ${fg.dataset.t}" style="--r:${fg.dataset.r.replace('/',' / ')}"><i class="${fg.dataset.d==='1'?'d':''}"><img src="assets/${fg.dataset.src}" alt="" loading="lazy" decoding="async"></i></button>`).join('')+`</span>`;mapRun();
+ $('.pjm',pj).innerHTML=`<span class="pja" aria-hidden="true"></span><span class="pjs2">`+$$('.pl',pj).map((fg,j,a)=>{const g=grp(fg),h=j===0||grp(a[j-1])!==g?`<span class="pjg" data-g="${g}">${g}</span>`:'';return h+`<button type="button" data-g="${g}" data-to="${fg.id}" aria-label="Aller à : ${fg.dataset.t}" style="--r:${fg.dataset.r.replace('/',' / ')}"><i class="${fg.dataset.d==='1'?'d':''}"><img src="assets/${fg.dataset.src}" alt="" loading="lazy" decoding="async"></i></button>`}).join('')+`</span>`;mapRun();
  rollAll(pj);document.title=`${p.t}, Enzo Martin`;
  if(mapIO)mapIO.disconnect();mapIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)$$('.pjm button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.to===en.target.id)))}),{rootMargin:'-40% 0px -55% 0px'});
  $$('.pl',pj).forEach(x=>mapIO.observe(x));const fb=$('.pjm button',pj);if(fb)fb.setAttribute('aria-current','true')}
@@ -1023,9 +1036,10 @@ function mapRun(){cancelAnimationFrame(mapRaf);mapY=null;const tick=()=>{mapRaf=
  for(let j=0;j<figs.length;j++){const r=figs[j].getBoundingClientRect(),nx=figs[j+1]?figs[j+1].getBoundingClientRect().top:r.bottom;if(c>=r.top||j===0){i=j;fr=Math.max(0,Math.min(1,(c-r.top)/Math.max(1,nx-r.top)))}}
  const b=bts[i];if(!b)return;const ty=b.offsetTop+fr*b.offsetHeight;mapY=mapY===null?ty:mapY+(ty-mapY)*(RM?1:.12);
  const st=$('.pjs2',m),H=m.clientHeight,SH=st.scrollHeight;const off=SH>H?Math.max(0,Math.min(SH-H,mapY-H/2)):0;st.style.transform=`translateY(${(-off).toFixed(1)}px)`;
- $('.pja',m).style.transform=`translateY(${(mapY-off).toFixed(1)}px)`;bts.forEach((x,j)=>x.setAttribute('aria-current',String(j===i)));};tick()}
+ $('.pja',m).style.transform=`translateY(${(mapY-off).toFixed(1)}px)`;bts.forEach((x,j)=>x.setAttribute('aria-current',String(j===i)));const cg=b.dataset.g;$$('.pjg',m).forEach(x=>x.classList.toggle('on',x.dataset.g===cg));};tick()}
 document.addEventListener('pointerover',e=>{const on=!!(e.target.closest&&e.target.closest('.pnext'));d.classList.toggle('pnhover',on)});
 /* Visionneuse : l'image part de sa place, s'agrandit au centre (petit temps puis ouverture souple), flèches précédente / suivante */
+document.body.appendChild($('#lb'));
 const LB={el:$('#lb'),f:$('#lb .lb-f'),i:$('#lb-i'),list:[],k:0,open:false,src:null};
 const EZ='cubic-bezier(.22,1,.36,1)';
 function lbFit(w,h){const W=innerWidth,H=innerHeight,mw=W-(innerWidth<700?24:220),mh=H-(innerWidth<700?140:150),s=Math.min(mw/w,mh/h);return{w:w*s,h:h*s,x:(W-w*s)/2,y:(H-h*s)/2}}
@@ -1037,7 +1051,7 @@ function lbPlace(r){Object.assign(LB.f.style,{width:r.w+'px',height:r.h+'px',tra
 function lbOpen(fg){LB.list=$$('#pj .pl');const k=LB.list.indexOf(fg);if(k<0)return;LB.src=fg;const d0=lbSet(k),to=lbFit(d0.w,d0.h);
  const r=$('.med',fg).getBoundingClientRect();LB.el.hidden=false;d.classList.add('lbo');lbPlace(to);
  fg.animate([{transform:'scale(1)'},{transform:'scale(.985)'},{transform:'scale(1)'}],{duration:260,easing:EZ});
- if(!RM){const sx=r.width/to.w,sy=r.height/to.h;LB.f.animate([{transform:`translate(${r.left}px,${r.top}px) scale(${sx},${sy})`},{transform:`translate(${r.left}px,${r.top}px) scale(${sx},${sy})`,offset:.18},{transform:`translate(${to.x}px,${to.y}px) scale(1,1)`}],{duration:900,easing:EZ})}
+ if(!RM){const sx=r.width/to.w,sy=r.height/to.h;LB.f.animate([{transform:`translate(${r.left}px,${r.top}px) scale(${sx},${sy})`},{transform:`translate(${to.x}px,${to.y}px) scale(1,1)`}],{duration:850,easing:'cubic-bezier(.8,0,.55,1)'})}
  requestAnimationFrame(()=>LB.el.classList.add('on'));LB.open=true;rollAll(LB.el);setTimeout(()=>$('.lb-q',LB.el).focus({preventScroll:true}),RM?0:500)}
 function lbStep(dir){const k=LB.k+dir;if(!LB.open||k<0||k>=LB.list.length)return;const d1=lbSet(k),to=lbFit(d1.w,d1.h);lbPlace(to);
  if(!RM)LB.f.animate([{opacity:0,transform:`translate(${to.x+dir*60}px,${to.y}px)`,filter:'blur(8px)'},{opacity:1,transform:`translate(${to.x}px,${to.y}px)`,filter:'blur(0)'}],{duration:650,easing:EZ})}
