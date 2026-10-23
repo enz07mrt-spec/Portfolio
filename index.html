@@ -396,6 +396,31 @@ html.intro .c-cta{opacity:0;translate:0 16px}.mo .c-cta{transition:opacity .8s v
 .pjs .fk{border-top:0!important;padding-top:0!important;gap:8px 12px!important}
 /* Compteur : jamais de « /07 », ni sur ordinateur ni sur mobile */
 .counter .tot{display:none!important}
+/* Accueil : chaque projet est une feuille de papier (marge blanche, grain, ombre portée qui se creuse quand la feuille plie) */
+.card{background:#FBFAF6;box-shadow:0 1px 1px rgba(0,0,0,.05),0 calc(10px + var(--bend,0)*18px) calc(28px + var(--bend,0)*30px) calc(-14px - var(--bend,0)*4px) rgba(40,30,20,calc(.22 + var(--bend,0)*.12))}
+.card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.card::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(255,255,255,calc(var(--bend,0)*.35)) 62%,rgba(0,0,0,calc(var(--bend,0)*.10)) 100%)}
+.card .face{inset:4.2%}
+.card .face.dw{box-shadow:none}
+/* Fiche de gauche : tailles de l'inspiration (huyml.co : 10 px, intitulés à 52 %) */
+@media(min-width:1024px){
+ .fiche .fk,.pjs .fk{grid-template-columns:72px minmax(0,1fr)!important;gap:7px 14px!important;font-size:10px!important;line-height:13px!important;letter-spacing:.01em}
+ .fiche .fk dt,.pjs .fk dt{opacity:.52!important}
+ .fiche .fk dd,.pjs .fk dd{color:#1E1E1E}
+}
+/* Menu : grand, empilé en haut à gauche ; au survol une flèche sort du bord gauche de l'écran */
+@media(min-width:1024px){
+ .nav ul{margin-top:0!important}
+ .nav a{position:relative;font-size:34px!important;line-height:34px!important;padding:3px 0!important;margin:0!important}
+ .nav .ar{display:none!important}
+ .nav a::before{content:"";position:absolute;right:calc(100% + 14px);top:50%;width:184px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ec)}
+ .nav a::after{content:"";position:absolute;right:calc(100% + 14px);top:50%;width:9px;height:9px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:translate(-1px,-50%) rotate(45deg) scale(.6);opacity:0;transition:opacity .25s var(--e),transform .35s var(--e)}
+ .nav a:hover::before,.nav a:focus-visible::before,.nav a[aria-current]::before{transform:scaleX(1)}
+ .nav a:hover::after,.nav a:focus-visible::after,.nav a[aria-current]::after{opacity:1;transform:translate(-1px,-50%) rotate(45deg) scale(1);transition-delay:.28s,.28s}
+}
+/* Pages : place pour le grand menu ; colonne m² de l'index en taille normale */
+@media(min-width:1024px){.pg{padding-top:216px!important}}
+.tbl .num{font-size:inherit!important;width:auto!important;height:auto!important;line-height:inherit!important;letter-spacing:normal!important;font-stretch:100%!important;display:table-cell!important}
 /* Carrousel : l'image seule, sans cote, coins ni légende (demande de Camille, 23 oct.) */
 .card .lb,.card .cote,.card .mk{display:none!important}
 </style>
@@ -409,7 +434,6 @@ html.intro .c-cta{opacity:0;translate:0 16px}.mo .c-cta{transition:opacity .8s v
   <a class="logo hv" href="#/" aria-label="Enzo Martin, accueil" style="--dl:.05s"><span data-roll>ENZO</span></a>
   <p class="lmeta" aria-hidden="true" style="--dl:.1s">© 2026, Bordeaux · La Rochelle</p>
   <nav class="nav" aria-label="Navigation principale" style="--dl:.15s">
-    <p class="mini dim">Menu</p>
     <ul>
       <li><a class="hv" data-nav="home" href="#/"><span class="ar" aria-hidden="true">→</span><span data-roll>Projets</span></a></li>
       <li><a class="hv" data-nav="index" href="#/index"><span class="ar" aria-hidden="true">→</span><span data-roll>Index</span></a></li>
@@ -740,7 +764,7 @@ function geo(){const W=innerWidth,H=innerHeight,dk=DESK.matches;
 function tf(dd){const s=Math.sign(dd),a=Math.abs(dd),e=a<=1?a:1+(a-1)*.2,t=Math.min(a,1);
  const x=s>0?-e*G.nx:e*G.px,y=s>0?e*G.ny:-e*G.py,sc=s>0?1-.1*Math.min(e,1.8):1+.14*t;
  return `translate(-50%,-50%) translate3d(${f(x)}px,${f(y)}px,0) rotateX(${(20*t).toFixed(2)}deg) rotateY(${(-10*t*s).toFixed(2)}deg) rotateZ(${(7*t).toFixed(2)}deg) scale(${sc.toFixed(3)})`}
-function draw(){cards.forEach((c,i)=>{const dd=wrap(i-cur),a=Math.abs(dd);c.style.transform=tf(dd);{/* Flou progressif : léger sur le voisin, plus fort à mesure qu'on s'éloigne */const b=Math.min(5,.8*Math.pow(a,1.35)),k=Math.min(1,a/3);c.style.filter=a>.03?`blur(${b.toFixed(2)}px) saturate(${(1-k*.3).toFixed(3)}) contrast(${(1-k*.15).toFixed(3)}) brightness(${(1+k*.06).toFixed(3)})`:''}c.style.opacity=a>2.6?Math.max(0,(P.length/2-a)/(P.length/2-2.6)).toFixed(3):'1';const z=String(100-Math.round(a*20));if(zs[i]!==z){c.style.zIndex=z;zs[i]=z}})}
+function draw(){const vel=Math.max(-1,Math.min(1,tgt-cur));cards.forEach((c,i)=>{const dd=wrap(i-cur),a=Math.abs(dd);c.style.transform=tf(dd)+` rotateY(${(vel*16).toFixed(2)}deg) skewY(${(vel*-2.2).toFixed(2)}deg)`;c.style.setProperty('--bend',Math.abs(vel).toFixed(3));{/* Flou progressif : léger sur le voisin, plus fort à mesure qu'on s'éloigne */const b=Math.min(5,.8*Math.pow(a,1.35)),k=Math.min(1,a/3);c.style.filter=a>.03?`blur(${b.toFixed(2)}px) saturate(${(1-k*.3).toFixed(3)}) contrast(${(1-k*.15).toFixed(3)}) brightness(${(1+k*.06).toFixed(3)})`:''}c.style.opacity=a>2.6?Math.max(0,(P.length/2-a)/(P.length/2-2.6)).toFixed(3):'1';const z=String(100-Math.round(a*20));if(zs[i]!==z){c.style.zIndex=z;zs[i]=z}})}
 function frame(){raf=0;cur+=(tgt-cur)*(RM?1:.085);if(Math.abs(tgt-cur)<.0008)cur=tgt;draw();if(cur!==tgt)raf=requestAnimationFrame(frame)}
 const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
 const used=()=>d.classList.add('used');
