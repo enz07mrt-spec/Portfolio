@@ -389,6 +389,9 @@ html.intro .c-cta{opacity:0;translate:0 16px}.mo .c-cta{transition:opacity .8s v
 .pjs .pab{color:#111}
 .pjs .pj-pal{display:flex;gap:2px;height:6px;margin:28px 0 14px}
 .pjs .pj-pal i{display:block;height:100%;flex-basis:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.pjs .c-data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:0 0 32px}
+.pjs .c-data dt{font-size:10px;line-height:14px;opacity:.45;letter-spacing:.02em}
+.pjs .c-data dd{font-size:11px;line-height:14px;opacity:.6}
 .pjs .fk{border-top:0!important;padding-top:0!important;gap:8px 12px!important}
 /* Carrousel : l'image seule, sans cote, coins ni légende (demande de Camille, 23 oct.) */
 .card .lb,.card .cote,.card .mk{display:none!important}
@@ -763,8 +766,12 @@ const F4={
  'le-mouvement':['Projet d’école, en cours','Scénographie d’une boutique','—','—'],
  'espejo-de-salar':['Projet d’école, en binôme avec Alexis Rivet','Tiny house de 30 m² sur un site extrême','—','AutoCAD, SketchUp, InDesign, Enscape'],
  'provennica':['Concours national Ynov × Formica','Chambre d’hôtel 4 étoiles en stratifiés Formica','—','ArchiCAD, SketchUp, Twinmotion, Photoshop'],
+ 'fabryk-tapisserie':['Atelier, en binôme avec Maëlys','Remettre en tissu une assise, thème Carnaval de Rio','—','Tapisserie, couture'],
+ 'fabryk-capscience':['Atelier, avec 2 élèves de 3e année','Abat-jour lattice sans aucun point de colle','—','Découpe laser, impression 3D'],
  'throw-it':['Atelier maquette','Rangement d’entrée en carton de récupération','Matériau de récupération','Main levée, maquette en carton']};
-const ficheHTML=p=>{const v=F4[p.s]||[p.cadre,'—','—',p.log||'—'];return `<dl class="fk">${['Cadre','Mission','Budget','Logiciels'].map((k,i)=>`<dt>${k}</dt><dd>${v[i]||'—'}</dd>`).join('')}</dl>`};
+const fk4=p=>{const v=F4[p.s]||[p.cadre,'—','—',p.log||'—'];return `<dl class="fk">${['Cadre','Mission','Budget','Logiciels'].map((k,i)=>`<dt>${k}</dt><dd>${v[i]||'—'}</dd>`).join('')}</dl>`};
+const ficheHTML=fk4;
+const dataHTML=(p,soft)=>`<dl class="c-data">${[['Lieu',p.lieu],['Année',yr(p.date)],['Surface',p.m2?p.m2+' m²':''],[soft?'Catégorie':'Logiciel',soft?p.cat:(p.log?p.log.split(',')[0]:'')]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v||'—'}</dd></div>`).join('')}</dl>`;
 const band=(p,cls)=>`<span class="${cls}" role="img" aria-label="Palette : ${p.mn.join(', ')}">${p.c.map((c,i)=>`<i style="background:${c};flex:${[6,3,1][i]}"></i>`).join('')}</span>`;
 const wm=t=>t.split(' ').map(w=>`<span class="wm"><span>${w}</span></span>`).join(' ');
 const cartHTML=p=>`<p class="c-t"><span data-roll>${p.sh||p.t}</span></p><p class="c-d">${p.d}</p>${band(p,'c-pal')}<dl class="c-data"><div><dt>Lieu</dt><dd>${p.lieu||'—'}</dd></div><div><dt>Année</dt><dd>${yr(p.date)}</dd></div><div><dt>Surface</dt><dd>${p.m2?p.m2+' m²':'—'}</dd></div><div><dt>Logiciel</dt><dd>${p.log?p.log.split(',')[0]:'—'}</dd></div></dl>`;
@@ -834,9 +841,8 @@ function renderProject(slug){const p=byS(slug)||P[0],i=ALL.indexOf(p),nx=ALL[(i+
   if(x.mats)return `<section aria-labelledby="h-mat"><div class="note"><h2 id="h-mat">Matières</h2><p>Les trois matières du projet, traduites en stratifiés.</p></div><div class="duo" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px">${x.mats.map(y=>fig(p,y,++k,n)).join('')}</div></section>`;
   return fig(p,x,++k,n)}).join('');
  const fk=[['Catégorie',p.cat],...fiche(p),...p.ex].filter(([,v])=>v);
- const side=`<aside class="pjs" aria-label="Fiche du projet"><p class="pab">${p.ab}</p>${band(p,'c-pal pj-pal')}
-  <dl class="fk">${fk.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></aside>`;
- const col=`<div class="pjc"><header class="pjt"><p class="mini dim">${[p.lieu,p.date,p.m2?p.m2+' m²':''].filter(Boolean).join(', ')}</p><h1 id="h-projet" tabindex="-1" data-split>${p.t}</h1>${p.st?`<p class="state">${p.st}</p>`:''}</header>${body}
+ const side=`<aside class="pjs" aria-label="Fiche du projet"><p class="pab">${p.ab}</p>${band(p,'c-pal pj-pal')}${dataHTML(p,true)}${fk4(p)}</aside>`;
+ const col=`<div class="pjc"><header class="pjt"><h1 id="h-projet" tabindex="-1" data-split>${p.t}</h1>${p.st?`<p class="state">${p.st}</p>`:''}</header>${body}
   <a class="pnext hv" href="#/projet/${nx.s}"><span class="mini dim">${nx.atelier?'Atelier suivant':'Projet suivant'}, N° ${nx.n}</span><span class="pnn" data-roll>${nx.sh||nx.t}</span><span class="pni" aria-hidden="true">${img(nx.cover,'')}</span></a></div>`;
  const pj=$('#pj');pj.innerHTML=side+col+`<nav class="pjm" aria-label="Plan de la page"></nav>`;
  $('.pjm',pj).innerHTML=$$('.pl',pj).map(fg=>`<button type="button" data-to="${fg.id}" aria-label="Aller à : ${fg.dataset.t}" style="--r:${fg.dataset.r.replace('/',' / ')}"><i class="${fg.dataset.d==='1'?'d':''}"><img src="assets/${fg.dataset.src}" alt="" loading="lazy" decoding="async"></i></button>`).join('');
