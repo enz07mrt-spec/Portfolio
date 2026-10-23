@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enzo Martin, architecture d’intérieur, Bordeaux et La Rochelle</title>
+<meta name="description" content="Portfolio d’Enzo Martin, étudiant en architecture d’intérieur à Ynov Campus Bordeaux, entre Bordeaux et La Rochelle : Eclipse, Espejo de Salar, Provennica, plans, coupes, rendus et ateliers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/eclipse/ambiance-01-dome-oculus.jpg">
+<script>(()=>{const d=document.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,h=location.hash;let s=null;try{s=sessionStorage.getItem('enzo-intro')}catch(e){}d.classList.add(rm?'rm':'mo');if(!rm&&!s&&(!h||h==='#'||h==='#/'))d.classList.add('intro');if(matchMedia('(hover:hover) and (pointer:fine)').matches)d.classList.add('fine')})()</script>
+<style>
+:root{--paper:#F6F4EF;--sheet:#FBFAF7;--ink:#000;--ink2:#5E5C57;--rule:#CFCBC2;--t2:#E2DED5;--t3:#D7D2C8;
+--e:cubic-bezier(.25,.46,.45,.94);--ec:cubic-bezier(.76,0,.24,1);--m:16px;
+--g:"Archivo","Helvetica Neue",Arial,sans-serif;--s:"Marcellus","Times New Roman",serif}
+@media(min-width:1024px){:root{--m:20px}}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--g);-webkit-font-smoothing:antialiased}
+html.home,html.home body{overflow:hidden;height:100%;overscroll-behavior:none}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:inherit;cursor:pointer}
+html.fine,html.fine *{cursor:none!important}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:16px;top:8px;z-index:300;background:var(--ink);color:var(--paper);padding:12px 16px;transform:translateY(-300%)}
+.skip:focus{transform:none}
+.mini{font-size:12px;line-height:16px}
+.dim{opacity:.62}
+.ul,.u [data-roll]{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:2px}
+.u{display:inline-flex;align-items:center;min-height:44px}
+
+/* Roulement lettre par lettre (spécification du portfolio de Camille) */
+.rl{position:relative;display:inline-block;overflow:hidden;vertical-align:bottom;white-space:nowrap}
+.rl .r1,.rl .r2{display:block}
+.rl .r2{position:absolute;left:0;top:100%}
+.rl .c,.mw .c{display:inline-block;white-space:pre;transition:transform .3s var(--e);transition-delay:calc(var(--i)*20ms)}
+@media(hover:hover){.hv:hover .rl .c{transform:translateY(-100%)}}
+.hv:focus-visible .rl .c{transform:translateY(-100%)}
+.morph{display:inline-block}
+.mw{display:inline-grid;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em;vertical-align:bottom}
+.mw>span{grid-area:1/1;white-space:nowrap}
+.mw .m2 .c{transform:translateY(125%)}
+@media(hover:hover){.morph:hover .m1 .c{transform:translateY(-125%)}.morph:hover .m2 .c{transform:none}}
+.morph.sw .m1 .c{transform:translateY(-125%)}.morph.sw .m2 .c{transform:none}
+.wm{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.wi{display:inline-block}
+.mo [data-spring]{opacity:0}
+
+/* Curseur rond inversé */
+#cur{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;mix-blend-mode:difference;opacity:0;transition:opacity .2s}
+#cur.on{opacity:1}
+#cur i{display:block;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;transform:scale(.409);transition:transform .25s var(--e)}
+#cur i.big{transform:scale(1)}
+html:not(.fine) #cur{display:none}
+
+/* Lignes de construction : 12 colonnes (même calcul que le cartouche de l'accueil) */
+.gl{position:fixed;inset:0;z-index:0;pointer-events:none;display:grid;grid-template-columns:repeat(4,1fr);column-gap:8px;padding:0 var(--m)}
+.gl i{border:0}
+.gl i:first-child{border-left:1px solid rgba(0,0,0,.08)}
+.gl i:nth-child(4){border-right:1px solid rgba(0,0,0,.08)}
+.gl i:nth-child(n+5){display:none}
+@media(min-width:1024px){.gl{grid-template-columns:repeat(12,1fr);column-gap:16px}.gl i:nth-child(n+5){display:block}.gl i:nth-child(4){border-right:0}.gl i:last-child{border-right:1px solid rgba(0,0,0,.08)}}
+
+/* Cadre fixe : encre inversée */
+.frame{position:fixed;inset:0;z-index:90;pointer-events:none;color:#fff;mix-blend-mode:difference}
+.frame>*{position:absolute;pointer-events:auto}
+.logo{left:var(--m);top:0;min-height:44px;display:flex;align-items:center;font-family:var(--s);font-size:24px;letter-spacing:.06em}
+.lmeta,.nav,.vue,.clock,.mail{display:none}
+.hint{left:var(--m);top:46px;font-size:11px;line-height:14px;opacity:.38;pointer-events:none}
+.hint .h-d{display:none}
+html:not(.home) .hint,html.used .hint{opacity:0!important}
+.mbtn{right:4px;top:0;min-height:44px;min-width:72px;padding:0 12px;font-size:13px;display:flex;align-items:center;justify-content:flex-end}
+.nav a{display:flex;align-items:center;font-family:var(--s);font-size:22px;line-height:28px;text-transform:uppercase;padding:8px 0;margin:-8px 0}
+.nav .ar{display:inline-block;width:0;opacity:0;overflow:hidden;transition:opacity .3s var(--e)}
+.nav a[aria-current] .ar{width:1.45em;opacity:1}
+@media(min-width:1024px){
+ .logo{left:16px;top:20px;min-height:0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:34px;line-height:1;letter-spacing:.04em}
+ .logo .r2{display:none}.logo .rl .c{transform:none!important}
+ .lmeta{display:block;left:60px;top:20px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;line-height:14px}
+ .mbtn{display:none}
+ .nav{display:block;left:200px;top:20px}
+ .nav ul{margin-top:26px;display:grid;gap:0}
+ .vue{display:flex;gap:8px;align-items:center;left:39%;top:6px;min-height:44px}
+ .vue button{min-height:44px;display:inline-flex;align-items:center}
+ .clock{display:block;left:51%;top:20px}
+ .mail{display:flex;gap:10px;align-items:center;right:20px;top:6px;min-height:44px}
+ .mail a{min-height:44px;display:inline-flex;align-items:center}
+ .hint{left:auto;right:20px;top:auto;bottom:20px;text-align:right}
+ .hint .h-d{display:inline}.hint .h-m{display:none}
+ html:not(.home) .vue{display:none}
+}
+#mnav{position:fixed;inset:0;z-index:95;background:var(--paper);padding:72px 16px 24px;display:flex;flex-direction:column;justify-content:space-between}
+#mnav a.big-l{display:flex;align-items:center;min-height:64px;font-family:var(--s);font-size:44px;line-height:1;text-transform:uppercase;border-bottom:1px solid var(--rule)}
+#mnav a.big-l[aria-current]{border-bottom:2px solid #000}
+.mclose{position:absolute;right:4px;top:0;min-height:44px;min-width:72px;padding:0 12px;font-size:13px;display:flex;align-items:center;justify-content:flex-end}
+
+/* Rideau de transition */
+#curtain{position:fixed;inset:0;z-index:85;background:#000;color:var(--paper);transform:translateY(100%);display:grid;place-items:center;pointer-events:none;font-family:var(--s);font-size:clamp(24px,3.4vw,48px);text-transform:uppercase;letter-spacing:.02em;text-align:center;padding:0 24px}
+
+/* Intro */
+#intro{position:fixed;inset:0;z-index:100;background:var(--paper);display:grid;place-items:center;overflow:hidden}
+#intro.dark{background:transparent}
+.ip{grid-area:1/1;width:min(78vw,820px);height:auto;overflow:visible}
+.ip .tr{stroke-dasharray:1;stroke-dashoffset:1}
+.ip .tx{opacity:0}
+.icut{position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;background:#000;transform:scaleX(0);transform-origin:0 50%}
+.iname{grid-area:1/1;position:relative;z-index:2;display:flex;color:var(--paper);font-family:var(--s);font-size:min(31vw,54vh);line-height:.86;letter-spacing:.02em}
+.iname .cm{display:inline-block;overflow:hidden;padding-bottom:.05em;font-size:inherit;opacity:1}
+.iname .c{display:inline-block;transform:translateY(105%)}
+.isub{position:absolute;left:0;right:0;bottom:14%;z-index:2;text-align:center;color:var(--paper);font-size:13px;opacity:0}
+#skip{position:fixed;right:12px;bottom:4px;z-index:101;min-height:44px;padding:0 8px;font-size:12px;color:#fff;mix-blend-mode:difference}
+
+/* Accueil : carrousel */
+.home-s{position:fixed;inset:0;overflow:hidden;z-index:1;--cy:38%;touch-action:pinch-zoom}
+.stage{position:absolute;inset:0;z-index:2;pointer-events:none;outline:none}
+.stage:focus-visible{outline:2px solid #000;outline-offset:-12px}
+.river{position:absolute;inset:0;perspective:1500px}
+.card{--cw:min(70vw,420px);position:absolute;left:50%;top:var(--cy);width:var(--cw);aspect-ratio:var(--r);pointer-events:auto;will-change:transform,opacity;transform:translate(-50%,-50%)}
+.card.w{width:calc(var(--cw)*1.1)}
+.card.pt{width:calc(var(--cw)*.5)}
+.face{position:absolute;inset:0;overflow:hidden;background:var(--t3);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .9s var(--ec);transition-delay:calc(var(--k)*35ms)}
+.face img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--e)}
+.face.dw{background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule)}
+.face.dw img{object-fit:contain}
+.fp img{padding:4%}
+.card.wm .fr img{object-position:center 15%}
+.fr{transform:perspective(1200px) rotateY(0deg)}
+.fp{background:var(--sheet);transform:perspective(1200px) rotateY(180deg)}
+.plan-mode .card:not(.np) .fr{transform:perspective(1200px) rotateY(-180deg)}
+.plan-mode .card:not(.np) .fp{transform:perspective(1200px) rotateY(0deg)}
+.fine .card.on:hover .fr img{transform:scale(1.035)}
+.card .lb,.card .cote,.card .mk{opacity:0;transition:opacity .4s var(--e)}
+.card.on .lb,.card.on .cote,.card.on .mk{opacity:1}
+.lb{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);font-size:11px;line-height:14px;padding:3px 6px;background:var(--paper);color:var(--ink)}
+.cote{position:absolute;left:0;right:0;bottom:calc(100% + 12px);height:13px;display:flex;justify-content:space-between;align-items:center;padding:0 6px;font-size:11px;line-height:13px;border-inline:1px solid rgba(0,0,0,.6);white-space:nowrap}
+.cote::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.6)}
+.cote span{position:relative;background:var(--paper);padding:0 4px}
+.mk{position:absolute;inset:-9px;pointer-events:none;border:1px solid rgba(0,0,0,.55);-webkit-mask:linear-gradient(#000 0 0) 0 0/12px 12px no-repeat,linear-gradient(#000 0 0) 100% 0/12px 12px no-repeat,linear-gradient(#000 0 0) 0 100%/12px 12px no-repeat,linear-gradient(#000 0 0) 100% 100%/12px 12px no-repeat;mask:linear-gradient(#000 0 0) 0 0/12px 12px no-repeat,linear-gradient(#000 0 0) 100% 0/12px 12px no-repeat,linear-gradient(#000 0 0) 0 100%/12px 12px no-repeat,linear-gradient(#000 0 0) 100% 100%/12px 12px no-repeat}
+.counter{position:absolute;left:var(--m);bottom:8px;z-index:200;display:flex;align-items:flex-start;gap:8px;pointer-events:none}
+.counter .lbl{display:none}
+.counter .tot{font-size:12px;padding-top:6px}
+.num{position:relative;display:block;width:1.12em;height:.8em;font-size:88px;line-height:.8;font-stretch:78%;font-weight:400;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.num span{position:absolute;left:0;top:0;white-space:nowrap}
+.cons{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.cons line{stroke:#000;stroke-opacity:.14;stroke-width:1;stroke-dasharray:4 6}
+.fiche,.cart4,.hl{display:none}
+.minfo{position:absolute;left:var(--m);right:var(--m);top:calc(var(--cy) + 26vw + 36px);z-index:3}
+.minfo .ic{font-size:12px;line-height:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.minfo .ic i{display:inline-block;width:10px;height:10px}
+.minfo .in{font-family:var(--s);font-size:26px;line-height:1.05;text-transform:uppercase;margin-top:6px}
+.minfo .ix{font-size:14px;line-height:20px;margin-top:6px;max-width:40ch}
+.ma{display:flex;gap:24px;margin-top:4px;font-size:14px}
+@media(min-width:1024px){
+ .home-s{--cy:50%;--col:calc((100vw - 216px) / 12)}
+ .card{--cw:min(26vw,400px)}
+ .card.pt{width:calc(var(--cw)*.62)}
+ .minfo{display:none}
+ .counter{left:200px;bottom:22px;gap:16px}
+ .counter .lbl{display:block;font-size:12px;padding-top:12px;width:72px}
+ .counter .tot{padding-top:12px}
+ .num{font-size:clamp(120px,12.5vw,190px)}
+ /* Fiche à gauche : colonnes 1 à 3 */
+ .fiche{display:block;position:absolute;left:20px;top:calc(50% - 48px);width:calc(3*var(--col) + 32px);z-index:3}
+ .fk{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 12px;font-size:13px;line-height:16px}
+ .fk dt{opacity:.62}
+ .fiche .u{margin-top:8px;font-size:13px}
+ /* Cartouche du projet actif : colonnes 9 à 12, rythme de 8 px */
+ .cart4{display:grid;position:absolute;z-index:3;left:calc(20px + 8*(var(--col) + 16px));width:calc(4*var(--col) + 48px);top:calc(50% - 120px);grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px;align-items:start}
+ .cart4 .c-n,.cart4 .c-c{font-size:12px;line-height:16px;font-variant-caps:all-small-caps;letter-spacing:.08em}
+ .cart4 .c-n{grid-column:1}
+ .cart4 .c-c{grid-column:2/5}
+ .cart4 .c-t{grid-column:1/-1;margin-top:16px;font-family:var(--s);font-size:clamp(32px,3vw,48px);line-height:1;text-transform:uppercase;letter-spacing:.01em}
+ .cart4 .c-t .rl{white-space:nowrap}
+ .cart4 .c-r{grid-column:1/-1;display:block;height:1px;background:#000;margin:16px 0}
+ .cart4 .c-d{grid-column:1/3;font-size:13px;line-height:16px}
+ .cart4 .c-sw{grid-column:3/5;display:grid;gap:8px;font-size:11px;line-height:16px}
+ .cart4 .c-sw .sq{display:flex;gap:4px}
+ .cart4 .c-sw i{display:block;width:16px;height:16px}
+ .cart4 .c-sw span+span{opacity:.62}
+ .cart4 .c-data{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px;margin-top:24px;border-top:1px solid var(--rule);padding-top:8px}
+ .cart4 .c-data dt{font-size:11px;line-height:16px;opacity:.62}
+ .cart4 .c-data dd{font-size:13px;line-height:16px}
+ .hl{display:block;position:absolute;top:50%;height:1px;left:calc(20px + 3*var(--col) + 32px + 16px);right:calc(100vw - (20px + 8*(var(--col) + 16px)) + 16px);background:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 4px,transparent 4px 10px);z-index:0}
+}
+.mo .frame>*,.mo .fiche,.mo .cart4,.mo .counter,.mo .minfo,.mo .cons,.mo .hl{transition:opacity .8s var(--e) var(--dl,0s),translate .8s var(--e) var(--dl,0s)}
+html.intro .frame>*,html.intro .fiche,html.intro .cart4,html.intro .counter,html.intro .minfo,html.intro .cons,html.intro .hl{opacity:0;translate:0 16px}
+
+/* Pages défilantes */
+.pg{position:relative;z-index:1;padding:88px var(--m) 96px;min-height:100vh}
+@media(min-width:1024px){.pg{padding:176px 20px 128px 200px}}
+.big{font-family:var(--s);font-size:clamp(56px,10vw,168px);line-height:.9;font-weight:400;letter-spacing:-.01em}
+.foot{margin-top:128px;border-top:1px solid #000;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+
+/* Index */
+.ih{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.isum{max-width:38ch;font-size:13px;line-height:18px}
+.ictl{margin-top:32px;display:flex;flex-wrap:wrap;gap:0 32px;align-items:center;border-top:1px solid #000;padding-top:4px}
+.grp{display:flex;flex-wrap:wrap;gap:0 16px}
+.tg{min-height:44px;display:inline-flex;align-items:center;font-size:14px;opacity:.62}
+.tg[aria-pressed="true"]{opacity:1}
+.tg[aria-pressed="true"] [data-roll]{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:2px}
+.ibody{margin-top:16px;display:grid;gap:32px}
+.pane{display:none}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;line-height:20px}
+.tbl th{font-weight:400;font-size:12px;opacity:.62;text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid #000}
+.tbl td{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);vertical-align:middle;transition:opacity .2s}
+.tbl tr{position:relative}
+.tbl tr.sep td{padding-top:40px;border-bottom:1px solid #000;font-size:12px;opacity:.62}
+.tbl .num{text-align:right}
+.stretch::after{content:"";position:absolute;inset:0}
+.tbl .c-t a{font-family:var(--s);font-size:18px;text-transform:uppercase}
+.tbl .sub{display:block;font-size:12px;line-height:16px;opacity:.62}
+.tbl .tt{display:block;width:84px;aspect-ratio:3/2;overflow:hidden;background:var(--t3)}
+.tt img,.ci img,.pane img,.pni img{display:block;width:100%;height:100%;object-fit:cover}
+.t-s,.t-m{display:none}
+.tbl tr:has(.stretch:focus-visible){outline:2px solid #000;outline-offset:-2px}
+@media(min-width:768px){.t-s{display:table-cell}.tbl .sub{display:none}}
+@media(min-width:1024px){.t-m{display:table-cell}}
+@media(hover:hover){.idx tbody:hover tr:not(:hover):not(.sep) td{opacity:.55}}
+@media(min-width:1280px) and (hover:hover) and (pointer:fine){.ibody{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.pane{display:block;position:sticky;top:176px;align-self:start}.tbl .c-th{display:none}}
+.pane .med{background:var(--t3)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 8px}
+.cards a{display:grid;gap:8px}
+.ci{display:block;overflow:hidden;background:var(--t3);aspect-ratio:4/3}
+.ct{font-family:var(--s);font-size:17px;line-height:1.15;text-transform:uppercase}
+.ct .rl{white-space:normal}
+.cmeta{font-size:12px;opacity:.62}
+@media(min-width:768px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 16px}}
+@media(min-width:1280px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cart{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;border-top:1px solid #000;padding-top:8px;margin-top:8px;font-size:12px;line-height:16px}
+.cart .u{min-height:32px;margin-top:4px}
+
+/* Projet */
+.pj{display:grid;row-gap:32px;padding:88px var(--m) 96px;position:relative;z-index:1}
+.pjs{display:grid;gap:16px;align-content:start}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px}
+.pab{font-size:15px;line-height:22px;max-width:46ch}
+.pjs .fk{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 12px;font-size:13px;line-height:17px;border-top:1px solid #000;padding-top:8px}
+.pjs .fk dt{opacity:.62}
+.pjs .sw2{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.pjs .sw2 i{display:block;width:12px;height:12px}
+.pnx{display:grid;gap:0;border-top:1px solid var(--rule);padding-top:4px}
+.pnx a{min-height:44px;display:flex;gap:8px;align-items:center;font-size:13px}
+.pjc{display:grid;gap:64px;min-width:0}
+.pjt h1{font-family:var(--s);font-weight:400;font-size:clamp(40px,6vw,96px);line-height:.95;text-transform:uppercase;margin-top:8px}
+.state{display:inline-block;margin-top:12px;font-size:12px;line-height:16px;padding:4px 8px;border:1px solid #000}
+.pl{min-width:0}
+.med{position:relative;display:block;width:100%;overflow:hidden;background:var(--t3)}
+.med img{display:block;width:100%;height:100%;object-fit:cover}
+.med.wm img{object-position:center 15%}
+.med.dwg{background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule)}
+.med.dwg img{object-fit:contain}
+.med[data-zoom]{cursor:zoom-in}
+.note h2{font-family:var(--s);font-weight:400;font-size:22px;line-height:1.1;text-transform:uppercase;margin-bottom:8px}
+.note p,.note li{max-width:58ch;font-size:15px;line-height:23px}
+.note p+p,.note p+ul,.note ul+p{margin-top:8px}
+.note ul li{padding-left:16px;position:relative}
+.note ul li::before{content:"–";position:absolute;left:0}
+.note blockquote{margin:0;font-family:var(--s);font-size:clamp(20px,2vw,28px);line-height:1.2;max-width:34ch}
+.pend{border-top:1px solid #000;padding-top:16px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 8px;align-items:start}
+@media(min-width:768px){.duo{gap:32px 16px}}
+.pnext{display:grid;gap:12px;border-top:1px solid #000;padding-top:16px}
+.pnn{font-family:var(--s);font-size:clamp(32px,5vw,72px);line-height:1;text-transform:uppercase}
+.pnn .rl{white-space:normal}
+.pni{display:block;width:min(100%,320px);aspect-ratio:3/2;overflow:hidden;background:var(--t3)}
+.pjm{display:none}
+@media(min-width:1024px){
+ .pj{grid-template-columns:minmax(240px,1fr) minmax(0,46vw) minmax(64px,1fr);column-gap:48px;padding:176px 20px 160px}
+ .pjs{position:sticky;top:176px;align-self:start;max-height:calc(100vh - 196px);overflow:auto}
+ .pjm{display:grid;gap:2px;position:sticky;top:176px;align-self:start;justify-self:end;width:56px;max-height:calc(100vh - 196px);overflow:auto}
+ .pjm button{display:block;width:56px;padding:4px 0;opacity:.45;transition:opacity .25s var(--e)}
+ .pjm button:hover,.pjm button[aria-current="true"]{opacity:1}
+ .pjm i{display:block;width:100%;aspect-ratio:var(--r);overflow:hidden;background:var(--t3);outline:1px solid transparent;outline-offset:3px;transition:outline-color .25s}
+ .pjm i.d{background:var(--sheet)}
+ .pjm img{display:block;width:100%;height:100%;object-fit:cover}
+ .pjm i.d img{object-fit:contain}
+ .pjm button[aria-current="true"] i{outline-color:#000}
+}
+.zoom{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:var(--sheet);color:var(--ink)}
+.zoom::backdrop{background:var(--sheet)}
+.zh{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 var(--m);border-bottom:1px solid #000;min-height:60px;background:var(--paper)}
+.zb{overflow:auto;height:calc(100dvh - 61px);padding:var(--m)}
+.zb img{max-width:none;height:auto;display:block;margin:0 auto}
+
+/* À propos : affiche */
+.ab{position:relative;z-index:1;padding:88px var(--m) 96px}
+.poster{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:8px;row-gap:48px}
+.ab-list{grid-column:1/-1;font-family:var(--s);font-size:clamp(20px,2.05vw,30px);line-height:1.1;text-transform:uppercase}
+.ghost{grid-column:1/-1;position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:8px;padding:28px 0 32px}
+.gd{display:block;font-stretch:78%;font-weight:500;font-size:clamp(112px,24vw,400px);line-height:.78;letter-spacing:-.05em;color:#fff;user-select:none}
+.gd.r{text-align:right}
+.portrait{width:clamp(140px,19vw,300px)}
+.portrait .med{aspect-ratio:1084/1511;background:var(--t2)}
+.gcap{position:absolute;font-family:var(--s);text-transform:uppercase;font-size:clamp(14px,1.5vw,22px);line-height:1.1}
+.gcap.a{left:0;top:0}
+.gcap.b{right:0;bottom:0;text-align:right;max-width:24ch}
+.cols{grid-column:1/-1;display:grid;grid-template-columns:1fr;gap:32px}
+.cols h2,.reg>h2,.abt h2{font-size:12px;line-height:16px;font-weight:400;opacity:.62;margin-bottom:12px}
+.cols li{font-size:13px;line-height:18px}
+.cols li+li{margin-top:4px}
+.cols .xp li{font-size:12px;line-height:16px}
+.manif{font-family:var(--s);text-transform:uppercase;font-size:clamp(22px,2.2vw,32px);line-height:1.08}
+.abt{margin-top:128px;display:grid;gap:32px;border-top:1px solid #000;padding-top:16px}
+.abt .tx p{font-size:18px;line-height:28px;max-width:52ch}
+.abt .tx p+p{margin-top:16px}
+.abt figure{max-width:360px}
+.abt .med{aspect-ratio:1168/1497}
+.reg{margin-top:128px;border-top:1px solid #000;padding-top:16px}
+.rg{display:grid;gap:56px 16px;margin-top:24px}
+.rg h3{font-family:var(--s);font-weight:400;font-size:22px;line-height:1.1;text-transform:uppercase;margin:12px 0 6px}
+.rg p{font-size:14px;line-height:21px;max-width:44ch}
+.rg .med{aspect-ratio:3/4}
+.abcta{margin-top:128px;border-top:1px solid #000;padding-top:16px}
+.abcta a{display:inline-block}
+@media(min-width:768px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.rg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){
+ .ab{padding:20px 20px 128px}
+ .poster{column-gap:16px;min-height:100vh;grid-template-rows:auto 1fr auto;row-gap:24px;padding-bottom:20px}
+ .ab-list{grid-column:8/12;margin-top:72px}
+ .ghost{align-self:center}
+ .cols{grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+ .c1{grid-column:1/4}.c2{grid-column:4/6}.c3{grid-column:6/8}.c4{grid-column:8/11}.c5{grid-column:11/13}
+ .abt,.reg,.abcta{margin-left:180px}
+ .abt{grid-template-columns:minmax(0,7fr) minmax(0,4fr);column-gap:64px;align-items:start}
+ .rg{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* Contact */
+.clead{margin-top:24px;max-width:52ch;font-size:16px;line-height:24px}
+.cmail{display:inline-block;margin-top:48px;font-family:var(--s);font-size:clamp(18px,5vw,76px);line-height:1.05;overflow-wrap:anywhere}
+.copy{margin-top:8px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px}
+.ckv{margin-top:64px;display:grid;grid-template-columns:120px minmax(0,1fr);border-top:1px solid #000;font-size:15px;line-height:20px;max-width:760px}
+.ckv dt,.ckv dd{border-bottom:1px solid var(--rule);min-height:48px;display:flex;align-items:center;padding:4px 0}
+.ckv dt{opacity:.62;font-size:13px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{.frame,#cur,.gl,#curtain,.pjm,.mbtn{display:none!important}[data-spring]{opacity:1!important}html.home,html.home body{overflow:visible;height:auto}}
+/* Fond sans lignes (demande de Camille, 20 oct.) */
+.gl,.cons,.hl{display:none!important}
+/* Accueil : plus de noms de matières ; ligne Lieu / Année / Surface / Logiciel en lecture secondaire (23 oct.) */
+.cart4 .c-sw span+span{display:none!important}
+.cart4 .c-data{margin-top:20px;padding-top:6px;border-top-color:rgba(0,0,0,.08)}
+.cart4 .c-data dt{font-size:10px!important;line-height:14px!important;opacity:.45!important;letter-spacing:.02em}
+.cart4 .c-data dd{font-size:11px!important;line-height:14px!important;opacity:.6!important}
+
+/* Bloc projet de l'accueil : 3 niveaux de lecture (23 oct.)
+   1. le nom ; 2. la palette et la description ; 3. le N°, la catégorie et les données */
+@media(min-width:1024px){
+ .cart4{row-gap:0}
+ .cart4 .c-k{grid-column:1/-1;display:flex;gap:16px;align-items:baseline;font-size:11px;line-height:14px;letter-spacing:.08em;text-transform:uppercase;font-variant-caps:normal;color:rgba(0,0,0,.5)}
+ .cart4 .c-k .c-n{color:#000;min-width:calc(var(--col) + 16px)}
+ .cart4 .c-t{margin-top:0!important;font-size:clamp(52px,5vw,80px)!important;line-height:.92!important;letter-spacing:-.005em}
+ .cart4 .c-r{margin:20px 0 0!important}
+ .cart4 .c-pal{grid-column:1/-1;display:flex;gap:2px;height:6px;margin-top:32px}
+ .cart4 .c-pal i{display:block;height:100%;flex-basis:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+ .cart4 .c-d{grid-column:1/4!important;margin-top:24px;font-size:15px!important;line-height:22px!important;max-width:34ch;color:#111}
+ .cart4 .c-data{margin-top:10px!important;border-top:0!important;padding-top:0!important}
+}
+.rl{-webkit-user-select:none;user-select:none}
+.cart4 .wm{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.cart4 .wm>span{display:inline-block}
+.cart4 .c-pal i{transform-origin:0 50%}
+.cart4 .c-data dd{font-variant-numeric:tabular-nums}
+.minfo .m-pal{display:inline-flex;gap:2px;width:48px;height:4px}
+.minfo .m-pal i{display:block;height:100%;width:auto;flex-basis:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.c-cta{display:none}
+@media(min-width:1024px){.c-cta{display:inline-flex;position:absolute;right:20px;bottom:20px;z-index:4;align-items:center;gap:8px;min-height:44px;font-size:14px}.c-cta .c-ar{transition:transform .3s var(--e)}.c-cta:hover .c-ar{transform:translateX(4px)}}
+html.intro .c-cta{opacity:0;translate:0 16px}.mo .c-cta{transition:opacity .8s var(--e) var(--dl,0s),translate .8s var(--e) var(--dl,0s)}
+/* Titre du projet : lien vers le projet */
+.c-tl{color:inherit;text-decoration:none;display:inline}
+/* Compteur des projets : plus grand, calé tout à gauche, intitulé au-dessus */
+@media(min-width:1024px){
+ .counter{left:20px!important;bottom:20px!important;display:grid!important;grid-template-columns:auto auto;column-gap:12px!important;row-gap:12px;align-items:start}
+ .counter .lbl{display:none!important}
+ .counter .num{width:.98em!important;font-size:clamp(90px,10.5vw,160px)!important;margin-left:-.04em}
+ .counter .tot{display:none!important}
+}
+/* Carrousel : l'image seule, sans cote, coins ni légende (demande de Camille, 23 oct.) */
+.card .lb,.card .cote,.card .mk{display:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-skip>Aller au contenu</a>
+<div id="cur" aria-hidden="true"><i></i></div>
+<div class="gl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<header class="frame" id="frame">
+  <a class="logo hv" href="#/" aria-label="Enzo Martin, accueil" style="--dl:.05s"><span data-roll>ENZO</span></a>
+  <p class="lmeta" aria-hidden="true" style="--dl:.1s">© 2026, Bordeaux · La Rochelle</p>
+  <nav class="nav" aria-label="Navigation principale" style="--dl:.15s">
+    <p class="mini dim">Menu</p>
+    <ul>
+      <li><a class="hv" data-nav="home" href="#/"><span class="ar" aria-hidden="true">→</span><span data-roll>Projets</span></a></li>
+      <li><a class="hv" data-nav="index" href="#/index"><span class="ar" aria-hidden="true">→</span><span data-roll>Index</span></a></li>
+      <li><a class="hv" data-nav="about" href="#/a-propos"><span class="ar" aria-hidden="true">→</span><span data-roll>À propos</span></a></li>
+      <li><a class="hv" data-nav="contact" href="#/contact"><span class="ar" aria-hidden="true">→</span><span data-roll>Contact</span></a></li>
+    </ul>
+  </nav>
+  <div class="vue mini" style="--dl:.25s"><span class="dim">Vue</span><button type="button" class="hv" data-view aria-pressed="false" aria-label="Vue en plan"><span data-roll data-t0="Rendu" data-t1="Plan">Rendu</span></button><span aria-hidden="true">—</span></div>
+  <p class="clock mini" style="--dl:.3s"><span class="dim">Bordeaux · La Rochelle</span><br><span id="clk">--:--</span></p>
+  <p class="mail mini" style="--dl:.35s"><span class="dim">Pour écrire</span><a class="hv" href="mailto:enzo.martin17@ynov.com"><span data-roll class="ul">enzo.martin17@ynov.com</span></a></p>
+  <p class="hint" aria-hidden="true" style="--dl:.5s"><span class="h-d">Molette, flèches ou glisser</span><span class="h-m">Glisser pour changer de projet</span></p>
+  <button class="mbtn hv" type="button" aria-expanded="false" aria-controls="mnav" style="--dl:.15s"><span data-roll>Menu</span></button>
+</header>
+
+<div id="mnav" hidden>
+  <nav aria-label="Menu">
+    <ul>
+      <li><a class="big-l hv" data-nav="home" href="#/"><span data-roll>Projets</span></a></li>
+      <li><a class="big-l hv" data-nav="index" href="#/index"><span data-roll>Index</span></a></li>
+      <li><a class="big-l hv" data-nav="about" href="#/a-propos"><span data-roll>À propos</span></a></li>
+      <li><a class="big-l hv" data-nav="contact" href="#/contact"><span data-roll>Contact</span></a></li>
+    </ul>
+  </nav>
+  <p class="mini"><a class="u" href="mailto:enzo.martin17@ynov.com"><span data-roll>enzo.martin17@ynov.com</span></a><br><span class="dim">Bordeaux · La Rochelle</span></p>
+  <button class="mclose hv" type="button"><span data-roll>Fermer</span></button>
+</div>
+
+<main id="main" tabindex="-1">
+
+<!-- ACCUEIL -->
+<section id="p-home" class="home-s" aria-labelledby="h-home">
+  <h1 class="sr" id="h-home" tabindex="-1">Enzo Martin, étudiant en architecture d’intérieur, Bordeaux et La Rochelle : projets</h1>
+  <p class="sr" id="car-help">Molette, flèches haut et bas ou glisser pour changer de projet, Entrée pour ouvrir le projet affiché. La liste complète, avec les ateliers, est dans l’index.</p>
+  <svg class="cons" aria-hidden="true"><line id="diag" x1="0" y1="0" x2="0" y2="0"/></svg>
+  <span class="hl" aria-hidden="true" style="--dl:.5s"></span>
+  <div class="stage" id="stage" tabindex="0" role="region" aria-roledescription="carrousel" aria-label="Projets" aria-describedby="car-help">
+    <div class="river" id="river">
+      <div class="counter" aria-hidden="true" style="--dl:.35s"><span class="lbl">Projets choisis</span><span class="num" id="cnum"><span>01</span></span><span class="tot">/07</span></div>
+    </div>
+  </div>
+  <div class="fiche" id="fiche" style="--dl:.45s"></div>
+  <div class="cart4" id="cart4" style="--dl:.4s"></div>
+  <div class="minfo" style="--dl:.4s">
+    <div id="mtxt"></div>
+    <div class="ma"><a class="u hv" id="mopen" href="#/projet/eclipse"><span data-roll>Ouvrir le projet</span></a><button class="u hv" type="button" data-view aria-pressed="false"><span data-roll data-t0="Voir le plan" data-t1="Voir le rendu">Voir le plan</span></button></div>
+  </div>
+</section>
+
+<!-- INDEX -->
+<section id="p-index" class="pg" hidden aria-labelledby="h-index">
+  <div class="ih">
+    <h1 class="big morph" id="h-index" tabindex="-1" data-a="Index," data-b="Archive," aria-label="Index des projets et des ateliers">Index,</h1>
+    <p class="isum" id="isum" aria-live="polite"></p>
+  </div>
+  <div class="ictl">
+    <div class="grp" role="group" aria-label="Vue"><button type="button" class="tg hv" data-iv="liste" aria-pressed="true"><span data-roll>Liste</span></button><button type="button" class="tg hv" data-iv="grille" aria-pressed="false"><span data-roll>Grille</span></button></div>
+    <div class="grp" id="fprog" role="group" aria-label="Afficher"></div>
+  </div>
+  <div class="ibody">
+    <div class="ilist">
+      <table class="tbl idx" id="tbl">
+        <caption class="sr">Index des projets et des ateliers d’Enzo Martin</caption>
+        <thead><tr><th class="c-th" scope="col"><span class="sr">Aperçu</span></th><th scope="col">N°</th><th class="t-s" scope="col">Date</th><th scope="col">Projet</th><th class="t-m" scope="col">Lieu</th><th class="t-s" scope="col">Programme</th><th class="t-s num" scope="col">m²</th><th class="t-m" scope="col">Cadre</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+      <ul class="cards" id="cards" hidden></ul>
+    </div>
+    <div class="pane" id="pane" aria-hidden="true"></div>
+  </div>
+  <footer class="foot mini"><span>Enzo Martin, étudiant en architecture d’intérieur, Ynov Campus Bordeaux.</span><span class="dim">Bordeaux · La Rochelle, © 2026</span></footer>
+</section>
+
+<!-- PROJET -->
+<section id="p-projet" hidden aria-labelledby="h-projet"><div class="pj" id="pj"></div></section>
+
+<!-- À PROPOS -->
+<section id="p-about" class="ab" hidden aria-labelledby="h-about">
+  <h1 class="sr" id="h-about" tabindex="-1">À propos d’Enzo Martin, étudiant en architecture d’intérieur, entre Bordeaux et La Rochelle</h1>
+  <div class="poster">
+    <ul class="ab-list" aria-label="En quelques mots">
+      <li data-spring="0">Créatif depuis l’enfance</li>
+      <li data-spring="1">Entre Bordeaux et La Rochelle</li>
+      <li data-spring="2">Dix ans de natation</li>
+      <li data-spring="3">Voyages : Europe, Caraïbes, Tunisie</li>
+      <li data-spring="4">Vise la scénographie</li>
+    </ul>
+    <div class="ghost">
+      <span class="gcap a" data-spring="2">Portfolio</span>
+      <span class="gd" aria-hidden="true" data-spring="0">20</span>
+      <figure class="portrait" data-spring="1"><div class="med"><img src="assets/enzo/portrait-ocean.jpg" width="1084" height="1511" alt="Enzo Martin, de profil, face à l’océan, en t-shirt blanc, un pull noir noué sur les épaules" loading="lazy" decoding="async"></div><figcaption class="cart"><span>000</span><span>Enzo Martin<br><span class="dim">Face à l’océan</span></span></figcaption></figure>
+      <span class="gd r" aria-hidden="true" data-spring="1">26</span>
+      <span class="gcap b" data-spring="3">Architecture d’intérieur, Bordeaux · La Rochelle</span>
+    </div>
+    <div class="cols">
+      <section class="c1" data-spring="0"><h2>Parcours</h2><ul>
+        <li><span data-count="2025" data-from="2000">2025</span> à aujourd’hui : Bachelor Architecture d’intérieur, Ynov Campus Bordeaux</li>
+        <li>Avril 2025 : concours national Ynov × Formica, une chambre d’hôtel de 20 m² (Provennica)</li>
+        <li>2025 : baccalauréat général, mention assez bien, lycée Léonce Vieljeux, La Rochelle</li>
+        <li>Stage chez Lionel Coutier, agence d’architecture, La Rochelle : logiciels, visites de chantier, rencontres avec les clients</li>
+        <li>Février 2022 : stage chez Grégory Ligonie, décors d’aquarium, Andilly (17)</li>
+      </ul></section>
+      <section class="c2" data-spring="1"><h2>Logiciels</h2><ul><li>ArchiCAD</li><li>AutoCAD</li><li>SketchUp</li><li>Twinmotion</li><li>Enscape</li><li>Photoshop</li><li>InDesign</li><li>Illustrator</li></ul></section>
+      <section class="c3" data-spring="2"><h2>Qualités et langues</h2><ul><li>Créatif</li><li>Leadership</li><li>À l’écoute</li><li>Curieux</li><li>Anglais, bon niveau</li></ul></section>
+      <section class="c4" data-spring="3"><h2>Démarche</h2><p class="manif">Observer un lieu pour comprendre ce qui fait son charme et son histoire.</p></section>
+      <section class="c5 xp" data-spring="4"><h2>Expériences</h2><ul><li>Hiver 2025 : poissonnier, Super U Marans</li><li>Printemps 2025 : caissier, Carrefour Bordeaux</li><li>Juillet 2025 : manutentionnaire chez Extruplast et ouvrier chez ERBTP, La Rochelle</li><li>Étés 2019, 2021 et 2022 : bénévole, encadrant de natation et épicier à la piscine municipale de Marans</li></ul></section>
+    </div>
+  </div>
+  <section class="abt" aria-labelledby="h-abt">
+    <div class="tx" data-spring="0">
+      <h2 id="h-abt">En quelques lignes</h2>
+      <p>Créatif depuis l’enfance, j’ai toujours imaginé le monde autour de moi. L’architecture d’intérieur s’est imposée naturellement.</p>
+      <p>J’aime observer un lieu pour comprendre ce qui fait son charme et son histoire.</p>
+      <p>Dès le collège, deux stages de 3e m’ont conforté : l’un dans un cabinet d’architecte, l’autre en scénographie et architecture d’intérieur.</p>
+      <p>Après un bac général, j’ai rejoint Ynov Bordeaux en architecture d’intérieur. Mon objectif : la scénographie et l’architecture d’intérieur, pour donner corps à mes idées.</p>
+    </div>
+    <figure data-spring="1"><div class="med"><img src="assets/enzo/portrait-micro.jpg" width="1168" height="1497" alt="Enzo Martin au micro, en lumière rouge, pendant une prise de parole" loading="lazy" decoding="async"></div><figcaption class="cart"><span>001</span><span>Prise de parole<br><span class="dim">Au micro</span></span></figcaption></figure>
+  </section>
+  <section class="reg" aria-labelledby="h-reg">
+    <h2 id="h-reg">Regards : les lieux qui l’ont marqué</h2>
+    <ul class="rg">
+      <li data-spring="0"><div class="med"><img src="assets/carnet/ephemera-under-the-sea.jpg" width="1654" height="2255" alt="Ephemera « Under the Sea » : salle de restaurant plongée dans un décor sous-marin projeté sur écrans" loading="lazy" decoding="async"></div><h3>Ephemera « Under the Sea »</h3><p>Une chaîne de restaurants immersifs. Le décor sous l’océan repose sur un travail de lumière et de projection sur écrans. Ce lieu l’intéresse parce qu’il vise la scénographie.</p></li>
+      <li data-spring="1"><div class="med"><img src="assets/carnet/maison-du-chat.jpg" width="1657" height="2178" alt="La Maison du Chat, maison néo-normande avec un chat noir sculpté sur le toit" loading="lazy" decoding="async"></div><h3>La Maison du Chat</h3><p>Construite en 1926 par l’architecte Maurice Morguet. Elle doit son nom au chat noir sculpté sur son toit, et c’est la seule maison néo-normande de sa rue. Enzo la regarde depuis l’enfance.</p></li>
+      <li data-spring="2"><div class="duo"><div class="med"><img src="assets/carnet/matmata-troglodyte-01.jpg" width="1054" height="1480" alt="Matmata, habitat troglodyte berbère creusé dans le sol" loading="lazy" decoding="async"></div><div class="med"><img src="assets/carnet/matmata-troglodyte-02.jpg" width="1050" height="1475" alt="Matmata, seconde vue de l’habitat troglodyte" loading="lazy" decoding="async"></div></div><h3>Les troglodytes de Matmata, Tunisie</h3><p>Un habitat berbère creusé dans le sol pour se protéger de la chaleur du Sahara. Ces maisons sont devenues un symbole, et un décor de <i>Star Wars</i>.</p></li>
+      <li data-spring="0"><div class="duo"><div class="med"><img src="assets/carnet/tozeur-medina-01.jpg" width="495" height="660" alt="Médina de Tozeur, murs en briques d’argile ocre à motifs" loading="lazy" decoding="async"></div><div class="med"><img src="assets/carnet/tozeur-medina-02.jpg" width="1046" height="1471" alt="Médina de Tozeur, seconde vue" loading="lazy" decoding="async"></div></div><h3>La médina de Tozeur</h3><p>Un mini-village autour d’une cour intérieure, en briques d’argile ocre. Les motifs des briques répondent aux couleurs des tapis et des échoppes. La plus belle qu’il ait vue.</p></li>
+      <li data-spring="1"><div class="med"><img src="assets/carnet/grand-theatre-bordeaux.jpg" width="1429" height="2094" alt="Grand Théâtre de Bordeaux, l’escalier à double volée et la hauteur au-dessus" loading="lazy" decoding="async"></div><h3>Le Grand Théâtre de Bordeaux</h3><p>Un monument néoclassique du XVIIIe siècle. Il en retient surtout l’escalier à double volée et l’immense hauteur au-dessus.</p></li>
+    </ul>
+  </section>
+  <div class="abcta"><p class="mini dim">Un stage, un projet, une question</p><a class="big morph" href="#/contact" data-a="Écrire," data-b="Contact," aria-label="Écrire à Enzo, page contact">Écrire,</a></div>
+</section>
+
+<!-- CONTACT -->
+<section id="p-contact" class="pg" hidden aria-labelledby="h-contact">
+  <h1 class="big morph" id="h-contact" tabindex="-1" data-a="Écrire," data-b="Bonjour," aria-label="Contact">Écrire,</h1>
+  <p class="clead" data-spring="0">Pour un stage, un projet ou une question sur un de ses travaux, écrivez à Enzo par e-mail.</p>
+  <a class="cmail hv" href="mailto:enzo.martin17@ynov.com" data-spring="1"><span data-roll>enzo.martin17@ynov.com</span></a>
+  <div class="copy"><button type="button" class="u hv" id="copy"><span data-roll>Copier l’adresse</span></button><span id="copied" aria-live="polite" class="dim"></span></div>
+  <dl class="ckv" data-spring="2">
+    <dt>Lieux</dt><dd>Bordeaux · La Rochelle</dd>
+    <dt>Formation</dt><dd>Bachelor Architecture d’intérieur, Ynov Campus Bordeaux, depuis 2025</dd>
+    <dt>Langues</dt><dd>Français, anglais (bon niveau)</dd>
+  </dl>
+  <footer class="foot mini"><span>Enzo Martin, étudiant en architecture d’intérieur, Ynov Campus Bordeaux.</span><span class="dim">Bordeaux · La Rochelle, © 2026</span></footer>
+</section>
+</main>
+
+<div id="curtain" aria-hidden="true"><span id="ct"></span></div>
+
+<div id="intro" hidden aria-hidden="true">
+  <svg class="ip" viewBox="0 0 800 520" fill="none" stroke="#000">
+    <path class="tr" pathLength="1" stroke-width="3" d="M60 430H740"/>
+    <path class="tr" pathLength="1" stroke-width="2.4" d="M120 430V160H470V430"/>
+    <path class="tr" pathLength="1" stroke-width="2.4" d="M500 430V260M720 430V260"/>
+    <path class="tr" pathLength="1" stroke-width="2.4" d="M500 260A110 110 0 0 1 590 151.8M630 151.8A110 110 0 0 1 720 260"/>
+    <path class="tr" pathLength="1" stroke-width=".8" d="M590 152L555 430M630 152L665 430"/>
+    <path class="tr" pathLength="1" stroke-width="1.2" d="M150 430V330H260V430M290 430V350H440V430M120 495H740V430"/>
+    <path class="tr" pathLength="1" stroke-width=".7" d="M770 160V430M762 160H778M762 430H778M610 140V260M602 260H618"/>
+    <g class="tx" fill="#000" stroke="none" font-family="Archivo, Arial, sans-serif"><text x="784" y="300" font-size="13">7,30</text><text x="618" y="210" font-size="13">3,45</text><text x="574" y="132" font-size="13">Oculus</text><text x="60" y="40" font-size="12">Eclipse, bibliothèque, Bordeaux. Coupe AA’</text></g>
+  </svg>
+  <div class="icut"></div>
+  <p class="iname"><span class="cm"><span class="c">E</span></span><span class="cm"><span class="c">N</span></span><span class="cm"><span class="c">Z</span></span><span class="cm"><span class="c">O</span></span></p>
+  <p class="isub">Enzo Martin, architecture d’intérieur, Bordeaux · La Rochelle</p>
+</div>
+<button id="skip" class="hv" type="button" hidden><span data-roll>Passer l’intro</span></button>
+
+<dialog class="zoom" id="zoom" aria-labelledby="zoom-t">
+  <div class="zh"><p id="zoom-t" class="mini"></p><button class="u hv" type="button" id="zoom-x"><span data-roll>Fermer</span></button></div>
+  <div class="zb" id="zoom-b" tabindex="0" aria-label="Dessin agrandi, faire défiler pour parcourir"></div>
+</dialog>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<script>
+(()=>{
+const d=document.documentElement,$=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const RM=d.classList.contains('rm'),E='cubic-bezier(.25,.46,.45,.94)',EC='cubic-bezier(.76,0,.24,1)';
+const DESK=matchMedia('(min-width:1024px)');
+const f=n=>Math.round(n*10)/10,wait=ms=>new Promise(r=>setTimeout(r,ms));
+const SP=(()=>{let x=0,v=0,p=[];for(let i=0;i<160;i++){v+=(-170*(x-1)-15*v)/60;x+=v/60;p.push(+x.toFixed(3));if(i>24&&Math.abs(x-1)<.002&&Math.abs(v)<.02)break}
+ return CSS.supports('animation-timing-function','linear(0, 1)')?{e:`linear(0, ${p.join(', ')})`,d:Math.round(p.length/60*1000)}:{e:'cubic-bezier(.34,1.3,.64,1)',d:700}})();
+
+/* ===== Contenu réel (contenu-enzo.md) =====
+   Image : I(fichier, largeur, hauteur, légende, précision, type)
+   type : r = rendu ou photo, w = rendu Twinmotion recadré (filigrane), d = dessin technique (agrandissable), m = matière */
+const I=(f,w,h,t,m,k='r')=>({f,w,h,t,m,k});
+const P=[
+ {n:'001',s:'eclipse',t:'Eclipse',cat:'Culture, bibliothèque',lieu:'Bordeaux, rue Saint-François',date:'Février 2026',m2:'500',cadre:'En binôme avec Alexis Rivet',log:'AutoCAD, Photoshop, InDesign',
+  ex:[['Budget','750 000 à 825 000 €'],['Mission','Réaménagement d’un lieu existant']],
+  c:['#32312F','#B3B1AD','#F4F2EE'],mn:['Béton sombre','Gris de lumière','Oculus'],
+  d:'Une ancienne galerie d’art et boulangerie devient une bibliothèque, sous un dôme percé d’un oculus.',
+  ab:'Transformer une ancienne galerie d’art et boulangerie en bibliothèque, sur 500 m², au 44 rue Saint-François à Bordeaux.',
+  cover:I('eclipse/ambiance-01-dome-oculus.jpg',1199,672,'Image d’ambiance — le dôme et son oculus',''),plan:I('eclipse/plan-rdc.jpg',2400,1833,'Plan du rez-de-chaussée','','d'),
+  imgs:[I('eclipse/ambiance-01-dome-oculus.jpg',1199,672,'Image d’ambiance — le dôme et son oculus','Image d’ambiance'),I('eclipse/ambiance-02-lumiere-rasante.jpg',665,1000,'Image d’ambiance — la lumière rasante','Image d’ambiance'),
+   {note:['Le programme','<p>Au rez-de-chaussée : un accueil, un grand escalier-gradin avec des assises, un dôme percé d’un oculus, la « Moon Room », un café-bar de 13,6 m de long, des moucharabiehs et des sanitaires.</p><p>Au sous-sol : une salle audiovisuelle, une cave de lecture en alcôves, un bureau, une bibliothèque et une réserve.</p>']},
+   I('eclipse/plan-rdc.jpg',2400,1833,'Plan du rez-de-chaussée — accueil, escalier-gradin, dôme, Moon Room, café-bar','Plan coté, AutoCAD','d'),
+   I('eclipse/plan-sous-sol.jpg',2400,1833,'Plan du sous-sol — salle audiovisuelle, cave de lecture, bibliothèque, réserve','Plan coté, AutoCAD','d'),
+   I('eclipse/coupe-aa.jpg',2400,1697,'Coupe AA’ — le dôme et la salle de lecture','Dôme de 3,45 m de haut, 7,30 m sous plafond','d'),
+   {pend:['Rendus à venir','Les rendus d’Eclipse sont en cours de préparation.']}]},
+ {n:'002',s:'maison-pey-berland',t:'Maison individuelle, place Pey-Berland',sh:'Maison Pey-Berland',cat:'Logement',lieu:'Bordeaux, place Pey-Berland',date:'Mars 2026',m2:'',cadre:'Exercice d’école, phase DCE',log:'ArchiCAD',
+  ex:[['Maître d’ouvrage','Mme Sicot (exercice)'],['Échelles','RDC 1:75, étage 1:50']],
+  c:['#EFECE6','#BDBBB6','#2B2B2B'],mn:['Papier','Poché gris','Trait'],
+  d:'Une suite parentale qui offre la vue sur la place depuis la chambre, la salle de bains et le dressing.',
+  ab:'Aujourd’hui, la vue exceptionnelle sur la place n’est possible que depuis la chambre. Objectif : une suite parentale avec vue sur la place depuis tous ses espaces.',
+  cover:I('maison-sicot/plan-r1-1-50.jpg',2400,1697,'Plan de l’étage, 1:50','','d'),plan:I('maison-sicot/plan-rdc-1-75.jpg',2400,1697,'Plan du rez-de-chaussée, 1:75','','d'),
+  imgs:[I('maison-sicot/plan-r1-1-50.jpg',2400,1697,'Plan de l’étage (R+1) — suite parentale : chambre, salle de bains, dressing','1:50, phase DCE','d'),
+   {note:['Les décisions','<ul><li>Une porte à galandage : l’espace reste fluide, avec la vue sur la place le jour, et se ferme le soir pour l’acoustique.</li><li>Un linéaire de dressing éclairé naturellement des deux côtés, avec vue sur la place.</li><li>Une salle de bains indépendante et fermée, isolée de la chambre pour préserver le sommeil, où l’on voit sans être vu en se douchant.</li></ul>']},
+   I('maison-sicot/plan-rdc-1-75.jpg',2400,1697,'Plan du rez-de-chaussée — cuisine, séjour, escalier','1:75, phase DCE','d'),
+   {note:['Au rez-de-chaussée','<p>Une grande cuisine orientée vers la terrasse, et un escalier qui arrive dans le séjour plutôt que contre un mur, avec un garde-corps qui transforme le couloir en bibliothèque.</p>']}]},
+ {n:'003',s:'brewpub',t:'Brewpub',cat:'Restauration',lieu:'',date:'Mars 2026',m2:'',cadre:'Projet d’école, d’un bar à une brasserie',log:'',
+  ex:[['Échelle','1:20'],['Zone','Le bar']],
+  c:['#D9C6AE','#B8BBBE','#2B2B2B'],mn:['Chêne','Inox','Trait'],
+  d:'Transformer un bar en brasserie : un comptoir de 5,22 m en chêne et inox qui s’enroule autour des poteaux.',
+  ab:'Transformer un bar en brasserie de type brewpub. Le dossier détaille la zone du bar au 1:20.',
+  cover:I('brewpub/plan-bar-1-20.jpg',2400,1659,'Plan du bar, 1:20','','d'),plan:I('brewpub/coupe-dd-1-20.jpg',2400,1659,'Coupe DD, 1:20','','d'),
+  imgs:[I('brewpub/plan-bar-1-20.jpg',2400,1659,'Plan du projet de bar — comptoir, caisses, machine à glaçons, zone cocktail','1:20, zone bar','d'),
+   {note:['Le comptoir','<ul><li>Un comptoir de 5,22 m, arrondi, qui s’enroule autour des poteaux existants.</li><li>Côté clients, un plan de travail en chêne de 40 mm. Côté service, un plan revêtu d’inox de 28 mm, avec dosseret.</li><li>Des caissons en mélaminé blanc, des racks à bouteilles, une zone cocktail, une machine à glaçons et un évier.</li></ul>']},
+   I('brewpub/coupe-dd-1-20.jpg',2400,1659,'Coupe DD — le comptoir, côté clients et côté service','1:20','d')]},
+ {n:'004',s:'le-mouvement',t:'Le Mouvement',cat:'Scénographie, commerce',lieu:'',date:'Mars 2026',m2:'',cadre:'En cours',log:'',st:'En cours',
+  ex:[],c:['#6C5A56','#B29C89','#2A1A14'],mn:['Taupe','Sable','Brun profond'],
+  d:'Projet en cours, dossier à venir.',ab:'Projet en cours, dossier à venir.',
+  cover:I('le-mouvement/rendu-01-boutique-arche.jpg',882,1076,'Rendu — boutique sous une arche',''),plan:null,
+  imgs:[I('le-mouvement/rendu-01-boutique-arche.jpg',882,1076,'Rendu — une boutique sous une arche','Projet en cours'),{pend:['En cours','Le dossier complet de ce projet est à venir.']}]},
+ {n:'005',s:'espejo-de-salar',t:'Espejo de Salar',cat:'Habitat, tiny house',lieu:'Salar d’Uyuni, Bolivie',date:'Novembre 2025',m2:'30',cadre:'En binôme avec Alexis Rivet',log:'AutoCAD, SketchUp, InDesign, Enscape',
+  ex:[],c:['#2D292A','#CEC0B3','#49628B'],mn:['Ardoise','Sel','Ciel du salar'],
+  d:'Une tiny house dans le salar d’Uyuni : trois façades en miroir reprennent le reflet du sol après la pluie.',
+  ab:'Créer une tiny house à l’endroit de son choix dans le monde, sur un site aux conditions climatiques ou de terrain difficiles. Le site choisi : le salar d’Uyuni, en Bolivie.',
+  cover:I('espejo-de-salar/rendu-01-exterieur-salar.jpg',1920,1080,'Rendu Enscape — extérieur dans le salar',''),plan:I('espejo-de-salar/plan-01.jpg',370,563,'Plan coté','','d'),
+  imgs:[I('espejo-de-salar/rendu-01-exterieur-salar.jpg',1920,1080,'Rendu — la maison dans le salar','Rendu Enscape'),
+   {note:['Le concept','<blockquote>Espejo de Salar, « le miroir de sel », plonge ses habitants dans le désert de sel d’Uyuni.</blockquote><p>Trois de ses façades sont des miroirs. Elles reproduisent le reflet que crée le sol du salar quand il pleut. La maison se fond dans le paysage et offre à ceux qui y vivent une expérience unique.</p>']},
+   I('espejo-de-salar/rendu-02-sejour-crepuscule.jpg',1920,1080,'Rendu — le séjour au crépuscule','Rendu Enscape'),I('espejo-de-salar/rendu-03-sejour-jour.jpg',1920,1080,'Rendu — le séjour de jour','Rendu Enscape'),I('espejo-de-salar/rendu-04-sejour-baie.jpg',1920,1080,'Rendu — le séjour et sa baie toute hauteur','Rendu Enscape'),
+   {note:['L’ambiance','<p>Des murs en ardoise brute, un sol en béton ciré, des baies toute hauteur, une mezzanine accessible par une échelle-bibliothèque, un rail de spots et une vasque en pierre.</p>']},
+   I('espejo-de-salar/rendu-05-mezzanine-echelle.jpg',1920,1080,'Rendu — la mezzanine et l’échelle-bibliothèque','Rendu Enscape'),I('espejo-de-salar/rendu-06-bureau-ardoise.jpg',1920,1080,'Rendu — le bureau, murs en ardoise','Rendu Enscape'),I('espejo-de-salar/rendu-07-vue-depuis-le-lit.jpg',1920,1080,'Rendu — la vue depuis le lit','Rendu Enscape'),
+   I('espejo-de-salar/rendu-08-salle-deau-ciel.jpg',1920,1080,'Rendu — la salle d’eau ouverte sur le ciel','Rendu Enscape'),I('espejo-de-salar/rendu-09-douche-vitree.jpg',1920,1080,'Rendu — la douche vitrée','Rendu Enscape'),I('espejo-de-salar/rendu-10-salle-deau-porte.jpg',1920,1080,'Rendu — la salle d’eau, côté porte','Rendu Enscape'),
+   I('espejo-de-salar/rendu-11-entree-porte-coulissante.jpg',1920,1080,'Rendu — l’entrée et la porte coulissante','Rendu Enscape'),I('espejo-de-salar/rendu-12-sejour-plongee.jpg',1920,1080,'Rendu — le séjour en plongée','Rendu Enscape'),I('espejo-de-salar/rendu-13-sejour-plongee-2.jpg',1920,1080,'Rendu — le séjour en plongée, seconde vue','Rendu Enscape'),I('espejo-de-salar/rendu-14-terrasse.jpg',1920,1080,'Rendu — la terrasse','Rendu Enscape'),
+   {note:['Plans et coupes','<p>Le plan coté, le plan d’aménagement et deux coupes de la maison.</p>']},
+   I('espejo-de-salar/plan-01.jpg',370,563,'Plan coté — séjour, salle d’eau, terrasse et jardins potagers','Plan, AutoCAD','d'),I('espejo-de-salar/plan-02-mobilier.jpg',379,563,'Plan d’aménagement — mobilier','Plan, AutoCAD','d'),
+   I('espejo-de-salar/coupe-01.jpg',832,352,'Coupe 1','Coupe, AutoCAD','d'),I('espejo-de-salar/coupe-02.jpg',1008,353,'Coupe 2','Coupe, AutoCAD','d')]},
+ {n:'006',s:'provennica',t:'Provennica',cat:'Hôtellerie, chambre 4 étoiles',lieu:'',date:'Avril 2025',m2:'20',cadre:'Concours national Ynov × Formica',log:'ArchiCAD, SketchUp, Twinmotion, Photoshop',
+  ex:[['Matériaux','Stratifiés Formica, FENIX, Homapal'],['Budget','Non défini, mais réalisable']],
+  c:['#D9D3C3','#667C57','#BDAD87'],mn:['Plâtre','Vert sauge','Pin'],
+  d:'Une chambre d’hôtel 4 étoiles en stratifiés Formica, entre arches provençales et vert sauge.',
+  ab:'Concevoir une chambre d’hôtel 4 étoiles de 20 m², réalisée entièrement avec les stratifiés des gammes Formica, FENIX et Homapal. Concours national Talent lycéen architecture d’intérieur, Ynov × Formica.',
+  cover:I('provennica/rendu-01-lit-fenetre-arche.jpg',1920,1080,'Rendu Twinmotion — le lit et la fenêtre en arche','','w'),plan:I('provennica/plan-01-amenagement.jpg',626,628,'Plan d’aménagement, coté','','d'),
+  imgs:[I('provennica/rendu-01-lit-fenetre-arche.jpg',1920,1080,'Rendu — le lit dans sa niche en arche, la fenêtre cintrée','Rendu Twinmotion, recadré','w'),
+   {note:['Le concept','<blockquote>Provennica réinterprète le style provençal.</blockquote><p>Les arches, les niches arrondies et les teintes vert sauge viennent de l’architecture de Provence. Les stratifiés Formica les traduisent en matériaux d’aujourd’hui. Le résultat se tient entre tradition et modernité.</p>']},
+   I('provennica/rendu-02-alcove-lit.jpg',1920,1080,'Rendu — l’alcôve du lit','Rendu Twinmotion, recadré','w'),I('provennica/rendu-03-bureau-niches.jpg',1920,1080,'Rendu — le bureau et les niches','Rendu Twinmotion, recadré','w'),I('provennica/rendu-04-placard-arche.jpg',1920,1080,'Rendu — le placard en arche','Rendu Twinmotion, recadré','w'),
+   I('provennica/rendu-05-coin-bureau-tableaux.jpg',1920,1080,'Rendu — le coin bureau et les tableaux','Rendu Twinmotion, recadré','w'),I('provennica/rendu-06-vue-entree.jpg',1920,1080,'Rendu — la chambre vue depuis l’entrée','Rendu Twinmotion, recadré','w'),I('provennica/rendu-07-lit-banquette.jpg',1920,1080,'Rendu — le lit et la banquette','Rendu Twinmotion, recadré','w'),I('provennica/rendu-08-chambre-entiere.jpg',1920,1080,'Rendu — la chambre entière','Rendu Twinmotion, recadré','w'),
+   {note:['Plans, élévations, axonométrie','<p>Le plan coté, le plan du mobilier, les quatre élévations intérieures et l’axonométrie de la chambre.</p>']},
+   I('provennica/plan-01-amenagement.jpg',626,628,'Plan d’aménagement, coté','Plan, ArchiCAD','d'),I('provennica/plan-02-mobilier.jpg',540,631,'Plan du mobilier','Plan, ArchiCAD','d'),
+   I('provennica/elevation-ouest.jpg',1108,601,'Élévation ouest','Élévation intérieure','d'),I('provennica/elevation-est.jpg',1128,604,'Élévation est','Élévation intérieure','d'),I('provennica/elevation-sud.jpg',977,631,'Élévation sud','Élévation intérieure','d'),I('provennica/elevation-nord.jpg',944,608,'Élévation nord','Élévation intérieure','d'),
+   I('provennica/axonometrie.jpg',693,628,'Axonométrie de la chambre','Axonométrie','d'),
+   {mats:[I('provennica/matiere-platre-truelle.jpg',1000,1000,'Plâtre blanc à la truelle','Matière','m'),I('provennica/matiere-bois-pin.jpg',1024,1024,'Pin','Matière','m'),I('provennica/matiere-beton-fonce.jpg',960,540,'Béton foncé','Matière','m')]}]},
+ {n:'007',s:'throw-it',t:'Throw It',cat:'Objet, rangement',lieu:'',date:'',m2:'',cadre:'Planche à la main et maquette en carton',log:'',
+  ex:[['Outils','Main levée, carton']],c:['#C2A480','#F4F1EC','#6C5E50'],mn:['Carton','Papier','Brun'],
+  d:'Un carton de céréales devient un rangement d’entrée qui trie les objets grâce à ses pentes intérieures.',
+  ab:'Du désordre spontané au parcours organisé, ce rangement d’entrée transforme un carton de céréales en système de tri intuitif grâce à ses pentes intérieures.',
+  cover:I('throw-it/planche-throw-it.jpg',2400,3599,'Planche dessinée à la main',''),plan:null,
+  imgs:[I('throw-it/planche-throw-it.jpg',2400,3599,'Planche dessinée à la main — plan, coupes, élévations, axonométrie, mode d’emploi','Planche et maquette en carton','d'),
+   {note:['Le mot d’ordre','<blockquote>« Ne jetez pas vos cartons, jetez plutôt vos objets à l’intérieur ! »</blockquote>']}]}
+];
+const A=[
+ {n:'A1',s:'fabryk-tapisserie',t:'Fabryk, tapisserie',cat:'Atelier, tapisserie',lieu:'Fabryk',date:'Mars 2026',m2:'250',cadre:'Atelier, en binôme avec Maëlys',log:'',atelier:true,
+  ex:[],c:['#B8AEA4','#A65A57','#31647E'],mn:['Lin','Rouge','Bleu pétrole'],
+  d:'Une assise sur le thème du Carnaval de Rio, entre un tissu rayé et deux tissus unis.',
+  ab:'250 m² dédiés au partage des savoir-faire et des outils, et à la découverte des métiers de la tapisserie et de la couture. On y retrouve Axelle et Léonie, deux anciennes indépendantes qui ont décidé de travailler ensemble : elles redonnent vie à de vieilles assises et créent aussi des abat-jour.',
+  cover:I('fabryk-tapisserie/rendu-final-01.jpg',447,661,'Rendu final',''),
+  imgs:[I('fabryk-tapisserie/atelier-01.jpg',918,598,'L’atelier Fabryk','Photo'),
+   [I('fabryk-tapisserie/atelier-02.jpg',367,480,'L’atelier, les établis','Photo'),I('fabryk-tapisserie/axelle-leonie.jpg',715,422,'Axelle et Léonie','Photo')],
+   [I('fabryk-tapisserie/reference-assises.jpg',341,243,'Leurs références : assises','Photo'),I('fabryk-tapisserie/reference-abat-jour.jpg',341,243,'Leurs références : abat-jour','Photo')],
+   {note:['Le binôme','<p>Enzo et Maëlys, sur le thème du Carnaval de Rio, choisi pour ses couleurs et ses motifs. L’assise mélange un tissu rayé et deux tissus unis.</p>']},
+   [I('fabryk-tapisserie/enzo-au-travail.jpg',828,948,'Enzo au travail','Photo'),I('fabryk-tapisserie/maelys-au-travail.jpg',941,1080,'Maëlys au travail','Photo')],
+   [I('fabryk-tapisserie/confection-01.jpg',842,1128,'Confection, 1','Photo'),I('fabryk-tapisserie/confection-02.jpg',600,800,'Confection, 2','Photo')],
+   [I('fabryk-tapisserie/confection-03.jpg',846,1085,'Confection, 3','Photo'),I('fabryk-tapisserie/tissu-raye.jpg',842,1098,'Le tissu rayé','Photo')],
+   [I('fabryk-tapisserie/tissu-uni.jpg',600,800,'Un des tissus unis','Photo'),I('fabryk-tapisserie/rendu-final-01.jpg',447,661,'Rendu final : l’assise et les abat-jour','Photo')],
+   I('fabryk-tapisserie/rendu-final-02.jpg',600,800,'Rendu final, seconde vue','Photo')]},
+ {n:'A2',s:'fabryk-capscience',t:'Fabryk, Capscience',cat:'Atelier, FabLab',lieu:'FabLab de Capscience',date:'Mars 2026',m2:'',cadre:'Atelier, avec 2 élèves de 3e année',log:'Découpe laser, impression 3D',atelier:true,
+  ex:[],c:['#1C1F21','#B1926B','#E9C482'],mn:['Atelier','Carton bois','Lumière'],
+  d:'Un abat-jour sur le thème du lattice, sans aucun point de colle.',
+  ab:'Le FabLab de Capscience ouvre ses machines (découpe laser, impression 3D) à ceux qui le demandent. Enzo et deux élèves de 3e année y ont été accueillis par Alexandre et Aymeric.',
+  cover:I('fabryk-capscience/abat-jour-allume.jpg',1926,2713,'L’abat-jour allumé',''),
+  imgs:[I('fabryk-capscience/abat-jour-allume.jpg',1926,2713,'L’abat-jour allumé','Photo'),
+   {note:['La demande, la réponse','<p>La demande : un abat-jour sur le thème du lattice, sans aucun point de colle, en gardant le caractère aéré du motif.</p><p>La réponse : des bandes fixées à un support en haut et en bas. Les unes sont en tissu noir et blanc. Les autres sont en carton bois, rendu flexible par des découpes laser.</p>']},
+   I('fabryk-capscience/abat-jour-eteint.jpg',600,800,'L’abat-jour éteint','Photo'),
+   [I('fabryk-capscience/bande-01.jpg',863,780,'Une bande','Photo'),I('fabryk-capscience/bande-flexible.jpg',883,780,'Le carton bois rendu flexible par découpe laser','Photo')],
+   [I('fabryk-capscience/bande-03.jpg',842,1075,'Une bande, 3','Photo'),I('fabryk-capscience/bande-04.jpg',842,1075,'Une bande, 4','Photo')],
+   I('fabryk-capscience/bande-detail.jpg',366,466,'Détail d’une bande','Photo'),
+   [I('fabryk-capscience/decoupe-laser-01.jpg',1473,1963,'La découpe laser, 1','Photo'),I('fabryk-capscience/decoupe-laser-02.jpg',1473,1963,'La découpe laser, 2','Photo')],
+   I('fabryk-capscience/imprimante-3d.jpg',1920,1277,'L’imprimante 3D du FabLab','Photo'),
+   I('fabryk-capscience/alexandre-aymeric.jpg',914,874,'Alexandre et Aymeric, du FabLab','Photo')]}
+];
+const ALL=[...P,...A],byS=s=>ALL.find(p=>p.s===s);
+const esc=s=>String(s).replace(/"/g,'&quot;');
+const R=x=>x.k==='w'?'1920/972':`${x.w}/${x.h}`;
+const img=(x,alt,o={})=>`<img src="assets/${x.f}" width="${x.w}" height="${x.h}" alt="${esc(alt)}" loading="${o.eager?'eager':'lazy'}" decoding="async"${o.hi?' fetchpriority="high"':''}>`;
+const fiche=p=>[['Lieu',p.lieu],['Date',p.date],['Surface',p.m2?p.m2+' m²':''],['Cadre',p.cadre],['Logiciels',p.log]];
+const yr=s=>((s||'').match(/\d{4}/)||['—'])[0];
+
+/* Roulement de lettres, mot par mot */
+function roll(el){if(el.dataset.r)return;el.dataset.r=1;const t=el.textContent.trim();let i=0;
+ const w=t.split(' ').map(x=>{const ch=[...x].map(c=>`<span class="c" style="--i:${i++}">${c}</span>`).join('');i++;return `<span class="rl"><span class="r1">${ch}</span><span class="r2">${ch}</span></span>`}).join(' ');
+ el.innerHTML=`<span class="sr">${t}</span><span aria-hidden="true">${w}</span>`}
+const rollAll=(c=document)=>$$('[data-roll]',c).forEach(roll);
+const setRoll=(el,t)=>{delete el.dataset.r;el.textContent=t;roll(el)};
+function morph(el){const L=(w,k)=>`<span class="${k}">${[...w].map((c,i)=>`<span class="c" style="--i:${i}">${c}</span>`).join('')}</span>`;el.innerHTML=`<span class="mw" aria-hidden="true">${L(el.dataset.a,'m1')}${L(el.dataset.b,'m2')}</span>`;
+ el.addEventListener('click',()=>{if(!matchMedia('(hover:hover)').matches&&el.tagName!=='A')el.classList.toggle('sw')})}
+rollAll();$$('.morph').forEach(morph);
+
+/* Curseur */
+if(d.classList.contains('fine')){const cu=$('#cur'),ci=cu.firstElementChild;let mx=-99,my=-99,x=-99,y=-99,vx=0,vy=0,on=false;
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;if(!on){on=true;cu.classList.add('on');x=mx;y=my}},{passive:true});
+ d.addEventListener('mouseleave',()=>{on=false;cu.classList.remove('on')});
+ addEventListener('pointerover',e=>ci.classList.toggle('big',!!(e.target.closest&&e.target.closest('a,button,summary,.card,[data-zoom],[data-cur]'))));
+ (function loop(){if(RM){x=mx;y=my}else{vx=(vx+(mx-x)*.2)*.6;vy=(vy+(my-y)*.2)*.6;x+=vx;y+=vy}cu.style.transform=`translate3d(${f(x)}px,${f(y)}px,0)`;requestAnimationFrame(loop)})();}
+
+/* Horloge, heure de Paris */
+const clk=$('#clk'),TF=new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'});
+const tick=()=>{clk.textContent=TF.format(new Date())+', heure de Paris'};tick();setInterval(tick,15000);
+
+/* ===== Accueil : carrousel des 7 projets ===== */
+const river=$('#river'),stage=$('#stage'),fiche_=$('#fiche'),cart4=$('#cart4'),mtxt=$('#mtxt'),cnum=$('#cnum'),home=$('#p-home');
+river.insertAdjacentHTML('afterbegin',P.map((p,i)=>{const c=p.cover,r=c.k==='w'?1920/972:c.w/c.h,cls=(r>=1.6?' w':r<1?' pt':'')+(c.k==='w'?' wm':'')+(p.plan?'':' np');
+ return `<a class="card${cls}" href="#/projet/${p.s}" data-i="${i}" tabindex="-1" aria-hidden="true" style="--r:${R(c).replace('/',' / ')};--k:${i}"><span class="face fr${c.k==='d'?' dw':''}">${img(c,`${p.t} : ${c.t}`,{eager:true,hi:i<2})}<span class="lb">${c.t}</span></span><span class="face fp dw">${p.plan?img(p.plan,`${p.t} : ${p.plan.t}`)+`<span class="lb">${p.plan.t}</span>`:''}</span><span class="cote"><span>N° ${p.n}</span><span>${p.m2?p.m2+' m²':p.date||p.cat}</span></span><span class="mk"></span></a>`}).join(''));
+const cards=$$('.card',river),zs=[];
+let cur=0,tgt=0,raf=0,last=-1,G={};
+// Boucle infinie : tgt et cur ne sont plus bornés ; md() ramène à un projet, wrap() au plus court chemin
+const md=i=>((Math.round(i)%P.length)+P.length)%P.length,wrap=x=>x-P.length*Math.round(x/P.length);
+function geo(){const W=innerWidth,H=innerHeight,dk=DESK.matches;
+ G=dk?{nx:W*.235,ny:H*.40,px:W*.21,py:H*.41,cy:H*.5}:{nx:W*.26,ny:H*.50,px:W*.30,py:H*.40,cy:H*.38};
+ const l=$('#diag'),cx=W/2;l.setAttribute('x1',f(cx-3*G.nx));l.setAttribute('y1',f(G.cy+3*G.ny));l.setAttribute('x2',f(cx+3*G.px));l.setAttribute('y2',f(G.cy-3*G.py))}
+function tf(dd){const s=Math.sign(dd),a=Math.abs(dd),e=a<=1?a:1+(a-1)*.2,t=Math.min(a,1);
+ const x=s>0?-e*G.nx:e*G.px,y=s>0?e*G.ny:-e*G.py,sc=s>0?1-.1*Math.min(e,1.8):1+.14*t;
+ return `translate(-50%,-50%) translate3d(${f(x)}px,${f(y)}px,0) rotateX(${(20*t).toFixed(2)}deg) rotateY(${(-10*t*s).toFixed(2)}deg) rotateZ(${(7*t).toFixed(2)}deg) scale(${sc.toFixed(3)})`}
+function draw(){cards.forEach((c,i)=>{const dd=wrap(i-cur),a=Math.abs(dd);c.style.transform=tf(dd);{/* Flou progressif : léger sur le voisin, plus fort à mesure qu'on s'éloigne */const b=Math.min(5,.8*Math.pow(a,1.35)),k=Math.min(1,a/3);c.style.filter=a>.03?`blur(${b.toFixed(2)}px) saturate(${(1-k*.3).toFixed(3)}) contrast(${(1-k*.15).toFixed(3)}) brightness(${(1+k*.06).toFixed(3)})`:''}c.style.opacity=a>2.6?Math.max(0,(P.length/2-a)/(P.length/2-2.6)).toFixed(3):'1';const z=String(100-Math.round(a*20));if(zs[i]!==z){c.style.zIndex=z;zs[i]=z}})}
+function frame(){raf=0;cur+=(tgt-cur)*(RM?1:.085);if(Math.abs(tgt-cur)<.0008)cur=tgt;draw();if(cur!==tgt)raf=requestAnimationFrame(frame)}
+const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+const used=()=>d.classList.add('used');
+function go(i){if(i===tgt)return;used();const dir=i>tgt?1:-1;tgt=i;sync(md(i),dir);kick()}
+function roller(el,txt,dir,inst){const o=el.querySelector('span:not(.out)');if(inst||RM||!el.animate||!o){el.innerHTML=`<span>${txt}</span>`;return}
+ const n=document.createElement('span');n.textContent=txt;el.appendChild(n);o.classList.add('out');
+ o.animate([{transform:'translateY(0)',filter:'blur(0px)',opacity:1},{transform:`translateY(${-dir*38}%)`,filter:'blur(10px)',opacity:0}],{duration:460,easing:E,fill:'forwards'}).finished.then(()=>o.remove(),()=>o.remove());
+ n.animate([{transform:`translateY(${dir*38}%)`,filter:'blur(10px)',opacity:0},{transform:'translateY(0)',filter:'blur(0px)',opacity:1}],{duration:560,easing:E})}
+/* Sortie puis entrée : fondu, léger glissement vertical, petit flou ; puis callback (roulement du nom) */
+function blurSwap(el,html,inst,dy=0,dir=1,cb){if(inst||RM||!el.animate){el.innerHTML=html;rollAll(el);if(el.id==='cart4')fitTitle(el);return}const tk=(el._tk=(el._tk||0)+1);el.getAnimations().forEach(a=>a.cancel());
+ const y=dy*dir;
+ el.animate([{filter:'blur(0px)',opacity:1,transform:'translateY(0)'},{filter:'blur(6px)',opacity:0,transform:`translateY(${-y}px)`}],{duration:180,easing:E,fill:'forwards'}).finished.then(()=>{if(el._tk!==tk)return;el.innerHTML=html;rollAll(el);
+ el.animate([{filter:'blur(6px)',opacity:0,transform:`translateY(${y}px)`},{filter:'blur(0px)',opacity:1,transform:'translateY(0)'}],{duration:420,easing:E,fill:'forwards'});cb&&cb(el)},()=>{})}
+/* Entrée du bloc projet : titre ajusté puis lettres qui montent, mots de la description, bande qui se trace, données qui comptent */
+function fitTitle(el){const t=el.querySelector('.c-t');if(!t)return;t.style.removeProperty('font-size');const W=t.clientWidth;let fs=parseFloat(getComputedStyle(t).fontSize),n=0;
+ const wide=()=>Math.max(...$$('.rl',t).map(r=>r.offsetWidth))>W;while(wide()&&fs>28&&n++<40){fs-=2;t.style.setProperty('font-size',fs+'px','important')}}
+function countUp2(dd,delay){const m=dd.textContent.match(/^(\d+)(.*)$/);if(!m)return;const to=+m[1],suf=m[2],from=to>1900?to-12:0,t0=performance.now()+delay,du=700;
+ const step=now=>{const k=Math.min(1,Math.max(0,(now-t0)/du)),e=1-Math.pow(1-k,3);dd.textContent=Math.round(from+(to-from)*e)+suf;if(k<1)requestAnimationFrame(step)};dd.textContent=from+suf;requestAnimationFrame(step)}
+addEventListener('resize',()=>fitTitle(cart4));
+const nameIn=el=>fitTitle(el);
+/* Fiche de l'accueil : toujours les 4 mêmes rubriques, dans le même ordre (Cadre, Mission, Budget, Logiciels) */
+const F4={
+ 'eclipse':['Projet d’école, en binôme avec Alexis Rivet','Réhabilitation d’une galerie-boulangerie en bibliothèque','750 000 à 825 000 €','AutoCAD, Photoshop, InDesign'],
+ 'maison-pey-berland':['Exercice d’école, maître d’ouvrage Mme Sicot','Suite parentale avec vue sur la place, phase DCE','—','ArchiCAD'],
+ 'brewpub':['Projet d’école','Transformer un bar en brasserie, détail du comptoir au 1:20','—','—'],
+ 'le-mouvement':['Projet d’école, en cours','Scénographie d’une boutique','—','—'],
+ 'espejo-de-salar':['Projet d’école, en binôme avec Alexis Rivet','Tiny house de 30 m² sur un site extrême','—','AutoCAD, SketchUp, InDesign, Enscape'],
+ 'provennica':['Concours national Ynov × Formica','Chambre d’hôtel 4 étoiles en stratifiés Formica','—','ArchiCAD, SketchUp, Twinmotion, Photoshop'],
+ 'throw-it':['Atelier maquette','Rangement d’entrée en carton de récupération','Matériau de récupération','Main levée, maquette en carton']};
+const ficheHTML=p=>{const v=F4[p.s]||[p.cadre,'—','—',p.log||'—'];return `<dl class="fk">${['Cadre','Mission','Budget','Logiciels'].map((k,i)=>`<dt>${k}</dt><dd>${v[i]||'—'}</dd>`).join('')}</dl>`};
+const band=(p,cls)=>`<span class="${cls}" role="img" aria-label="Palette : ${p.mn.join(', ')}">${p.c.map((c,i)=>`<i style="background:${c};flex:${[6,3,1][i]}"></i>`).join('')}</span>`;
+const wm=t=>t.split(' ').map(w=>`<span class="wm"><span>${w}</span></span>`).join(' ');
+const cartHTML=p=>`<p class="c-t"><span data-roll>${p.sh||p.t}</span></p><p class="c-d">${p.d}</p>${band(p,'c-pal')}<dl class="c-data"><div><dt>Lieu</dt><dd>${p.lieu||'—'}</dd></div><div><dt>Année</dt><dd>${yr(p.date)}</dd></div><div><dt>Surface</dt><dd>${p.m2?p.m2+' m²':'—'}</dd></div><div><dt>Logiciel</dt><dd>${p.log?p.log.split(',')[0]:'—'}</dd></div></dl>`;
+const infoHTML=p=>`<p class="ic">${band(p,'m-pal')}<span>N° ${p.n}, ${p.cat}${p.date?', '+p.date.toLowerCase():''}</span></p><p class="in">${p.sh||p.t}</p><p class="ix">${p.d}</p>`;
+const live=$('#live');let lt;
+function sync(i,dir){if(i===last)return;const inst=last<0;last=i;const p=P[i];
+ cards.forEach((c,j)=>{const on=j===i;c.classList.toggle('on',on);c.tabIndex=on?0:-1;if(on){c.removeAttribute('aria-hidden');c.setAttribute('aria-label',`Ouvrir le projet ${p.n}, ${p.t}`)}else{c.setAttribute('aria-hidden','true');c.removeAttribute('aria-label')}});
+ roller(cnum,String(i+1).padStart(2,'0'),dir,inst);
+ blurSwap(fiche_,ficheHTML(p),inst,8,dir);
+ blurSwap(cart4,cartHTML(p),inst,8,dir,nameIn);
+ blurSwap(mtxt,infoHTML(p),inst,8,dir);
+ $('#mopen').href='#/projet/'+p.s;
+ if(!inst){clearTimeout(lt);lt=setTimeout(()=>{live.textContent=`Projet ${i+1} sur ${P.length} : ${p.t}, ${p.cat}${p.date?', '+p.date:''}.`},450)}}
+
+/* Molette, trackpad, flèches, glisser */
+let onHome=false,introOn=d.classList.contains('intro'),acc=0,lock=0,lastW=0;
+addEventListener('wheel',e=>{if(introOn){skip();return}if(!onHome||$('#zoom').open||!$('#mnav').hidden)return;e.preventDefault();const now=performance.now();if(now-lastW>220)acc=0;lastW=now;if(now<lock)return;
+ const v=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;acc+=e.deltaMode===1?v*33:v;if(Math.abs(acc)>=46){go(tgt+(acc>0?1:-1));acc=0;lock=now+(RM?200:420)}},{passive:false});
+addEventListener('keydown',e=>{if(introOn){skip();return}if(e.key==='Escape')closeMenu();if(!onHome||e.altKey||e.metaKey||e.ctrlKey||!$('#mnav').hidden)return;const t=e.target,k=e.key;
+ if(k==='ArrowDown'||k==='ArrowRight'||k==='PageDown'||(k===' '&&t===stage)){e.preventDefault();go(tgt+1)}
+ else if(k==='ArrowUp'||k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(tgt-1)}
+ else if(k==='Home'){e.preventDefault();go(0)}else if(k==='End'){e.preventDefault();go(P.length-1)}
+ else if(k==='Enter'&&(t===stage||!(t.closest&&t.closest('a,button,input,textarea,select,summary,[contenteditable]')))){e.preventDefault();location.hash='#/projet/'+P[md(tgt)].s}});
+let dr=null,moved=false;
+home.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||introOn)return;dr={x:e.clientX,y:e.clientY,c:cur,lv:0,lt:performance.now(),v:0};moved=false});
+addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y,v=Math.abs(dy)>Math.abs(dx)?dy:dx*1.3;if(Math.abs(v)>8){moved=true;used()}if(!moved)return;
+ const now=performance.now();dr.v=(v-dr.lv)/Math.max(8,now-dr.lt);dr.lv=v;dr.lt=now;
+ cur=tgt=dr.c-v/(innerHeight*.3);draw();const r=md(cur);if(r!==last)sync(r,r>last?1:-1)},{passive:true});
+const endDrag=()=>{if(!dr)return;const pj=cur-dr.v*160/(innerHeight*.3);dr=null;if(!moved)return;const i=Math.round(pj);tgt=i;sync(md(i),1);kick()};
+addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
+river.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;if(moved){e.preventDefault();moved=false;return}const i=+c.dataset.i;if(i!==md(tgt)){e.preventDefault();go(tgt+wrap(i-tgt))}});
+
+/* Rendu ou plan (le plan quand il existe) */
+function setView(m){d.classList.toggle('plan-mode',m);$$('[data-view]').forEach(b=>{b.setAttribute('aria-pressed',String(m));const s=b.querySelector('[data-t0]');setRoll(s,m?s.dataset.t1:s.dataset.t0)})}
+$$('[data-view]').forEach(b=>b.addEventListener('click',()=>{used();setView(!d.classList.contains('plan-mode'))}));
+
+/* ===== Index : projets et ateliers ===== */
+const S={v:'liste',f:'tout'};
+const FL=[['tout','Tout',ALL.length],['projets','Projets',P.length],['ateliers','Ateliers',A.length]];
+$('#fprog').innerHTML=FL.map(([k,l,n])=>`<button type="button" class="tg hv" data-f="${k}" aria-pressed="${k==='tout'}"><span data-roll>${l} ${n}</span></button>`).join('');
+rollAll($('#fprog'));
+let paneN='';
+function setPane(p){if(!p||paneN===p.s)return;paneN=p.s;const pn=$('#pane'),c=p.cover;pn.innerHTML=`<div class="med${c.k==='d'?' dwg':''}${c.k==='w'?' wm':''}" style="aspect-ratio:${R(c)}">${img(c,`${p.t} : ${c.t}`)}</div><p class="cart"><span>${p.n}</span><span>${p.t}<br><span class="dim">${c.t}</span></span></p>`;if(!RM)pn.animate([{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)'}],{duration:260,easing:E})}
+const row=p=>`<tr data-s="${p.s}"><td class="c-th"><span class="tt" aria-hidden="true">${img(p.cover,'')}</span></td><td>${p.n}</td><td class="t-s">${p.date||'—'}</td><td class="c-t"><a class="stretch" href="#/projet/${p.s}">${p.t}</a><span class="sub">${[p.cat,p.date].filter(Boolean).join(', ')}</span></td><td class="t-m">${p.lieu||'—'}</td><td class="t-s">${p.cat}</td><td class="t-s num">${p.m2||'—'}</td><td class="t-m">${p.st||p.cadre||'—'}</td></tr>`;
+function renderIndex(){const L=S.f==='projets'?P:S.f==='ateliers'?A:ALL;
+ $('#isum').textContent=S.f==='tout'?`${P.length} projets et ${A.length} ateliers, du plus récent au plus ancien. Les ateliers Fabryk sont en bas de la liste.`:S.f==='projets'?`${P.length} projets d’architecture intérieure.`:`${A.length} ateliers Fabryk, mars 2026.`;
+ $$('[data-iv]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.iv===S.v)));$$('[data-f]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.f)));
+ const PR=L.filter(p=>!p.atelier),AT=L.filter(p=>p.atelier);
+ $('#tb').innerHTML=PR.map(row).join('')+(AT.length?`<tr class="sep"><td colspan="8">Ateliers</td></tr>`+AT.map(row).join(''):'');
+ $('#cards').innerHTML=L.map(p=>`<li><a class="hv" href="#/projet/${p.s}"><span class="ci" aria-hidden="true">${img(p.cover,'')}</span><span class="ct"><span data-roll>${p.t}</span></span><span class="cmeta">${p.n}, ${[p.cat,p.date].filter(Boolean).join(', ')}</span></a></li>`).join('');
+ $('#tbl').hidden=S.v!=='liste';$('#cards').hidden=S.v!=='grille';rollAll($('#cards'));paneN='';setPane(L[0])}
+$('#p-index').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.iv)S.v=b.dataset.iv;else if(b.dataset.f)S.f=b.dataset.f;else return;renderIndex()});
+const pv=e=>{const r=e.target.closest&&e.target.closest('tr[data-s]');if(r)setPane(byS(r.dataset.s))};
+$('#tb').addEventListener('pointerover',pv);$('#tb').addEventListener('focusin',pv);
+
+/* ===== Page projet ===== */
+let mapIO=null;
+function fig(p,x,k,n){const fid='pl-'+k,dw=x.k==='d',small=dw&&x.w<1400?` style="max-width:${Math.round(Math.max(x.w*1.6,420))}px;margin-inline:auto;width:100%"`:'';
+ const med=`<div class="med${dw?' dwg':''}${x.k==='w'?' wm':''}"${dw?` data-zoom="${fid}" aria-hidden="true"`:''} style="aspect-ratio:${R(x)}">${img(x,`${p.t} : ${x.t}`)}</div>`;
+ return `<figure class="pl" id="${fid}" data-t="${esc(x.t)}" data-r="${R(x)}" data-d="${dw?1:0}" data-src="${x.f}"${small}>${med}<figcaption class="cart"><span>Pl. ${k}/${n}</span><span>${x.t}<br><span class="dim">${x.m}</span>${dw?`<br><button type="button" class="u hv" data-zoom="${fid}" aria-label="Agrandir : ${esc(x.t)}"><span data-roll>Agrandir</span></button>`:''}</span></figcaption></figure>`}
+function renderProject(slug){const p=byS(slug)||P[0],i=ALL.indexOf(p),nx=ALL[(i+1)%ALL.length],pr=ALL[(i-1+ALL.length)%ALL.length];
+ const flat=p.imgs.flatMap(x=>Array.isArray(x)?x:x.mats?x.mats:x.f?[x]:[]),n=flat.length;let k=0;
+ const body=p.imgs.map(x=>{
+  if(Array.isArray(x))return `<div class="duo">${x.map(y=>fig(p,y,++k,n)).join('')}</div>`;
+  if(x.note)return `<div class="note" data-spring><h2>${x.note[0]}</h2>${x.note[1]}</div>`;
+  if(x.pend)return `<div class="note pend" data-spring><h2>${x.pend[0]}</h2><p>${x.pend[1]}</p></div>`;
+  if(x.mats)return `<section aria-labelledby="h-mat"><div class="note"><h2 id="h-mat">Matières</h2><p>Les trois matières du projet, traduites en stratifiés.</p></div><div class="duo" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px">${x.mats.map(y=>fig(p,y,++k,n)).join('')}</div></section>`;
+  return fig(p,x,++k,n)}).join('');
+ const fk=[['Catégorie',p.cat],...fiche(p),...p.ex].filter(([,v])=>v);
+ const side=`<aside class="pjs" aria-label="Fiche du projet"><a class="back hv" href="${p.atelier?'#/index':'#/'}"><span aria-hidden="true">←</span><span data-roll>${p.atelier?'Index et ateliers':'Tous les projets'}</span></a><p class="mini dim">N° ${p.n}, ${p.cat}</p><p class="pab">${p.ab}</p>
+  <dl class="fk">${fk.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}<dt>Couleurs</dt><dd class="sw2">${p.c.map(c=>`<i style="background:${c}" aria-hidden="true"></i>`).join('')}</dd></dl>
+  <nav class="pnx" aria-label="Projets voisins"><a class="hv" href="#/projet/${pr.s}"><span class="dim">Précédent</span><span data-roll>${pr.n} ${pr.sh||pr.t}</span></a><a class="hv" href="#/projet/${nx.s}"><span class="dim">Suivant</span><span data-roll>${nx.n} ${nx.sh||nx.t}</span></a></nav></aside>`;
+ const col=`<div class="pjc"><header class="pjt"><p class="mini dim">${[p.lieu,p.date,p.m2?p.m2+' m²':''].filter(Boolean).join(', ')}</p><h1 id="h-projet" tabindex="-1" data-split>${p.t}</h1>${p.st?`<p class="state">${p.st}</p>`:''}</header>${body}
+  <a class="pnext hv" href="#/projet/${nx.s}"><span class="mini dim">${nx.atelier?'Atelier suivant':'Projet suivant'}, N° ${nx.n}</span><span class="pnn" data-roll>${nx.sh||nx.t}</span><span class="pni" aria-hidden="true">${img(nx.cover,'')}</span></a></div>`;
+ const pj=$('#pj');pj.innerHTML=side+col+`<nav class="pjm" aria-label="Plan de la page"></nav>`;
+ $('.pjm',pj).innerHTML=$$('.pl',pj).map(fg=>`<button type="button" data-to="${fg.id}" aria-label="Aller à : ${fg.dataset.t}" style="--r:${fg.dataset.r.replace('/',' / ')}"><i class="${fg.dataset.d==='1'?'d':''}"><img src="assets/${fg.dataset.src}" alt="" loading="lazy" decoding="async"></i></button>`).join('');
+ rollAll(pj);document.title=`${p.t}, Enzo Martin`;
+ if(mapIO)mapIO.disconnect();mapIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)$$('.pjm button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.to===en.target.id)))}),{rootMargin:'-40% 0px -55% 0px'});
+ $$('.pl',pj).forEach(x=>mapIO.observe(x));const fb=$('.pjm button',pj);if(fb)fb.setAttribute('aria-current','true')}
+function openZoom(id){const fg=document.getElementById(id);if(!fg)return;const im=$('img',fg),w=+im.getAttribute('width'),zw=Math.round(Math.min(Math.max(w,1400),w*3));
+ const c=im.cloneNode();c.removeAttribute('loading');c.style.width=zw+'px';$('#zoom-b').replaceChildren(c);$('#zoom-t').textContent=fg.dataset.t;$('#zoom').showModal()}
+document.addEventListener('click',e=>{const z=e.target.closest&&e.target.closest('[data-zoom]');if(z){openZoom(z.dataset.zoom);return}
+ const t=e.target.closest('a,button');if(!t)return;
+ if(t.dataset.to){const el=document.getElementById(t.dataset.to);el&&el.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}
+ else if(t.id==='zoom-x')$('#zoom').close();
+ else if(t.hasAttribute('data-skip')){e.preventDefault();(onHome?stage:$('#main')).focus()}
+ else if(t.id==='copy'){const ok=()=>{$('#copied').textContent='Adresse copiée.'},ko=()=>{$('#copied').textContent='Copie impossible : sélectionnez l’adresse ci-dessus.'};navigator.clipboard?navigator.clipboard.writeText('enzo.martin17@ynov.com').then(ok,ko):ko()}});
+
+/* ===== Micro-animations d'entrée ===== */
+function split(h){if(h.dataset.sp)return;h.dataset.sp=1;h.innerHTML=h.textContent.trim().split(/\s+/).map(w=>`<span class="wm"><span class="wi">${w}</span></span>`).join(' ')}
+function countUp(el){const to=+el.dataset.count,fr=+(el.dataset.from||0),t0=performance.now(),du=900;if(RM)return;
+ const st=t=>{const k=Math.min(1,(t-t0)/du),v=Math.round(fr+(to-fr)*(1-Math.pow(1-k,3)));el.textContent=String(v);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);springIn(en.target)}),{rootMargin:'0px 0px -6% 0px'});
+function springIn(el){const i=+el.dataset.spring||0;el.style.opacity=1;if(RM)return;el.animate([{opacity:0,transform:'translateY(48px) rotate(1deg)'},{opacity:1,transform:'none'}],{duration:SP.d,easing:SP.e,delay:i*70,fill:'backwards'});
+ $$('[data-count]',el).forEach(countUp)}
+function enter(el){if(RM){$$('[data-spring]',el).forEach(x=>x.style.opacity=1);return}
+ $$('[data-split]',el).forEach(h=>{split(h);$$('.wi',h).forEach((w,i)=>w.animate([{transform:'translateY(105%)'},{transform:'none'}],{duration:800,delay:140+i*45,easing:E,fill:'backwards'}))});
+ $$('.morph:not(a) .m1 .c',el).forEach((c,i)=>c.animate([{transform:'translateY(125%)'},{transform:'none'}],{duration:800,delay:120+i*40,easing:E,fill:'backwards'}));
+ $$('[data-spring]',el).forEach(x=>{if(x.style.opacity!=='1')io.observe(x)})}
+
+/* ===== Menu mobile ===== */
+const mb=$('.mbtn'),mn=$('#mnav');
+function openMenu(){mn.hidden=false;mb.setAttribute('aria-expanded','true');$('a',mn).focus();if(!RM)mn.animate([{transform:'translateY(-100%)'},{transform:'none'}],{duration:520,easing:EC})}
+function closeMenu(){if(mn.hidden)return;mn.hidden=true;mb.setAttribute('aria-expanded','false')}
+mb.addEventListener('click',()=>mn.hidden?openMenu():closeMenu());$('.mclose').addEventListener('click',()=>{closeMenu();mb.focus()});
+
+/* ===== Routeur + rideau noir ===== */
+const pages={home:$('#p-home'),index:$('#p-index'),projet:$('#p-projet'),about:$('#p-about'),contact:$('#p-contact')};
+const TITLES={home:'Enzo Martin, architecture d’intérieur, Bordeaux et La Rochelle',index:'Index des projets et ateliers, Enzo Martin',about:'À propos, Enzo Martin',contact:'Contact, Enzo Martin'};
+const LBL={home:'Projets',index:'Index',about:'À propos',contact:'Contact'};
+function parse(){const [a,b]=location.hash.replace(/^#\/?/,'').split('/');return a==='index'?{k:'index'}:a==='projet'?{k:'projet',id:b}:a==='a-propos'?{k:'about'}:a==='contact'?{k:'contact'}:{k:'home'}}
+const C=$('#curtain');
+const cover=()=>RM?C.animate([{opacity:0,transform:'none'},{opacity:1,transform:'none'}],{duration:120,fill:'forwards'}).finished:C.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],{duration:520,easing:EC,fill:'forwards'}).finished;
+const uncover=()=>RM?C.animate([{opacity:1,transform:'none'},{opacity:0,transform:'none'}],{duration:160,fill:'forwards'}).finished:C.animate([{transform:'translateY(0)'},{transform:'translateY(-100%)'}],{duration:640,easing:EC,fill:'forwards'}).finished;
+function show(r,first){Object.entries(pages).forEach(([k,el])=>el.hidden=k!==r.k);onHome=r.k==='home';d.classList.toggle('home',onHome);
+ const pp=r.k==='projet'?byS(r.id):null,nv=r.k==='projet'?(pp&&pp.atelier?'index':'home'):r.k;$$('[data-nav]').forEach(a=>a.dataset.nav===nv?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(r.k==='projet')renderProject(r.id);else document.title=TITLES[r.k];if(r.k==='index')renderIndex();
+ closeMenu();scrollTo(0,0);if(onHome){geo();draw()}enter(pages[r.k]);
+ if(!first){const h=onHome?stage:$('h1',pages[r.k]);h&&h.focus({preventScroll:true})}}
+let chain=Promise.resolve(),firstR=true;
+function route(){const r=parse();if(firstR){firstR=false;show(r,true);return}
+ chain=chain.then(async()=>{$('#ct').textContent=r.k==='projet'?((byS(r.id)||P[0]).t):LBL[r.k];await cover();show(r,false);await wait(RM?0:120);await uncover()}).catch(()=>{})}
+addEventListener('hashchange',route);
+addEventListener('resize',()=>{if(onHome){geo();draw()}});
+
+/* ===== Intro : la coupe d'Eclipse se trace, le trait devient rideau ===== */
+let skipped=false;const IA=[];
+const ani=(el,k,o)=>{const a=el.animate(k,Object.assign({fill:'forwards'},o));IA.push(a);return a.finished.catch(()=>{})};
+function mount(){introOn=false;d.classList.remove('intro');cur=-3;tgt=0;draw();kick()}
+function endIntro(){$('#intro').hidden=true;$('#skip').hidden=true;introOn=false}
+function skip(){if(!introOn||skipped)return;skipped=true;IA.forEach(a=>{try{a.cancel()}catch(e){}});mount();endIntro()}
+async function intro(){const I=$('#intro');I.hidden=false;$('#skip').hidden=false;try{sessionStorage.setItem('enzo-intro','1')}catch(e){}
+ $$('.ip .tr',I).forEach((p,i)=>ani(p,[{strokeDashoffset:1},{strokeDashoffset:0}],{duration:900,delay:120+i*80,easing:'cubic-bezier(.65,0,.35,1)'}));
+ ani($('.ip .tx',I),[{opacity:0},{opacity:1}],{duration:400,delay:760});
+ await wait(1300);if(skipped)return;const cut=$('.icut',I);
+ await ani(cut,[{transform:'scaleX(0) scaleY(1)'},{transform:'scaleX(1) scaleY(1)'}],{duration:480,easing:EC});if(skipped)return;
+ ani($('.ip',I),[{opacity:1},{opacity:0}],{duration:280});
+ await ani(cut,[{transform:'scaleX(1) scaleY(1)'},{transform:`scaleX(1) scaleY(${Math.ceil(innerHeight/2)+4})`}],{duration:640,easing:EC});if(skipped)return;
+ I.classList.add('dark');
+ $$('.iname .c',I).forEach((c,i)=>ani(c,[{transform:'translateY(105%)'},{transform:'translateY(0)'}],{duration:780,delay:i*70,easing:E}));
+ ani($('.isub',I),[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:500,delay:460,easing:E});
+ await wait(1400);if(skipped)return;
+ mount();$('#skip').hidden=true;await ani(I,[{transform:'translateY(0)'},{transform:'translateY(-100%)'}],{duration:900,easing:EC});endIntro()}
+$('#skip').addEventListener('click',skip);$('#intro').addEventListener('pointerdown',skip);
+
+geo();sync(0,1);route();draw();
+if(introOn){cur=-3;draw();intro()}
+})();
+</script>
+</body>
+</html>
