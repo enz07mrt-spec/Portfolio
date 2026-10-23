@@ -494,6 +494,13 @@ html.pnhover .pjs,html.pnhover .pjm{opacity:0}
 .pjs .fk dt{opacity:.62!important}
 .pjs .fk dd{color:#000!important;margin:0}
 @media(min-width:1024px){.pjs{padding-top:0!important;top:176px!important}.pjt{margin-top:-4px}}
+/* Fiche projet, composition C : texte en haut, rubriques au milieu de l'écran (même ligne que la fiche de l'accueil), en 12 px comme le haut de page */
+@media(min-width:1024px){
+ .pjs{position:sticky!important;top:176px!important;height:calc(100vh - 196px)!important;max-height:none!important;overflow:visible!important;display:block!important}
+ .pjs .fk{position:absolute;left:0;right:0;top:calc(50vh - 224px);margin:0!important;font-size:12px!important;line-height:16px!important}
+ .pjs .fk dt{color:#000;opacity:.62!important}
+ .pjs .fk dd{color:#000!important;opacity:1}
+}
 /* Carrousel : l'image seule, sans cote, coins ni légende (demande de Camille, 23 oct.) */
 .card .lb,.card .cote,.card .mk{display:none!important}
 </style>
