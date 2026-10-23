@@ -382,6 +382,14 @@ html.intro .c-cta{opacity:0;translate:0 16px}.mo .c-cta{transition:opacity .8s v
  .counter .num{width:.98em!important;font-size:clamp(90px,10.5vw,160px)!important;margin-left:-.04em}
  .counter .tot{display:none!important}
 }
+/* Fiche de la page projet : même organisation que l'accueil (texte en noir, bande de couleurs comme séparateur, rubriques grises) */
+.pjs{gap:0!important}
+@media(min-width:1024px){.pjs{padding-top:56px}}
+@media(max-width:1023px){.pj{display:flex!important;flex-direction:column}.pj .pjc{order:1}.pj .pjs{order:2;margin-top:48px}.pj .pjm{order:3}}
+.pjs .pab{color:#111}
+.pjs .pj-pal{display:flex;gap:2px;height:6px;margin:28px 0 14px}
+.pjs .pj-pal i{display:block;height:100%;flex-basis:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.pjs .fk{border-top:0!important;padding-top:0!important;gap:8px 12px!important}
 /* Carrousel : l'image seule, sans cote, coins ni légende (demande de Camille, 23 oct.) */
 .card .lb,.card .cote,.card .mk{display:none!important}
 </style>
@@ -826,9 +834,8 @@ function renderProject(slug){const p=byS(slug)||P[0],i=ALL.indexOf(p),nx=ALL[(i+
   if(x.mats)return `<section aria-labelledby="h-mat"><div class="note"><h2 id="h-mat">Matières</h2><p>Les trois matières du projet, traduites en stratifiés.</p></div><div class="duo" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px">${x.mats.map(y=>fig(p,y,++k,n)).join('')}</div></section>`;
   return fig(p,x,++k,n)}).join('');
  const fk=[['Catégorie',p.cat],...fiche(p),...p.ex].filter(([,v])=>v);
- const side=`<aside class="pjs" aria-label="Fiche du projet"><a class="back hv" href="${p.atelier?'#/index':'#/'}"><span aria-hidden="true">←</span><span data-roll>${p.atelier?'Index et ateliers':'Tous les projets'}</span></a><p class="mini dim">N° ${p.n}, ${p.cat}</p><p class="pab">${p.ab}</p>
-  <dl class="fk">${fk.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}<dt>Couleurs</dt><dd class="sw2">${p.c.map(c=>`<i style="background:${c}" aria-hidden="true"></i>`).join('')}</dd></dl>
-  <nav class="pnx" aria-label="Projets voisins"><a class="hv" href="#/projet/${pr.s}"><span class="dim">Précédent</span><span data-roll>${pr.n} ${pr.sh||pr.t}</span></a><a class="hv" href="#/projet/${nx.s}"><span class="dim">Suivant</span><span data-roll>${nx.n} ${nx.sh||nx.t}</span></a></nav></aside>`;
+ const side=`<aside class="pjs" aria-label="Fiche du projet"><p class="pab">${p.ab}</p>${band(p,'c-pal pj-pal')}
+  <dl class="fk">${fk.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></aside>`;
  const col=`<div class="pjc"><header class="pjt"><p class="mini dim">${[p.lieu,p.date,p.m2?p.m2+' m²':''].filter(Boolean).join(', ')}</p><h1 id="h-projet" tabindex="-1" data-split>${p.t}</h1>${p.st?`<p class="state">${p.st}</p>`:''}</header>${body}
   <a class="pnext hv" href="#/projet/${nx.s}"><span class="mini dim">${nx.atelier?'Atelier suivant':'Projet suivant'}, N° ${nx.n}</span><span class="pnn" data-roll>${nx.sh||nx.t}</span><span class="pni" aria-hidden="true">${img(nx.cover,'')}</span></a></div>`;
  const pj=$('#pj');pj.innerHTML=side+col+`<nav class="pjm" aria-label="Plan de la page"></nav>`;
