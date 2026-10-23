@@ -548,6 +548,18 @@ html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{displa
 .pnl,.pnp{align-self:center!important}
 .pnn .rl{white-space:nowrap}
 @media(max-width:1023px){.pj>.pnext{order:9}.pnext{transform:none!important}.pnn{font-size:clamp(44px,13vw,72px)!important}}
+/* Jauge d'ouverture du projet suivant, en bas à droite */
+.pnp{display:none!important}
+.pnc{position:fixed;right:20px;bottom:20px;z-index:60;display:grid;grid-template-columns:auto auto;align-items:end;column-gap:24px;row-gap:10px;text-align:left;pointer-events:none;opacity:0;transform:translateY(12px);transition:opacity .5s var(--e),transform .6s var(--e)}
+html.pnview .pnc{opacity:1;transform:none}
+html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
+.pnc-l{font-size:12px;line-height:16px;color:rgba(0,0,0,.62)}
+.pnc-l b{font-weight:400;color:#000}
+.pnc-v{display:flex;align-items:flex-start;font-family:"Archivo";font-stretch:78%;font-size:88px;line-height:.8;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.pnc-u{font-size:.34em;line-height:1;margin:.12em 0 0 .08em;letter-spacing:0}
+.pnc-b{grid-column:1/-1;display:block;height:2px;background:rgba(0,0,0,.12);overflow:hidden}
+.pnc-b i{display:block;height:100%;background:#111;transform:scaleX(var(--np,0));transform-origin:0 50%}
+@media(max-width:1023px){.pnc{position:static;opacity:1;transform:none;margin:40px auto 0;justify-self:center}.pnc-v{font-size:64px}}
 /* Carrousel : l'image seule, sans cote, coins ni légende (demande de Camille, 23 oct.) */
 .card .lb,.card .cote,.card .mk{display:none!important}
 </style>
@@ -1035,15 +1047,15 @@ function renderProject(slug){const p=byS(slug)||P[0],i=ALL.indexOf(p),nx=ALL[(i+
  const ex=(p.ex||[]).filter(([k,v])=>v&&!['Budget','Mission'].includes(k)).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
  const side=`<aside class="pjs" aria-label="Fiche du projet"><p class="pab">${p.ab}</p>${fk4(p).replace('<dl class="fk">','<dl class="fk"><dt>Catégorie</dt><dd>'+p.cat+'</dd>').replace('</dl>',ex+'</dl>')}</aside>`;
  const col=`<div class="pjc"><header class="pjt" style="--pc:${idc(p)}"><h1 id="h-projet" tabindex="-1">${p.sh||p.t}</h1>${p.st?`<p class="state">${p.st}</p>`:''}</header>${body}
-  <div class="pnext" data-next="${nx.s}"><span class="pnk">${nx.atelier?'Atelier suivant':'Projet suivant'}</span><a class="pnl hv" href="#/projet/${nx.s}"><span class="pnn" data-roll>${nx.sh||nx.t}</span></a><span class="pnp" aria-hidden="true"><i></i></span><span class="pnh">Continuer à défiler pour ouvrir</span></div></div>`;
- const pj=$('#pj');pj.innerHTML=side+col+`<nav class="pjm" aria-label="Plan de la page"></nav>`;if(!DESK.matches)pj.appendChild($('.pnext',pj));
+  <div class="pnext" data-next="${nx.s}"><span class="pnk">${nx.atelier?'Atelier suivant':'Projet suivant'}</span><a class="pnl hv" href="#/projet/${nx.s}"><span class="pnn" data-roll>${nx.sh||nx.t}</span></a><span class="pnh">Continuer à défiler pour ouvrir</span><span class="pnc" aria-hidden="true"><span class="pnc-l">Ouverture<br><b>${nx.sh||nx.t}</b></span><span class="pnc-v"><span class="pnc-n">00</span><span class="pnc-u">%</span></span><span class="pnc-b"><i></i></span></span></div></div>`;
+ const pj=$('#pj');pj.innerHTML=side+col+`<nav class="pjm" aria-label="Plan de la page"></nav>`;if(!DESK.matches)pj.appendChild($('.pnext',pj));else{$$('body>.pnc').forEach(x=>x.remove());document.body.appendChild($('.pnc',pj))}
  $('.pjm',pj).innerHTML=`<span class="pja" aria-hidden="true"></span><span class="pjs2">`+$$('.pl',pj).map((fg,j,a)=>{const g=grp(fg),h=j===0||grp(a[j-1])!==g?`<span class="pjg" data-g="${g}">${g}</span>`:'';return h+`<button type="button" data-g="${g}" data-to="${fg.id}" aria-label="Aller à : ${fg.dataset.t}" style="--r:${fg.dataset.r.replace('/',' / ')}"><i class="${fg.dataset.d==='1'?'d':''}"><img src="assets/${fg.dataset.src}" alt="" loading="lazy" decoding="async"></i></button>`}).join('')+`</span>`;mapRun();
  rollAll(pj);document.title=`${p.t}, Enzo Martin`;
  if(mapIO)mapIO.disconnect();mapIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)$$('.pjm button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.to===en.target.id)))}),{rootMargin:'-40% 0px -55% 0px'});
  $$('.pl',pj).forEach(x=>mapIO.observe(x));const fb=$('.pjm button',pj);if(fb)fb.setAttribute('aria-current','true')}
 /* Mini-carte : la flèche se place, en continu, sur la vignette de l'image au centre de l'écran */
 let mapRaf=0,mapY=null;
-function mapRun(){cancelAnimationFrame(mapRaf);mapY=null;const tick=()=>{mapRaf=requestAnimationFrame(tick);const pj=$('#pj'),m=$('.pjm',pj);{const nx=$('.pnext',pj);if(nx){const r=nx.getBoundingClientRect();nx.style.setProperty('--nxs',(innerWidth/2-(r.left-(parseFloat(nx.style.getPropertyValue('--nxs'))||0)+r.width/2)).toFixed(1)+'px')}d.classList.toggle('pnview',DESK.matches&&!!nx&&nx.getBoundingClientRect().top<innerHeight*.55)}if(!m||!m.getClientRects().length)return;
+function mapRun(){cancelAnimationFrame(mapRaf);mapY=null;const tick=()=>{mapRaf=requestAnimationFrame(tick);const pj=$('#pj'),m=$('.pjm',pj);{const nx=$('.pnext',pj);if(nx){npShow+=(npAcc-npShow)*(RM?1:.18);if(Math.abs(npAcc-npShow)<.002)npShow=npAcc;const pc=$('.pnc',nx)||$('body>.pnc');nx.style.setProperty('--np',npShow.toFixed(4));if(pc)pc.style.setProperty('--np',npShow.toFixed(4));const cn=$('.pnc-n',pc||nx),v=String(Math.round(npShow*100)).padStart(2,'0');if(cn.textContent!==v)cn.textContent=v;const r=nx.getBoundingClientRect();nx.style.setProperty('--nxs',(innerWidth/2-(r.left-(parseFloat(nx.style.getPropertyValue('--nxs'))||0)+r.width/2)).toFixed(1)+'px')}d.classList.toggle('pnview',DESK.matches&&!!nx&&nx.getBoundingClientRect().top<innerHeight*.55)}if(!m||!m.getClientRects().length)return;
  const figs=$$('.pl',pj),bts=$$('.pjs2 button',m);if(!figs.length)return;const c=innerHeight*.5;let i=0,fr=0;
  for(let j=0;j<figs.length;j++){const r=figs[j].getBoundingClientRect(),nx=figs[j+1]?figs[j+1].getBoundingClientRect().top:r.bottom;if(c>=r.top||j===0){i=j;fr=Math.max(0,Math.min(1,(c-r.top)/Math.max(1,nx-r.top)))}}
  const b=bts[i];if(!b)return;const ty=b.offsetTop+fr*b.offsetHeight;mapY=mapY===null?ty:mapY+(ty-mapY)*(RM?1:.12);
@@ -1082,16 +1094,16 @@ LB.el.addEventListener('touchend',e=>{if(lbT===null)return;const dx=e.changedTou
 addEventListener('resize',()=>{if(LB.open){const d2=lbSet(LB.k);lbPlace(lbFit(d2.w,d2.h))}});
 addEventListener('wheel',e=>{if(LB.open)e.preventDefault()},{passive:false,capture:true});
 addEventListener('touchmove',e=>{if(LB.open)e.preventDefault()},{passive:false});
-addEventListener('hashchange',()=>{d.classList.remove('pnview');if(LB.open){LB.open=false;LB.el.classList.remove('on');LB.el.hidden=true;d.classList.remove('lbo')}});
+addEventListener('hashchange',()=>{d.classList.remove('pnview');npAcc=0;npShow=0;if(!/projet/.test(location.hash))$$('body>.pnc').forEach(x=>x.remove());if(LB.open){LB.open=false;LB.el.classList.remove('on');LB.el.hidden=true;d.classList.remove('lbo')}});
 /* Fin de page projet : continuer à défiler au-delà du bas ouvre le projet suivant (jauge sous le titre) */
-let npAcc=0,npT=0,npGo=false,npTouch=null;
+let npAcc=0,npT=0,npGo=false,npTouch=null,npShow=0;
 const npEl=()=>{const n=$('#pj .pnext');return n&&$('#p-projet')&&!$('#p-projet').hidden?n:null};
 const atBottom=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-2;
 function npFeed(dy){const n=npEl();if(!n||npGo||LB.open)return;
  if(dy>0&&atBottom()){npAcc=Math.min(1,npAcc+dy/(RM?300:700))}else if(dy<0){npAcc=0}
- n.style.setProperty('--np',npAcc.toFixed(3));clearTimeout(npT);
+ clearTimeout(npT);
  if(npAcc>=1){npGo=true;setTimeout(()=>{location.hash='#/projet/'+n.dataset.next;npAcc=0;npGo=false},180)}
- else npT=setTimeout(()=>{npAcc=0;n.style.setProperty('--np','0')},900)}
+ else npT=setTimeout(()=>{npAcc=0},900)}
 addEventListener('wheel',e=>{if(!onHome)npFeed(e.deltaMode===1?e.deltaY*40:e.deltaY)},{passive:true});
 addEventListener('touchstart',e=>{npTouch=e.touches[0].clientY},{passive:true});
 addEventListener('touchmove',e=>{if(npTouch===null||onHome)return;const y=e.touches[0].clientY;npFeed((npTouch-y)*1.4);npTouch=y},{passive:true});
