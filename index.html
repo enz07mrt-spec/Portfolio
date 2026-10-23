@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23F6F4EF%27/%3E%3Ctext x=%2732%27 y=%2747%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-size=%2744%27 fill=%27%23111%27%3EE%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23F2F2F0%27/%3E%3Ctext x=%2732%27 y=%2747%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-size=%2744%27 fill=%27%23111%27%3EE%3C/text%3E%3C/svg%3E">
 <title>Enzo Martin, architecture d’intérieur, Bordeaux et La Rochelle</title>
 <meta name="description" content="Portfolio d’Enzo Martin, étudiant en architecture d’intérieur à Ynov Campus Bordeaux, entre Bordeaux et La Rochelle : Eclipse, Espejo de Salar, Provennica, plans, coupes, rendus et ateliers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Marcellus&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/eclipse/ambiance-01-dome-oculus.jpg">
 <script>(()=>{const d=document.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,h=location.hash;let s=null;try{s=sessionStorage.getItem('enzo-intro')}catch(e){}d.classList.add(rm?'rm':'mo');if(!rm&&!s&&(!h||h==='#'||h==='#/'))d.classList.add('intro');if(matchMedia('(hover:hover) and (pointer:fine)').matches)d.classList.add('fine')})()</script>
 <style>
-:root{--paper:#F6F4EF;--sheet:#FBFAF7;--ink:#000;--ink2:#5E5C57;--rule:#CFCBC2;--t2:#E2DED5;--t3:#D7D2C8;
+:root{--paper:#F2F2F0;--sheet:#FBFAF7;--ink:#000;--ink2:#5E5C57;--rule:#CFCBC2;--t2:#E2DED5;--t3:#D7D2C8;
 --e:cubic-bezier(.25,.46,.45,.94);--ec:cubic-bezier(.76,0,.24,1);--m:16px;
---g:"Archivo","Helvetica Neue",Arial,sans-serif;--s:"Marcellus","Times New Roman",serif}
+--g:"Archivo","Helvetica Neue",Arial,sans-serif;--s:"Familjen Grotesk","Archivo",Helvetica,Arial,sans-serif}
 @media(min-width:1024px){:root{--m:20px}}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -419,6 +419,21 @@ html.intro .c-cta{opacity:0;translate:0 16px}.mo .c-cta{transition:opacity .8s v
 /* Pages : place pour le grand menu ; colonne m² de l'index en taille normale */
 @media(min-width:1024px){.pg{padding-top:216px!important}}
 .tbl .num{font-size:inherit!important;width:auto!important;height:auto!important;line-height:inherit!important;letter-spacing:normal!important;font-stretch:100%!important;display:table-cell!important}
+/* Identité (24 oct.) : fond gris très clair, titres en Familjen Grotesk */
+.nav a,.mnav a,.cart4 .c-t,.pjt h1,.big,.pnn,.ab-list,.manif,.gcap,.ct,.cmail,.minfo .in,.iname,.logo,.note h3,.sec-t{font-weight:500!important;letter-spacing:-.015em!important}
+/* Bloc de droite épuré : titre, 2 lignes, nuancier réduit, une ligne de données sans intitulés */
+@media(min-width:1024px){
+ .cart4 .c-d{font-size:13px!important;line-height:19px!important;max-width:30ch!important;color:#333!important;margin-top:18px!important}
+ .cart4 .c-pal{width:48px!important;height:2px!important;margin-top:28px!important}
+ .cart4 .c-pal i{box-shadow:none!important}
+ .cart4 .c-data{display:flex!important;flex-wrap:wrap;gap:4px 16px!important;margin-top:10px!important}
+ .cart4 .c-data dt{display:none!important}
+ .cart4 .c-data dd{font-size:11px!important;line-height:14px!important;opacity:.55!important}
+}
+/* Survol des cartes, comme huyml.co : la carte active zoome son image, une carte voisine se soulève (1 s, power4.out) */
+.card{transition:translate 1s cubic-bezier(.165,.84,.44,1)}
+.card .face img{transition:transform 1s cubic-bezier(.165,.84,.44,1)!important}
+@media(hover:hover){.card.on:hover .fr img{transform:scale(1.185)}.card:not(.on):hover{translate:0 -16px}}
 /* Carrousel : l'image seule, sans cote, coins ni légende (demande de Camille, 23 oct.) */
 .card .lb,.card .cote,.card .mk{display:none!important}
 </style>
@@ -757,16 +772,36 @@ let cur=0,tgt=0,raf=0,last=-1,G={};
 // Boucle infinie : tgt et cur ne sont plus bornés ; md() ramène à un projet, wrap() au plus court chemin
 const md=i=>((Math.round(i)%P.length)+P.length)%P.length,wrap=x=>x-P.length*Math.round(x/P.length);
 function geo(){const W=innerWidth,H=innerHeight,dk=DESK.matches;
- G=dk?{nx:W*.235,ny:H*.40,px:W*.21,py:H*.41,cy:H*.5}:{nx:W*.26,ny:H*.50,px:W*.30,py:H*.40,cy:H*.38};
+ G.k=dk?Math.min(W/1440,H/900):Math.min(W*.7/374,H/900);
+ const k0=G.k;G=dk?{nx:W*.235,ny:H*.40,px:W*.21,py:H*.41,cy:H*.5}:{nx:W*.26,ny:H*.50,px:W*.30,py:H*.40,cy:H*.38};G.k=k0;
  const l=$('#diag'),cx=W/2;l.setAttribute('x1',f(cx-3*G.nx));l.setAttribute('y1',f(G.cy+3*G.ny));l.setAttribute('x2',f(cx+3*G.px));l.setAttribute('y2',f(G.cy-3*G.py))}
-function tf(dd){const s=Math.sign(dd),a=Math.abs(dd),e=a<=1?a:1+(a-1)*.2,t=Math.min(a,1);
- const x=s>0?-e*G.nx:e*G.px,y=s>0?e*G.ny:-e*G.py,sc=s>0?1-.1*Math.min(e,1.8):1+.14*t;
- return `translate(-50%,-50%) translate3d(${f(x)}px,${f(y)}px,0) rotateX(${(20*t).toFixed(2)}deg) rotateY(${(-10*t*s).toFixed(2)}deg) rotateZ(${(7*t).toFixed(2)}deg) scale(${sc.toFixed(3)})`}
-function draw(){cards.forEach((c,i)=>{const dd=wrap(i-cur),a=Math.abs(dd);c.style.transform=tf(dd);{/* Flou progressif : léger sur le voisin, plus fort à mesure qu'on s'éloigne */const b=Math.min(5,.8*Math.pow(a,1.35)),k=Math.min(1,a/3);c.style.filter=a>.03?`blur(${b.toFixed(2)}px) saturate(${(1-k*.3).toFixed(3)}) contrast(${(1-k*.15).toFixed(3)}) brightness(${(1+k*.06).toFixed(3)})`:''}c.style.opacity=a>2.6?Math.max(0,(P.length/2-a)/(P.length/2-2.6)).toFixed(3):'1';const z=String(100-Math.round(a*20));if(zs[i]!==z){c.style.zIndex=z;zs[i]=z}})}
-function frame(){raf=0;cur+=(tgt-cur)*(RM?1:.085);if(Math.abs(tgt-cur)<.0008)cur=tgt;draw();if(cur!==tgt)raf=requestAnimationFrame(frame)}
+/* Disposition mesurée sur huyml.co (1440 x 900), mise à l'échelle de l'écran.
+   hd > 0 : vers le haut à droite (derrière) ; hd < 0 : vers le bas à gauche (devant). */
+const TR=[0,.0027,.0107,.0456,.1582,.3673,.6086,.8043,.9303,.9866,1];
+const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+const trj=a=>{if(a>=1)return 1;const u=a*10,i=Math.floor(u);return TR[i]+(TR[i+1]-TR[i])*(u-i)};
+let VEL=0,MX=0,mxT=0;
+function tf(dd){const hd=-dd,a=Math.abs(hd),s=Math.sign(hd)||1,k=G.k;
+ const N=s>0?[163,-373]:[-268,457],S=[26.9,-51.8],e=a<1?trj(a):1,x0=a<1?N[0]*e:N[0]+(a-1)*s*S[0],y0=a<1?N[1]*e:N[1]+(a-1)*s*S[1];
+ const fc=sm(0,1,1-sm(0,.8,a));
+ // matrice de la carte : à plat au centre, parallélogramme dans la pile (mesures des coins)
+ const A=[1+(0.944-1)*(1-fc),0.016+(0.150-0.016)*(1-fc)],B=[-0.027+(0.077+0.027)*(1-fc),1+(0.785-1)*(1-fc)];
+ // la vitesse courbe la pile : le haut des cartes glisse, le bas reste fixe (plus fort loin du centre)
+ const bend=Math.max(-1,Math.min(1,VEL*2))*(0.075+0.22*(1-fc));
+ const px=MX*26*k*(1-0.8*hd);
+ return `translate(-50%,-50%) translate(${f(x0*k+px)}px,${f(y0*k)}px) matrix(${A[0].toFixed(4)},${A[1].toFixed(4)},${(B[0]-bend).toFixed(4)},${B[1].toFixed(4)},0,0)`}
+function draw(){cards.forEach((c,i)=>{const dd=wrap(i-cur),a=Math.abs(dd);c.style.transform=tf(dd);{/* Flou progressif : léger sur le voisin, plus fort à mesure qu'on s'éloigne */const b=Math.min(5,.8*Math.pow(a,1.35)),k=Math.min(1,a/3);c.style.filter=a>.03?`blur(${b.toFixed(2)}px) saturate(${(1-k*.3).toFixed(3)}) contrast(${(1-k*.15).toFixed(3)}) brightness(${(1+k*.06).toFixed(3)})`:''}c.style.opacity=a>3.1?Math.max(0,(P.length/2-a)/(P.length/2-3.1)).toFixed(3):'1';const z=String(Math.round(200+dd*20));if(zs[i]!==z){c.style.zIndex=z;zs[i]=z}})}
+let pend=0,snapT=0,wheeling=false,lastT=0;
+const snapNow=()=>{wheeling=false;tgt=Math.round(tgt);kick()};
+function frame(t){raf=0;const dt=lastT?Math.min(.05,(t-lastT)/1000):1/60;lastT=t;const q=dt*60;
+ if(pend){const e=pend*(1-Math.pow(1-.075,q));pend-=e;tgt+=e;VEL+=e;if(Math.abs(pend)<.001){tgt+=pend;pend=0;clearTimeout(snapT);snapT=setTimeout(snapNow,150)}}
+ cur+=(tgt-cur)*(RM?1:1-Math.pow(1-.047,q));if(!wheeling&&!pend&&Math.abs(tgt-cur)<.01)cur=tgt;
+ VEL*=Math.pow(.829,q);if(Math.abs(VEL)<.0005)VEL=0;MX+=(mxT-MX)*(1-Math.pow(1-.05,q));
+ if(Math.abs(tgt-cur)<2.6){const r=md(cur);if(r!==last)sync(r,(tgt-cur)>=0?1:-1)}
+ draw();if(cur!==tgt||pend||VEL||Math.abs(mxT-MX)>.001)raf=requestAnimationFrame(frame);else lastT=0}
 const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
 const used=()=>d.classList.add('used');
-function go(i){if(i===tgt)return;used();const dir=i>tgt?1:-1;tgt=i;sync(md(i),dir);kick()}
+function go(i){if(i===tgt)return;used();pend=0;tgt=Math.round(i);kick()}
 function roller(el,txt,dir,inst){const o=el.querySelector('span:not(.out)');if(inst||RM||!el.animate||!o){el.innerHTML=`<span>${txt}</span>`;return}
  const n=document.createElement('span');n.textContent=txt;el.appendChild(n);o.classList.add('out');
  o.animate([{transform:'translateY(0)',filter:'blur(0px)',opacity:1},{transform:`translateY(${-dir*38}%)`,filter:'blur(10px)',opacity:0}],{duration:460,easing:E,fill:'forwards'}).finished.then(()=>o.remove(),()=>o.remove());
@@ -813,8 +848,14 @@ function sync(i,dir){if(i===last)return;const inst=last<0;last=i;const p=P[i];
 
 /* Molette, trackpad, flèches, glisser */
 let onHome=false,introOn=d.classList.contains('intro'),acc=0,lock=0,lastW=0;
-addEventListener('wheel',e=>{if(introOn){skip();return}if(!onHome||$('#zoom').open||!$('#mnav').hidden)return;e.preventDefault();const now=performance.now();if(now-lastW>220)acc=0;lastW=now;if(now<lock)return;
- const v=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;acc+=e.deltaMode===1?v*33:v;if(Math.abs(acc)>=46){go(tgt+(acc>0?1:-1));acc=0;lock=now+(RM?200:420)}},{passive:false});
+addEventListener('wheel',e=>{if(introOn){skip();return}if(!onHome||$('#zoom').open||!$('#mnav').hidden)return;e.preventDefault();used();
+ const v=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX,px=e.deltaMode===1?v*40:e.deltaMode===2?v*800:v;
+ const n=px*(10.8/innerHeight)*Math.min(1,1512/innerWidth,982/innerHeight),pad=e.deltaMode===0&&(e.deltaX!==0||Math.abs(e.deltaY)<24);
+ wheeling=true;clearTimeout(snapT);
+ if(pad){const st=Math.max(-.14,Math.min(.14,n*.21));tgt+=st;VEL+=st;snapT=setTimeout(snapNow,240)}
+ else pend+=Math.sign(n)*Math.max(1,Math.min(4,Math.round(Math.abs(n)*.7)));
+ kick()},{passive:false});
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!onHome)return;mxT=(e.clientX/innerWidth)*2-1;kick()},{passive:true});
 addEventListener('keydown',e=>{if(introOn){skip();return}if(e.key==='Escape')closeMenu();if(!onHome||e.altKey||e.metaKey||e.ctrlKey||!$('#mnav').hidden)return;const t=e.target,k=e.key;
  if(k==='ArrowDown'||k==='ArrowRight'||k==='PageDown'||(k===' '&&t===stage)){e.preventDefault();go(tgt+1)}
  else if(k==='ArrowUp'||k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(tgt-1)}
@@ -824,8 +865,8 @@ let dr=null,moved=false;
 home.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||introOn)return;dr={x:e.clientX,y:e.clientY,c:cur,lv:0,lt:performance.now(),v:0};moved=false});
 addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y,v=Math.abs(dy)>Math.abs(dx)?dy:dx*1.3;if(Math.abs(v)>8){moved=true;used()}if(!moved)return;
  const now=performance.now();dr.v=(v-dr.lv)/Math.max(8,now-dr.lt);dr.lv=v;dr.lt=now;
- cur=tgt=dr.c-v/(innerHeight*.3);draw();const r=md(cur);if(r!==last)sync(r,r>last?1:-1)},{passive:true});
-const endDrag=()=>{if(!dr)return;const pj=cur-dr.v*160/(innerHeight*.3);dr=null;if(!moved)return;const i=Math.round(pj);tgt=i;sync(md(i),1);kick()};
+ tgt=dr.c-v/(innerHeight*.3);cur+=(tgt-cur)*.5;kick()},{passive:true});
+const endDrag=()=>{if(!dr)return;const pj=cur-dr.v*160/(innerHeight*.3);dr=null;if(!moved)return;tgt=Math.round(pj);kick()};
 addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
 river.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;if(moved){e.preventDefault();moved=false;return}const i=+c.dataset.i;if(i!==md(tgt)){e.preventDefault();go(tgt+wrap(i-tgt))}});
 
@@ -888,7 +929,7 @@ function split(h){if(h.dataset.sp)return;h.dataset.sp=1;h.innerHTML=h.textConten
 function countUp(el){const to=+el.dataset.count,fr=+(el.dataset.from||0),t0=performance.now(),du=900;if(RM)return;
  const st=t=>{const k=Math.min(1,(t-t0)/du),v=Math.round(fr+(to-fr)*(1-Math.pow(1-k,3)));el.textContent=String(v);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);springIn(en.target)}),{rootMargin:'0px 0px -6% 0px'});
-function springIn(el){const i=+el.dataset.spring||0;el.style.opacity=1;if(RM)return;el.animate([{opacity:0,transform:'translateY(48px) rotate(1deg)'},{opacity:1,transform:'none'}],{duration:SP.d,easing:SP.e,delay:i*70,fill:'backwards'});
+function springIn(el){const i=+el.dataset.spring||0;el.style.opacity=1;if(RM)return;el.animate([{opacity:0,transform:'translateY(48px) rotate(1deg)'},{opacity:1,transform:'none'}],{duration:VEL.d,easing:VEL.e,delay:i*70,fill:'backwards'});
  $$('[data-count]',el).forEach(countUp)}
 function enter(el){if(RM){$$('[data-spring]',el).forEach(x=>x.style.opacity=1);return}
  $$('[data-split]',el).forEach(h=>{split(h);$$('.wi',h).forEach((w,i)=>w.animate([{transform:'translateY(105%)'},{transform:'none'}],{duration:800,delay:140+i*45,easing:E,fill:'backwards'}))});
