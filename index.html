@@ -449,6 +449,16 @@ html.intro .c-cta{opacity:0;translate:0 16px}.mo .c-cta{transition:opacity .8s v
  .nav a [data-roll]{transition-delay:0s}
  .nav a[aria-current] [data-roll]{transition-delay:.12s!important}
 }
+/* Petits textes uniformisés sur « Vue » : 12 px / 16 px, intitulés et lignes secondaires en noir à 62 % */
+@media(min-width:1024px){
+ .fiche .fk,.pjs .fk{font-size:12px!important;line-height:16px!important;gap:6px 14px!important;grid-template-columns:76px minmax(0,1fr)!important}
+ .fiche .fk dt,.pjs .fk dt{opacity:.62!important}
+ .fiche .fk dd,.pjs .fk dd{color:#000!important}
+ .cart4 .c-l{font-size:12px!important;line-height:16px!important;color:rgba(0,0,0,.62)!important}
+ .pjs .c-data dt{font-size:12px!important;line-height:16px!important;opacity:.62!important}
+ .pjs .c-data dd{font-size:12px!important;line-height:16px!important;opacity:1!important}
+ .hint{font-size:12px!important;line-height:16px!important;opacity:.62!important}
+}
 /* Carrousel : l'image seule, sans cote, coins ni légende (demande de Camille, 23 oct.) */
 .card .lb,.card .cote,.card .mk{display:none!important}
 </style>
