@@ -466,7 +466,7 @@ html.intro .c-cta{opacity:0;translate:0 16px}.mo .c-cta{transition:opacity .8s v
 .pjt h1{color:var(--pc,#111)}
 .pl .zb:focus{position:static;width:auto;height:auto;clip:auto;margin-top:8px}
 @media(min-width:1024px){
- .pjt h1{font-size:clamp(40px,3.6vw,60px)!important;line-height:.95!important;margin:0!important}
+ .pjt h1{font-size:clamp(72px,7.2vw,124px)!important;line-height:.88!important;margin:0!important;letter-spacing:-.03em!important}
  .pjt .state{font-size:12px;color:rgba(0,0,0,.62);margin:8px 0 0}
  .pjm{display:block!important;position:fixed!important;right:20px;top:50%;transform:translateY(-50%);width:46px!important;height:min(62vh,560px);max-height:none!important;overflow:hidden!important}
  .pjs2{display:grid;gap:6px;will-change:transform}
@@ -970,7 +970,7 @@ function renderProject(slug){const p=byS(slug)||P[0],i=ALL.indexOf(p),nx=ALL[(i+
   return fig(p,x,++k,n)}).join('');
  const fk=[['Catégorie',p.cat],...fiche(p),...p.ex].filter(([,v])=>v);
  const ex=(p.ex||[]).filter(([k,v])=>v&&!['Budget','Mission'].includes(k)).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
- const side=`<aside class="pjs" aria-label="Fiche du projet"><p class="pab">${p.ab}</p>${band(p,'c-pal pj-pal')}<p class="pj-l">${[lieuC(p)||'—',yr(p.date)||'—',p.m2?p.m2+' m²':'—'].join(' · ')}</p>${fk4(p).replace('<dl class="fk">','<dl class="fk"><dt>Catégorie</dt><dd>'+p.cat+'</dd>').replace('</dl>',ex+'</dl>')}</aside>`;
+ const side=`<aside class="pjs" aria-label="Fiche du projet"><p class="pab">${p.ab}</p>${fk4(p).replace('<dl class="fk">','<dl class="fk"><dt>Catégorie</dt><dd>'+p.cat+'</dd>').replace('</dl>',ex+'</dl>')}</aside>`;
  const col=`<div class="pjc"><header class="pjt" style="--pc:${idc(p)}"><h1 id="h-projet" tabindex="-1">${p.sh||p.t}</h1>${p.st?`<p class="state">${p.st}</p>`:''}</header>${body}
   <a class="pnext hv" href="#/projet/${nx.s}"><span class="pnk">${nx.atelier?'Atelier suivant':'Projet suivant'}</span><span class="pnn" data-roll>${nx.sh||nx.t}</span></a></div>`;
  const pj=$('#pj');pj.innerHTML=side+col+`<nav class="pjm" aria-label="Plan de la page"></nav>`;
