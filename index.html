@@ -402,19 +402,19 @@ html.intro .c-cta{opacity:0;translate:0 16px}.mo .c-cta{transition:opacity .8s v
  .fiche .fk dt,.pjs .fk dt{opacity:.52!important}
  .fiche .fk dd,.pjs .fk dd{color:#1E1E1E}
 }
-/* Menu : grand, collé tout à gauche ; au survol une flèche entre par le bord et pousse le titre de 5 px */
+/* Menu : grand, collé tout à gauche ; la page courante a une flèche (trait épaissi) qui pousse le titre de 5 px ; survol = roulement seul */
 @media(min-width:1024px){
  .logo,.lmeta{display:none!important}
  .nav{left:20px!important;top:16px!important}
  .nav ul{margin-top:0!important}
- .nav a{position:relative;font-size:34px!important;line-height:34px!important;padding:3px 0!important;margin:0!important}
+ .nav a{position:relative;font-size:34px!important;line-height:42px!important;padding:0!important;margin:-1px 0!important}
  .nav .ar{display:none!important}
  .nav a [data-roll]{display:inline-block;transition:transform .45s var(--e)}
- .nav a::before{content:"";position:absolute;left:-20px;top:50%;width:15px;height:1px;background:currentColor;transform:translateX(-16px);opacity:0;transition:transform .45s var(--e),opacity .3s var(--e)}
- .nav a::after{content:"";position:absolute;left:-12px;top:50%;width:6px;height:6px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:translate(-16px,-50%) rotate(45deg);opacity:0;transition:transform .45s var(--e),opacity .3s var(--e)}
- .nav a:hover::before,.nav a:focus-visible::before,.nav a[aria-current]::before{transform:none;opacity:1}
- .nav a:hover::after,.nav a:focus-visible::after,.nav a[aria-current]::after{transform:translate(0,-50%) rotate(45deg);opacity:1}
- .nav a:hover [data-roll],.nav a:focus-visible [data-roll],.nav a[aria-current] [data-roll]{transform:translateX(5px)}
+ .nav a::before{content:"";position:absolute;left:-20px;top:50%;width:15px;height:1.6px;margin-top:-.3px;background:currentColor;transform:translateX(-16px);opacity:0;transition:transform .45s var(--e),opacity .3s var(--e)}
+ .nav a::after{content:"";position:absolute;left:-12px;top:50%;width:7px;height:7px;border-top:1.6px solid currentColor;border-right:1.6px solid currentColor;transform:translate(-16px,-50%) rotate(45deg);opacity:0;transition:transform .45s var(--e),opacity .3s var(--e)}
+ .nav a[aria-current]::before{transform:none;opacity:1}
+ .nav a[aria-current]::after{transform:translate(0,-50%) rotate(45deg);opacity:1}
+ .nav a[aria-current] [data-roll]{transform:translateX(5px)}
 }
 /* Pages : place pour le grand menu ; colonne m² de l'index en taille normale */
 @media(min-width:1024px){.pg{padding-top:216px!important}}
