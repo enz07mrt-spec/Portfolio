@@ -396,12 +396,9 @@ html.intro .c-cta{opacity:0;translate:0 16px}.mo .c-cta{transition:opacity .8s v
 .pjs .fk{border-top:0!important;padding-top:0!important;gap:8px 12px!important}
 /* Compteur : jamais de « /07 », ni sur ordinateur ni sur mobile */
 .counter .tot{display:none!important}
-/* Accueil : chaque projet est une feuille de papier (marge blanche, grain, ombre portée qui se creuse quand la feuille plie) */
-.card{background:#FBFAF6;box-shadow:0 1px 1px rgba(0,0,0,.05),0 calc(10px + var(--bend,0)*18px) calc(28px + var(--bend,0)*30px) calc(-14px - var(--bend,0)*4px) rgba(40,30,20,calc(.22 + var(--bend,0)*.12))}
-.card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.card::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(255,255,255,calc(var(--bend,0)*.35)) 62%,rgba(0,0,0,calc(var(--bend,0)*.10)) 100%)}
-.card .face{inset:4.2%}
-.card .face.dw{box-shadow:none}
+/* Accueil : effet papier dans le mouvement seulement (au repos, l'image seule, comme avant) */
+.card{box-shadow:0 calc(var(--bend,0)*22px) calc(var(--bend,0)*44px) calc(var(--bend,0)*-14px) rgba(40,30,20,calc(var(--bend,0)*.3))}
+.card::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(255,255,255,calc(var(--bend,0)*.3)) 62%,rgba(0,0,0,calc(var(--bend,0)*.08)) 100%)}
 /* Fiche de gauche : tailles de l'inspiration (huyml.co : 10 px, intitulés à 52 %) */
 @media(min-width:1024px){
  .fiche .fk,.pjs .fk{grid-template-columns:72px minmax(0,1fr)!important;gap:7px 14px!important;font-size:10px!important;line-height:13px!important;letter-spacing:.01em}
@@ -805,6 +802,7 @@ const cartHTML=p=>`<p class="c-t"><span data-roll>${p.sh||p.t}</span></p><p clas
 const infoHTML=p=>`<p class="ic">${band(p,'m-pal')}<span>N° ${p.n}, ${p.cat}${p.date?', '+p.date.toLowerCase():''}</span></p><p class="in">${p.sh||p.t}</p><p class="ix">${p.d}</p>`;
 const live=$('#live');let lt;
 function sync(i,dir){if(i===last)return;const inst=last<0;last=i;const p=P[i];
+ if(!inst&&!RM&&cards[i].animate)cards[i].animate([{transform:`translateY(${-dir*26}px) rotateX(${dir*22}deg) rotateZ(${-dir*3}deg)`},{transform:`translateY(${dir*5}px) rotateX(${-dir*6}deg) rotateZ(${dir*.8}deg)`,offset:.55},{transform:`translateY(${-dir*1.5}px) rotateX(${dir*2}deg) rotateZ(${-dir*.25}deg)`,offset:.8},{transform:'none'}],{duration:1100,easing:'cubic-bezier(.22,.61,.36,1)',composite:'add'});
  cards.forEach((c,j)=>{const on=j===i;c.classList.toggle('on',on);c.tabIndex=on?0:-1;if(on){c.removeAttribute('aria-hidden');c.setAttribute('aria-label',`Ouvrir le projet ${p.n}, ${p.t}`)}else{c.setAttribute('aria-hidden','true');c.removeAttribute('aria-label')}});
  roller(cnum,String(i+1).padStart(2,'0'),dir,inst);
  blurSwap(fiche_,ficheHTML(p),inst,8,dir);
