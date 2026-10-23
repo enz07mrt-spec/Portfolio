@@ -396,9 +396,6 @@ html.intro .c-cta{opacity:0;translate:0 16px}.mo .c-cta{transition:opacity .8s v
 .pjs .fk{border-top:0!important;padding-top:0!important;gap:8px 12px!important}
 /* Compteur : jamais de « /07 », ni sur ordinateur ni sur mobile */
 .counter .tot{display:none!important}
-/* Accueil : effet papier dans le mouvement seulement (au repos, l'image seule, comme avant) */
-.card{box-shadow:0 calc(var(--bend,0)*22px) calc(var(--bend,0)*44px) calc(var(--bend,0)*-14px) rgba(40,30,20,calc(var(--bend,0)*.3))}
-.card::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(255,255,255,calc(var(--bend,0)*.3)) 62%,rgba(0,0,0,calc(var(--bend,0)*.08)) 100%)}
 /* Fiche de gauche : tailles de l'inspiration (huyml.co : 10 px, intitulés à 52 %) */
 @media(min-width:1024px){
  .fiche .fk,.pjs .fk{grid-template-columns:72px minmax(0,1fr)!important;gap:7px 14px!important;font-size:10px!important;line-height:13px!important;letter-spacing:.01em}
@@ -765,7 +762,7 @@ function geo(){const W=innerWidth,H=innerHeight,dk=DESK.matches;
 function tf(dd){const s=Math.sign(dd),a=Math.abs(dd),e=a<=1?a:1+(a-1)*.2,t=Math.min(a,1);
  const x=s>0?-e*G.nx:e*G.px,y=s>0?e*G.ny:-e*G.py,sc=s>0?1-.1*Math.min(e,1.8):1+.14*t;
  return `translate(-50%,-50%) translate3d(${f(x)}px,${f(y)}px,0) rotateX(${(20*t).toFixed(2)}deg) rotateY(${(-10*t*s).toFixed(2)}deg) rotateZ(${(7*t).toFixed(2)}deg) scale(${sc.toFixed(3)})`}
-function draw(){const vel=Math.max(-1,Math.min(1,tgt-cur));cards.forEach((c,i)=>{const dd=wrap(i-cur),a=Math.abs(dd);c.style.transform=tf(dd)+` rotateY(${(vel*16).toFixed(2)}deg) skewY(${(vel*-2.2).toFixed(2)}deg)`;c.style.setProperty('--bend',Math.abs(vel).toFixed(3));{/* Flou progressif : léger sur le voisin, plus fort à mesure qu'on s'éloigne */const b=Math.min(5,.8*Math.pow(a,1.35)),k=Math.min(1,a/3);c.style.filter=a>.03?`blur(${b.toFixed(2)}px) saturate(${(1-k*.3).toFixed(3)}) contrast(${(1-k*.15).toFixed(3)}) brightness(${(1+k*.06).toFixed(3)})`:''}c.style.opacity=a>2.6?Math.max(0,(P.length/2-a)/(P.length/2-2.6)).toFixed(3):'1';const z=String(100-Math.round(a*20));if(zs[i]!==z){c.style.zIndex=z;zs[i]=z}})}
+function draw(){cards.forEach((c,i)=>{const dd=wrap(i-cur),a=Math.abs(dd);c.style.transform=tf(dd);{/* Flou progressif : léger sur le voisin, plus fort à mesure qu'on s'éloigne */const b=Math.min(5,.8*Math.pow(a,1.35)),k=Math.min(1,a/3);c.style.filter=a>.03?`blur(${b.toFixed(2)}px) saturate(${(1-k*.3).toFixed(3)}) contrast(${(1-k*.15).toFixed(3)}) brightness(${(1+k*.06).toFixed(3)})`:''}c.style.opacity=a>2.6?Math.max(0,(P.length/2-a)/(P.length/2-2.6)).toFixed(3):'1';const z=String(100-Math.round(a*20));if(zs[i]!==z){c.style.zIndex=z;zs[i]=z}})}
 function frame(){raf=0;cur+=(tgt-cur)*(RM?1:.085);if(Math.abs(tgt-cur)<.0008)cur=tgt;draw();if(cur!==tgt)raf=requestAnimationFrame(frame)}
 const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
 const used=()=>d.classList.add('used');
@@ -806,9 +803,6 @@ const cartHTML=p=>`<p class="c-t"><span data-roll>${p.sh||p.t}</span></p><p clas
 const infoHTML=p=>`<p class="ic">${band(p,'m-pal')}<span>N° ${p.n}, ${p.cat}${p.date?', '+p.date.toLowerCase():''}</span></p><p class="in">${p.sh||p.t}</p><p class="ix">${p.d}</p>`;
 const live=$('#live');let lt;
 function sync(i,dir){if(i===last)return;const inst=last<0;last=i;const p=P[i];
- if(!inst&&!RM&&cards[i].animate){const D=dir,G=(x,y,rx,rz,ry)=>`translate3d(${x}px,${y}px,0) rotateX(${rx}deg) rotateY(${ry||0}deg) rotateZ(${rz}deg)`;
-  cards[i].animate([{transform:G(-D*90,-D*70,D*38,-D*9,D*18)},{transform:G(D*22,D*12,-D*14,D*3.5,-D*6),offset:.34},{transform:G(-D*10,-D*4,D*7,-D*1.6,D*3),offset:.58},{transform:G(D*4,D*2,-D*3,D*.6,-D),offset:.78},{transform:G(-D,0,D,-D*.15,0),offset:.9},{transform:'none'}],{duration:1700,easing:'cubic-bezier(.2,.7,.25,1)',composite:'add'});
-  [-2,-1,1,2].forEach(o=>{const c=cards[md(i+o)];if(!c||c===cards[i])return;const k=1/Math.abs(o);c.animate([{transform:'none'},{transform:G(-D*14*k,-D*10*k,D*10*k,-D*2.4*k,D*5*k),offset:.3},{transform:G(D*4*k,D*2*k,-D*3*k,D*.7*k,-D*1.5*k),offset:.65},{transform:'none'}],{duration:1500,delay:90*Math.abs(o)+(o<0?40:0),easing:'cubic-bezier(.3,.6,.3,1)',composite:'add'})})}
  cards.forEach((c,j)=>{const on=j===i;c.classList.toggle('on',on);c.tabIndex=on?0:-1;if(on){c.removeAttribute('aria-hidden');c.setAttribute('aria-label',`Ouvrir le projet ${p.n}, ${p.t}`)}else{c.setAttribute('aria-hidden','true');c.removeAttribute('aria-label')}});
  roller(cnum,String(i+1).padStart(2,'0'),dir,inst);
  blurSwap(fiche_,ficheHTML(p),inst,8,dir);
