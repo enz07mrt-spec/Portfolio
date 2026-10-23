@@ -405,15 +405,19 @@ html.intro .c-cta{opacity:0;translate:0 16px}.mo .c-cta{transition:opacity .8s v
  .fiche .fk dt,.pjs .fk dt{opacity:.52!important}
  .fiche .fk dd,.pjs .fk dd{color:#1E1E1E}
 }
-/* Menu : grand, empilé en haut à gauche ; au survol une flèche sort du bord gauche de l'écran */
+/* Menu : grand, collé tout à gauche ; au survol une flèche entre par le bord et pousse le titre de 5 px */
 @media(min-width:1024px){
+ .logo,.lmeta{display:none!important}
+ .nav{left:20px!important;top:16px!important}
  .nav ul{margin-top:0!important}
  .nav a{position:relative;font-size:34px!important;line-height:34px!important;padding:3px 0!important;margin:0!important}
  .nav .ar{display:none!important}
- .nav a::before{content:"";position:absolute;right:calc(100% + 14px);top:50%;width:184px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ec)}
- .nav a::after{content:"";position:absolute;right:calc(100% + 14px);top:50%;width:9px;height:9px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:translate(-1px,-50%) rotate(45deg) scale(.6);opacity:0;transition:opacity .25s var(--e),transform .35s var(--e)}
- .nav a:hover::before,.nav a:focus-visible::before,.nav a[aria-current]::before{transform:scaleX(1)}
- .nav a:hover::after,.nav a:focus-visible::after,.nav a[aria-current]::after{opacity:1;transform:translate(-1px,-50%) rotate(45deg) scale(1);transition-delay:.28s,.28s}
+ .nav a [data-roll]{display:inline-block;transition:transform .45s var(--e)}
+ .nav a::before{content:"";position:absolute;left:-20px;top:50%;width:15px;height:1px;background:currentColor;transform:translateX(-16px);opacity:0;transition:transform .45s var(--e),opacity .3s var(--e)}
+ .nav a::after{content:"";position:absolute;left:-12px;top:50%;width:6px;height:6px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:translate(-16px,-50%) rotate(45deg);opacity:0;transition:transform .45s var(--e),opacity .3s var(--e)}
+ .nav a:hover::before,.nav a:focus-visible::before,.nav a[aria-current]::before{transform:none;opacity:1}
+ .nav a:hover::after,.nav a:focus-visible::after,.nav a[aria-current]::after{transform:translate(0,-50%) rotate(45deg);opacity:1}
+ .nav a:hover [data-roll],.nav a:focus-visible [data-roll],.nav a[aria-current] [data-roll]{transform:translateX(5px)}
 }
 /* Pages : place pour le grand menu ; colonne m² de l'index en taille normale */
 @media(min-width:1024px){.pg{padding-top:216px!important}}
@@ -802,7 +806,9 @@ const cartHTML=p=>`<p class="c-t"><span data-roll>${p.sh||p.t}</span></p><p clas
 const infoHTML=p=>`<p class="ic">${band(p,'m-pal')}<span>N° ${p.n}, ${p.cat}${p.date?', '+p.date.toLowerCase():''}</span></p><p class="in">${p.sh||p.t}</p><p class="ix">${p.d}</p>`;
 const live=$('#live');let lt;
 function sync(i,dir){if(i===last)return;const inst=last<0;last=i;const p=P[i];
- if(!inst&&!RM&&cards[i].animate)cards[i].animate([{transform:`translateY(${-dir*26}px) rotateX(${dir*22}deg) rotateZ(${-dir*3}deg)`},{transform:`translateY(${dir*5}px) rotateX(${-dir*6}deg) rotateZ(${dir*.8}deg)`,offset:.55},{transform:`translateY(${-dir*1.5}px) rotateX(${dir*2}deg) rotateZ(${-dir*.25}deg)`,offset:.8},{transform:'none'}],{duration:1100,easing:'cubic-bezier(.22,.61,.36,1)',composite:'add'});
+ if(!inst&&!RM&&cards[i].animate){const D=dir,G=(x,y,rx,rz,ry)=>`translate3d(${x}px,${y}px,0) rotateX(${rx}deg) rotateY(${ry||0}deg) rotateZ(${rz}deg)`;
+  cards[i].animate([{transform:G(-D*90,-D*70,D*38,-D*9,D*18)},{transform:G(D*22,D*12,-D*14,D*3.5,-D*6),offset:.34},{transform:G(-D*10,-D*4,D*7,-D*1.6,D*3),offset:.58},{transform:G(D*4,D*2,-D*3,D*.6,-D),offset:.78},{transform:G(-D,0,D,-D*.15,0),offset:.9},{transform:'none'}],{duration:1700,easing:'cubic-bezier(.2,.7,.25,1)',composite:'add'});
+  [-2,-1,1,2].forEach(o=>{const c=cards[md(i+o)];if(!c||c===cards[i])return;const k=1/Math.abs(o);c.animate([{transform:'none'},{transform:G(-D*14*k,-D*10*k,D*10*k,-D*2.4*k,D*5*k),offset:.3},{transform:G(D*4*k,D*2*k,-D*3*k,D*.7*k,-D*1.5*k),offset:.65},{transform:'none'}],{duration:1500,delay:90*Math.abs(o)+(o<0?40:0),easing:'cubic-bezier(.3,.6,.3,1)',composite:'add'})})}
  cards.forEach((c,j)=>{const on=j===i;c.classList.toggle('on',on);c.tabIndex=on?0:-1;if(on){c.removeAttribute('aria-hidden');c.setAttribute('aria-label',`Ouvrir le projet ${p.n}, ${p.t}`)}else{c.setAttribute('aria-hidden','true');c.removeAttribute('aria-label')}});
  roller(cnum,String(i+1).padStart(2,'0'),dir,inst);
  blurSwap(fiche_,ficheHTML(p),inst,8,dir);
