@@ -389,7 +389,8 @@ html.intro .c-cta{opacity:0;translate:0 16px}.mo .c-cta{transition:opacity .8s v
 .pjs .pab{color:#111}
 .pjs .pj-pal{display:flex;gap:2px;height:6px;margin:28px 0 14px}
 .pjs .pj-pal i{display:block;height:100%;flex-basis:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
-.pjs .c-data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:0 0 32px}
+.pjs .c-data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:0}
+.pjs .pab+.fk{margin-top:28px}
 .pjs .c-data dt{font-size:10px;line-height:14px;opacity:.45;letter-spacing:.02em}
 .pjs .c-data dd{font-size:11px;line-height:14px;opacity:.6}
 .pjs .fk{border-top:0!important;padding-top:0!important;gap:8px 12px!important}
@@ -841,7 +842,7 @@ function renderProject(slug){const p=byS(slug)||P[0],i=ALL.indexOf(p),nx=ALL[(i+
   if(x.mats)return `<section aria-labelledby="h-mat"><div class="note"><h2 id="h-mat">Matières</h2><p>Les trois matières du projet, traduites en stratifiés.</p></div><div class="duo" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px">${x.mats.map(y=>fig(p,y,++k,n)).join('')}</div></section>`;
   return fig(p,x,++k,n)}).join('');
  const fk=[['Catégorie',p.cat],...fiche(p),...p.ex].filter(([,v])=>v);
- const side=`<aside class="pjs" aria-label="Fiche du projet"><p class="pab">${p.ab}</p>${band(p,'c-pal pj-pal')}${dataHTML(p,true)}${fk4(p)}</aside>`;
+ const side=`<aside class="pjs" aria-label="Fiche du projet"><p class="pab">${p.ab}</p>${fk4(p)}${band(p,'c-pal pj-pal')}${dataHTML(p,true)}</aside>`;
  const col=`<div class="pjc"><header class="pjt"><h1 id="h-projet" tabindex="-1" data-split>${p.t}</h1>${p.st?`<p class="state">${p.st}</p>`:''}</header>${body}
   <a class="pnext hv" href="#/projet/${nx.s}"><span class="mini dim">${nx.atelier?'Atelier suivant':'Projet suivant'}, N° ${nx.n}</span><span class="pnn" data-roll>${nx.sh||nx.t}</span><span class="pni" aria-hidden="true">${img(nx.cover,'')}</span></a></div>`;
  const pj=$('#pj');pj.innerHTML=side+col+`<nav class="pjm" aria-label="Plan de la page"></nav>`;
