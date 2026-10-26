@@ -894,7 +894,7 @@ rollAll();$$('.morph').forEach(morph);
 if(d.classList.contains('fine')){const cu=$('#cur'),ci=cu.firstElementChild;let mx=-99,my=-99,x=-99,y=-99,vx=0,vy=0,on=false;
  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;if(!on){on=true;cu.classList.add('on');x=mx;y=my}},{passive:true});
  d.addEventListener('mouseleave',()=>{on=false;cu.classList.remove('on')});
- addEventListener('pointerover',e=>ci.classList.toggle('big',!!(e.target.closest&&e.target.closest('a,button,summary,.card,[data-zoom],[data-cur]'))));
+ addEventListener('pointerover',e=>ci.classList.toggle('big',!!(e.target.closest&&e.target.closest('a,button,summary,.card,[data-zoom],[data-cur],.pl .med,.pjm button'))));
  (function loop(){if(RM){x=mx;y=my}else{vx=(vx+(mx-x)*.2)*.6;vy=(vy+(my-y)*.2)*.6;x+=vx;y+=vy}cu.style.transform=`translate3d(${f(x)}px,${f(y)}px,0)`;requestAnimationFrame(loop)})();}
 
 /* Horloge, heure de Paris */
