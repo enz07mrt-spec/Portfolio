@@ -564,6 +564,93 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
 .pnc{display:block!important;transform:none!important;transition:opacity .5s var(--e)!important}
 .pnc-b{position:fixed;left:0;right:0;bottom:0;height:2px}
 @media(max-width:1023px){.pnc{text-align:center;width:100%;align-self:stretch}.pnc-v{justify-content:center}.pnc-b{position:static;margin-top:16px;width:100%}}
+#p-about /* Grandes dates fantômes : 20 | 07 (année de naissance) */
+.ea-yr{position:absolute;top:50%;transform:translateY(-54%);margin:0;font-family:"Archivo";font-stretch:78%;font-weight:500;font-size:clamp(160px,27vw,440px);line-height:.78;letter-spacing:-.05em;color:#fff;user-select:none;pointer-events:none}
+#p-about .ea-yr.l{left:16px}
+#p-about .ea-yr.r{right:16px}
+#p-about .ea-yrl{position:absolute;top:calc(50% + min(13.4vw,220px));font-size:12px;color:var(--g)}
+#p-about .ea-yrl.l{left:20px}
+#p-about .ea-yrl.r{right:20px;text-align:right}
+#p-about /* Faits,#p-about en haut à droite */
+.ea-facts{position:absolute;right:20px;top:92px;margin:0;padding:0;list-style:none;text-align:right;font-family:var(--df);font-weight:500;letter-spacing:-.015em;text-transform:uppercase;font-size:clamp(18px,1.6vw,24px);line-height:1.12}
+#p-about .ea-facts li{overflow:hidden}
+#p-about .ea-facts span{display:inline-block}
+#p-about /* Avatar */
+.ea-hero{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(300px,62vw);display:grid;justify-items:center;z-index:3}
+#p-about .ea-av{position:relative;width:100%;aspect-ratio:300/380;cursor:pointer;touch-action:manipulation}
+#p-about .ea-av svg.ea-face{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#p-about .ea-face .ea-ln{fill:none;stroke:#111;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#p-about .ea-face .ea-fill{fill:var(--bg)}
+#p-about .ea-face .ea-hair{transform-origin:150px 120px;transition:transform .8s var(--sp)}
+#p-about .ea-face .ea-eye{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+#p-about .ea-av.open .ea-hair{transform:translate(14px,-58px) rotate(-10deg)}
+#p-about .ea-face .ea-hairf{transition:transform .6s var(--sp)}
+#p-about .ea-face .ea-brow{transition:transform .45s var(--sp)}
+#p-about .ea-av.open .ea-brow{transform:translateY(-4px)}
+#p-about .ea-face .ea-mouth{transition:d .4s var(--e)}
+#p-about /* Icônes : au clic elles sortent de la tête,#p-about puis lévitent en orbite lente ; elles pivotent au survol */
+.ea-ico{position:absolute;left:50%;top:30%;width:0;height:0}
+#p-about .ea-av svg.ea-face{z-index:1}
+#p-about .ea-ico .ea-it{position:absolute;left:0;top:0;width:68px;height:68px;margin:-34px 0 0 -34px;opacity:0;transform:translate(0,0) scale(.15);transition:opacity .4s var(--e);pointer-events:none;will-change:transform}
+#p-about .ea-av.open .ea-ico .ea-it{opacity:1;pointer-events:auto}
+#p-about .ea-ico .ea-sp{display:block;width:100%;height:100%;transition:transform .7s var(--sp)}
+#p-about .ea-ico .ea-it:hover .ea-sp{transform:rotate(var(--pv,18deg)) scale(1.12)}
+#p-about .ea-ico svg{width:100%;height:100%;overflow:visible}
+#p-about .ea-ico svg .ea-f{filter:url(#pa)}
+#p-about .ea-ico svg .ea-s{fill:none;stroke:#111;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;filter:url(#cr)}
+#p-about .hint{margin-top:18px;color:var(--g);text-align:center;transition:opacity .3s}
+#p-about .ea-av.open+.hint{opacity:0}
+#p-about .cta{margin-top:6px;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:14px;line-height:18px;border-bottom:1px solid #111}
+#p-about .cta .ar{display:inline-block;width:18px;height:1.4px;background:currentColor;position:relative;transition:transform .4s var(--e)}
+#p-about .cta .ar::after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:1.4px solid currentColor;border-right:1.4px solid currentColor;transform:rotate(45deg)}
+#p-about .cta:hover .ar{transform:translateX(5px)}
+#p-about /* Bas de page : 5 colonnes */
+.ea-cols{position:absolute;left:20px;right:20px;bottom:24px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:16px;align-items:start;border-top:1px solid rgba(0,0,0,.12);padding-top:14px}
+#p-about .ea-cols .ea-c1{grid-column:1/4}
+#p-about .ea-cols .ea-c2{grid-column:4/6}
+#p-about .ea-cols .ea-c3{grid-column:7/11}
+#p-about .ea-cols .ea-c4{grid-column:11/13;text-align:right}
+#p-about .ea-cols .ea-man{font-size:clamp(18px,1.55vw,24px)!important}
+#p-about .ea-cols h2{margin:0 0 8px;font-size:12px;line-height:16px;font-weight:400;color:var(--g)}
+#p-about .ea-cols p,#p-about .ea-cols ul{margin:0;padding:0;list-style:none}
+#p-about .ea-cols li+li{margin-top:2px}
+#p-about .ea-cols .ea-man{font-family:var(--df);font-weight:500;letter-spacing:-.01em;text-transform:uppercase;font-size:18px;line-height:1.12}
+#p-about /* Photos,#p-about en second plan,#p-about après le bouton */
+.ea-ph{position:fixed;inset:0;z-index:6000;display:grid;place-items:center}
+.ea-ph[hidden]{display:none}
+.ea-ph-bg{position:absolute;inset:0;background:rgba(20,20,18,.16);-webkit-backdrop-filter:blur(22px) brightness(.86);backdrop-filter:blur(22px) brightness(.86);opacity:0;transition:opacity .55s var(--e)}
+.ea-ph.on .ea-ph-bg{opacity:1}
+.ea-ph-set{position:relative;display:flex;gap:28px;align-items:center}
+.ea-ph figure{margin:0;width:min(300px,36vw);background:#fff;padding:10px 10px 34px;box-shadow:0 24px 60px -20px rgba(0,0,0,.35);opacity:0;transform:translateY(60px) rotate(var(--rot)) scale(.9);transition:transform .9s var(--sp),opacity .4s var(--e)}
+.ea-ph figure:nth-child(2){transition-delay:.12s}
+.ea-ph.on figure{opacity:1;transform:translateY(0) rotate(var(--rot))}
+.ea-ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.ea-ph figcaption{margin-top:10px;font-size:12px;line-height:16px;color:var(--g)}
+.ea-ph-x{position:absolute;right:20px;top:14px;min-height:44px;color:#fff;font-size:12px;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+@media (max-width:900px){#p-about .page{overflow:visible;padding:96px 16px 40px}
+#p-about .nav{display:none}
+#p-about .top{display:none}
+#p-about .ea-yr{font-size:42vw;top:120px;transform:none}
+#p-about .ea-yrl{display:none}
+#p-about .ea-facts{position:static;text-align:left;font-size:20px;margin-bottom:40px}
+#p-about .ea-hero{position:relative;left:auto;top:auto;transform:none;margin:0 auto 48px}
+#p-about .ea-cols{position:static;grid-template-columns:1fr 1fr;gap:28px 16px}
+#p-about .ea-cols>div{grid-column:auto!important;text-align:left!important}
+#p-about .ea-cols .ea-c3{grid-column:1/-1!important}
+.ea-ph-set{flex-direction:column;gap:16px}
+.ea-ph figure{width:min(260px,70vw)}}
+
+/* À propos v2 (26 oct.) */
+.ea-ph{position:fixed!important;inset:0!important;display:grid!important;place-items:center!important;z-index:6000!important}.ea-ph[hidden]{display:none!important}
+#p-about{font-size:12px;line-height:16px}
+#p-about .ea-cols li{font-size:12px;line-height:16px}
+#p-about.ab2{position:relative;min-height:100vh;min-height:100dvh;overflow:hidden;z-index:1}
+#p-about{--bg:var(--paper);--g:rgba(0,0,0,.62);--df:var(--s);--sp:cubic-bezier(.34,1.56,.64,1)}
+@media(min-width:1024px){#p-about .facts{top:56px}}
+@media(max-width:900px){#p-about.ab2{overflow:visible;padding:88px 16px 48px;min-height:0;display:flex;flex-direction:column}#p-about .ea-yr{position:static!important;transform:none!important;font-size:30vw!important;display:inline-block;order:-1}#p-about .ea-yr.r{position:absolute!important;right:16px;top:88px}#p-about .ea-facts{margin-top:24px}}
+.ph{--g:rgba(0,0,0,.62);--sp:cubic-bezier(.34,1.56,.64,1)}
+
 /* Carrousel : l'image seule, sans cote, coins ni légende (demande de Camille, 23 oct.) */
 .card .lb,.card .cote,.card .mk{display:none!important}
 </style>
@@ -653,61 +740,101 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
 <section id="p-projet" hidden aria-labelledby="h-projet"><div class="pj" id="pj"></div></section>
 
 <!-- À PROPOS -->
-<section id="p-about" class="ab" hidden aria-labelledby="h-about">
-  <h1 class="sr" id="h-about" tabindex="-1">À propos d’Enzo Martin, étudiant en architecture d’intérieur, entre Bordeaux et La Rochelle</h1>
-  <div class="poster">
-    <ul class="ab-list" aria-label="En quelques mots">
-      <li data-spring="0">Créatif depuis l’enfance</li>
-      <li data-spring="1">Entre Bordeaux et La Rochelle</li>
-      <li data-spring="2">Dix ans de natation</li>
-      <li data-spring="3">Voyages : Europe, Caraïbes, Tunisie</li>
-      <li data-spring="4">Vise la scénographie</li>
-    </ul>
-    <div class="ghost">
-      <span class="gcap a" data-spring="2">Portfolio</span>
-      <span class="gd" aria-hidden="true" data-spring="0">20</span>
-      <figure class="portrait" data-spring="1"><div class="med"><img src="assets/enzo/portrait-ocean.jpg" width="1084" height="1511" alt="Enzo Martin, de profil, face à l’océan, en t-shirt blanc, un pull noir noué sur les épaules" loading="lazy" decoding="async"></div><figcaption class="cart"><span>000</span><span>Enzo Martin<br><span class="dim">Face à l’océan</span></span></figcaption></figure>
-      <span class="gd r" aria-hidden="true" data-spring="1">26</span>
-      <span class="gcap b" data-spring="3">Architecture d’intérieur, Bordeaux · La Rochelle</span>
-    </div>
-    <div class="cols">
-      <section class="c1" data-spring="0"><h2>Parcours</h2><ul>
-        <li><span data-count="2025" data-from="2000">2025</span> à aujourd’hui : Bachelor Architecture d’intérieur, Ynov Campus Bordeaux</li>
-        <li>Avril 2025 : concours national Ynov × Formica, une chambre d’hôtel de 20 m² (Provennica)</li>
-        <li>2025 : baccalauréat général, mention assez bien, lycée Léonce Vieljeux, La Rochelle</li>
-        <li>Stage chez Lionel Coutier, agence d’architecture, La Rochelle : logiciels, visites de chantier, rencontres avec les clients</li>
-        <li>Février 2022 : stage chez Grégory Ligonie, décors d’aquarium, Andilly (17)</li>
-      </ul></section>
-      <section class="c2" data-spring="1"><h2>Logiciels</h2><ul><li>ArchiCAD</li><li>AutoCAD</li><li>SketchUp</li><li>Twinmotion</li><li>Enscape</li><li>Photoshop</li><li>InDesign</li><li>Illustrator</li></ul></section>
-      <section class="c3" data-spring="2"><h2>Qualités et langues</h2><ul><li>Créatif</li><li>Leadership</li><li>À l’écoute</li><li>Curieux</li><li>Anglais, bon niveau</li></ul></section>
-      <section class="c4" data-spring="3"><h2>Démarche</h2><p class="manif">Observer un lieu pour comprendre ce qui fait son charme et son histoire.</p></section>
-      <section class="c5 xp" data-spring="4"><h2>Expériences</h2><ul><li>Hiver 2025 : poissonnier, Super U Marans</li><li>Printemps 2025 : caissier, Carrefour Bordeaux</li><li>Juillet 2025 : manutentionnaire chez Extruplast et ouvrier chez ERBTP, La Rochelle</li><li>Étés 2019, 2021 et 2022 : bénévole, encadrant de natation et épicier à la piscine municipale de Marans</li></ul></section>
+<section id="p-about" class="ab2" hidden aria-labelledby="h-about">
+  <h1 class="sr" id="h-about" tabindex="-1">À propos d’Enzo Martin, étudiant en architecture d’intérieur, né en 2007, entre Bordeaux et La Rochelle</h1>
+  <p class="ea-yr l" aria-hidden="true">20</p><p class="ea-yr r" aria-hidden="true">07</p>
+  <p class="ea-yrl l">Né en</p><p class="ea-yrl r">Bordeaux · La Rochelle</p>
+
+  <ul class="ea-facts">
+    <li><span>Créatif depuis l’enfance</span></li>
+    <li><span>Entre Bordeaux et La Rochelle</span></li>
+    <li><span>Dix ans de natation</span></li>
+    <li><span>Europe, Caraïbes, Tunisie</span></li>
+    <li><span>Vise la scénographie</span></li>
+  </ul>
+
+  <div class="ea-hero">
+    <div class="ea-av" id="av" role="button" tabindex="0" aria-expanded="false" aria-label="Avatar d'Enzo : cliquez pour voir ce qu'il a en tête">
+      <svg class="ea-face" viewBox="0 0 300 380" aria-hidden="true">
+        <defs>
+          <filter id="cr" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4" result="w"/>
+            <feDisplacementMap in="SourceGraphic" in2="w" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+            <feTurbulence type="fractalNoise" baseFrequency="1.25" numOctaves="1" seed="9" result="g"/>
+            <feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 2.2" result="m"/>
+            <feComposite in="d" in2="m" operator="in"/>
+          </filter>
+          <filter id="pa" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="2" result="w"/>
+            <feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+            <feTurbulence type="fractalNoise" baseFrequency="1" numOctaves="1" seed="5" result="g"/>
+            <feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.4 1.6" result="m"/>
+            <feComposite in="d" in2="m" operator="in"/>
+          </filter>
+        </defs>
+        <!-- aplats -->
+        <g filter="url(#pa)">
+          <path fill="#FFFFFF" d="M30 380 C40 326 84 304 124 300 L180 300 C220 304 262 326 272 380 Z"/>
+          <path fill="#EDB29A" d="M118 240 L114 308 L188 308 L184 240 Z"/>
+          <path fill="#EDB29A" d="M90 170 C76 162 72 190 86 202 L98 198 Z M212 170 C226 162 230 190 216 202 L204 198 Z"/>
+          <path fill="#EDB29A" d="M100 96 C110 74 194 74 204 96 L206 130 L98 130 Z"/><path fill="#EDB29A" transform="translate(-6 3)" d="M98 112 C92 186 104 246 150 262 C196 248 210 186 206 112 C188 92 116 92 98 112 Z"/>
+          <ellipse cx="112" cy="210" rx="15" ry="12" fill="#E8603C" opacity=".9"/>
+          <ellipse cx="190" cy="208" rx="13" ry="11" fill="#E8603C" opacity=".9"/>
+          <path fill="#E8603C" d="M156 182 L143 204 L160 208 Z"/>
+          <path fill="#D9483A" d="M134 228 C146 240 162 240 172 226 C160 232 146 232 134 228 Z"/>
+          <path fill="#2E4A8F" d="M54 328 C96 316 130 326 152 346 C174 326 206 316 248 328 L244 350 C210 340 180 346 160 364 L154 380 L138 380 L144 364 C122 346 92 340 58 350 Z"/>
+          <g fill="none" stroke-width="5" stroke-linecap="round"><path stroke="#F09A2A" d="M66 364 l5 -14 M92 376 l4 -12 M228 364 l-4 -14 M206 376 l-3 -12"/><path stroke="#3FA055" d="M80 378 l4 -14 M240 376 l-4 -14"/></g>
+        </g>
+        <!-- yeux qui suivent la souris -->
+        <path fill="#fff" d="M106 176 C114 165 136 165 146 176 C136 186 114 186 106 176 Z"/>
+        <path fill="#fff" d="M158 176 C168 165 190 165 198 176 C190 186 168 186 158 176 Z"/>
+        <g class="ea-eye"><g class="ea-pu"><circle cx="126" cy="176" r="8.5" fill="#6B4A32"/><circle cx="126" cy="176" r="4.6" fill="#111"/><circle cx="129" cy="173" r="1.8" fill="#fff"/></g></g>
+        <g class="ea-eye"><g class="ea-pu"><circle cx="178" cy="176" r="8.5" fill="#6B4A32"/><circle cx="178" cy="176" r="4.6" fill="#111"/><circle cx="181" cy="173" r="1.8" fill="#fff"/></g></g>
+        <!-- traits gras -->
+        <g filter="url(#cr)" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M100 124 C94 190 106 246 150 260 C186 250 202 214 206 176"/>
+          <path d="M98 172 C82 162 76 190 90 202 C94 206 100 206 102 202 M206 172 C222 162 228 190 214 202 C210 206 204 206 202 202"/>
+          <path stroke-width="5.5" d="M104 177 C112 164 138 164 148 176 M156 176 C166 164 192 164 200 177"/>
+          <path class="ea-brow" stroke-width="9" d="M104 152 C114 142 134 142 144 148 M160 148 C170 142 190 142 200 152"/>
+          <path d="M156 178 C154 190 150 198 142 206 C148 211 156 211 162 206"/>
+          <path d="M130 228 C146 242 162 240 176 224"/>
+          <path d="M120 248 L116 304 M184 250 L186 304"/>
+          <path d="M34 380 C44 330 86 306 124 302 M180 302 C220 306 258 330 268 380"/>
+          <path d="M56 328 C96 316 130 326 152 346 C174 326 206 316 248 328 M58 350 C92 340 122 346 144 364 L138 380 M244 350 C210 340 180 346 160 364 L154 380 M144 364 C148 356 156 356 160 364"/>
+        </g>
+        <circle cx="210" cy="206" r="4.5" fill="#D9D9D9" stroke="#111" stroke-width="3" filter="url(#cr)"/>
+        <!-- cheveux bouclés : se soulèvent au clic -->
+        <g class="ea-hair">
+          <path fill="#3B2619" filter="url(#pa)" d="M82 172 C68 122 74 62 122 46 C150 28 200 32 224 62 C246 90 242 136 222 172 C214 150 210 136 204 126 C182 136 124 136 100 126 C94 138 88 152 82 172 Z"/>
+          <g filter="url(#cr)" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"><path d="M96 110 c-9 -9 3 -22 13 -14 c8 7 -1 16 -7 10"/><path d="M112 84 c-9 -9 3 -22 13 -14 c8 7 -1 16 -7 10"/><path d="M134 68 c-9 -9 3 -22 13 -14 c8 7 -1 16 -7 10"/><path d="M160 62 c-9 -9 3 -22 13 -14 c8 7 -1 16 -7 10"/><path d="M186 70 c-9 -9 3 -22 13 -14 c8 7 -1 16 -7 10"/><path d="M206 88 c-9 -9 3 -22 13 -14 c8 7 -1 16 -7 10"/><path d="M214 116 c-9 -9 3 -22 13 -14 c8 7 -1 16 -7 10"/><path d="M122 108 c-9 -9 3 -22 13 -14 c8 7 -1 16 -7 10"/><path d="M148 92 c-9 -9 3 -22 13 -14 c8 7 -1 16 -7 10"/><path d="M174 96 c-9 -9 3 -22 13 -14 c8 7 -1 16 -7 10"/><path d="M198 112 c-9 -9 3 -22 13 -14 c8 7 -1 16 -7 10"/><path d="M88 138 c-9 -9 3 -22 13 -14 c8 7 -1 16 -7 10"/>
+            <path d="M84 170 C70 122 76 64 122 48 C150 30 198 34 222 62 C242 88 238 132 220 170"/>
+          </g>
+          <g fill="none" stroke="#8A5A3C" stroke-width="3" stroke-linecap="round" filter="url(#cr)"><path d="M118 60 c6 -4 12 -2 14 4 M168 52 c6 -2 12 2 12 8 M98 96 c4 -6 10 -6 14 0"/></g>
+        </g>
+      </svg>
+      <div class="ea-ico"><div class="ea-it" style="--i:0"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#F4A8BB" transform="translate(-2.5 2.5)" d="M4 36 L4 4 L14 4 L14 26 L36 26 L36 36 Z"/><path class="ea-s" d="M4 36 L4 4 L14 4 L14 26 L36 26 L36 36 Z M14 18 L19 18 M14 11 L19 11 M21 26 L21 21 M28 26 L28 21"/></svg></span></div><div class="ea-it" style="--i:1"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#8EC5EA" transform="translate(-2.5 2.5)" d="M20 3 L36 12 L36 29 L20 38 L4 29 L4 12 Z"/><path class="ea-s" d="M20 3 L36 12 L36 29 L20 38 L4 29 L4 12 Z M4 12 L20 21 L36 12 M20 21 L20 38"/></svg></span></div><div class="ea-it" style="--i:2"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#F09A2A" transform="translate(-2.5 2.5)" d="M4 38 L4 18 C4 9 11 2 20 2 C29 2 36 9 36 18 L36 38 L28 38 L28 19 C28 14 24 10 20 10 C16 10 12 14 12 19 L12 38 Z"/><path class="ea-s" d="M4 38 L4 18 C4 9 11 2 20 2 C29 2 36 9 36 18 L36 38 L28 38 L28 19 C28 14 24 10 20 10 C16 10 12 14 12 19 L12 38 Z"/></svg></span></div><div class="ea-it" style="--i:3"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#F7D04A" transform="translate(-2.5 2.5)" d="M10 4 L30 4 L25 18 L15 18 Z"/><path class="ea-s" d="M10 4 L30 4 L25 18 L15 18 Z M20 18 L20 26 M8 34 L13 28 M32 34 L27 28 M20 38 L20 32"/></svg></span></div><div class="ea-it" style="--i:4"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#8EC5EA" transform="translate(-2.5 2.5)" d="M2 26 C9 19 13 19 20 26 C27 33 31 33 38 26 L38 38 L2 38 Z"/><path class="ea-s" d="M2 24 C9 17 13 17 20 24 C27 31 31 31 38 24 M2 12 C9 5 13 5 20 12 C27 19 31 19 38 12"/></svg></span></div><div class="ea-it" style="--i:5"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#E8452C" transform="translate(-2.5 2.5)" d="M2 20 L38 6 L28 36 L19 24 Z"/><path class="ea-s" d="M2 20 L38 6 L28 36 L19 24 Z M19 24 L38 6"/></svg></span></div><div class="ea-it" style="--i:6"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#3FA055" transform="translate(-2.5 2.5)" d="M6 32 L28 10 L34 16 L12 38 L4 38 Z"/><path class="ea-s" d="M6 32 L28 10 L34 16 L12 38 L4 38 Z M24 14 L30 20 M28 10 L32 6 L38 12 L34 16"/></svg></span></div><div class="ea-it" style="--i:7"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#F4A8BB" transform="translate(-2.5 2.5)" d="M4 6 L36 6 L36 28 L4 28 Z"/><path class="ea-s" d="M4 6 L36 6 L36 28 L4 28 Z M13 38 L20 28 L27 38 M11 12 L18 20 M29 12 L22 20"/></svg></span></div><div class="ea-it ea-ph-o" style="--i:8" role="button" tabindex="-1" aria-label="Voir les photos d'Enzo"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#F7D04A" transform="translate(-2.5 2.5)" d="M6 4 L34 4 L34 38 L6 38 Z"/><path class="ea-s" d="M6 4 L34 4 L34 38 L6 38 Z M10 8 L30 8 L30 28 L10 28 Z M14 22 L19 16 L23 20 L26 17 L30 22"/></svg></span></div></div>
     </div>
   </div>
-  <section class="abt" aria-labelledby="h-abt">
-    <div class="tx" data-spring="0">
-      <h2 id="h-abt">En quelques lignes</h2>
-      <p>Créatif depuis l’enfance, j’ai toujours imaginé le monde autour de moi. L’architecture d’intérieur s’est imposée naturellement.</p>
-      <p>J’aime observer un lieu pour comprendre ce qui fait son charme et son histoire.</p>
-      <p>Dès le collège, deux stages de 3e m’ont conforté : l’un dans un cabinet d’architecte, l’autre en scénographie et architecture d’intérieur.</p>
-      <p>Après un bac général, j’ai rejoint Ynov Bordeaux en architecture d’intérieur. Mon objectif : la scénographie et l’architecture d’intérieur, pour donner corps à mes idées.</p>
-    </div>
-    <figure data-spring="1"><div class="med"><img src="assets/enzo/portrait-micro.jpg" width="1168" height="1497" alt="Enzo Martin au micro, en lumière rouge, pendant une prise de parole" loading="lazy" decoding="async"></div><figcaption class="cart"><span>001</span><span>Prise de parole<br><span class="dim">Au micro</span></span></figcaption></figure>
+
+  <section class="ea-cols" aria-label="En bref">
+    <div class="ea-c1"><h2>Parcours</h2><ul><li>Bachelor Architecture d’intérieur, Ynov Bordeaux, depuis 2025</li><li>Concours national Ynov × Formica, 2025</li><li>Bac général, La Rochelle, 2025</li></ul></div>
+    <div class="ea-c2"><h2>Logiciels</h2><ul><li>ArchiCAD, AutoCAD, SketchUp</li><li>Twinmotion, Enscape</li><li>Photoshop, InDesign, Illustrator</li></ul></div>
+    <div class="ea-c3"><h2>Démarche</h2><p class="ea-man">Observer un lieu pour comprendre ce qui fait son charme et son histoire.</p></div>
+    <div class="ea-c4"><h2>Contact</h2><ul><li><a href="mailto:enzo.martin17@ynov.com">enzo.martin17@ynov.com</a></li><li>Bordeaux · La Rochelle</li></ul></div>
   </section>
-  <section class="reg" aria-labelledby="h-reg">
-    <h2 id="h-reg">Regards : les lieux qui l’ont marqué</h2>
-    <ul class="rg">
-      <li data-spring="0"><div class="med"><img src="assets/carnet/ephemera-under-the-sea.jpg" width="1654" height="2255" alt="Ephemera « Under the Sea » : salle de restaurant plongée dans un décor sous-marin projeté sur écrans" loading="lazy" decoding="async"></div><h3>Ephemera « Under the Sea »</h3><p>Une chaîne de restaurants immersifs. Le décor sous l’océan repose sur un travail de lumière et de projection sur écrans. Ce lieu l’intéresse parce qu’il vise la scénographie.</p></li>
-      <li data-spring="1"><div class="med"><img src="assets/carnet/maison-du-chat.jpg" width="1657" height="2178" alt="La Maison du Chat, maison néo-normande avec un chat noir sculpté sur le toit" loading="lazy" decoding="async"></div><h3>La Maison du Chat</h3><p>Construite en 1926 par l’architecte Maurice Morguet. Elle doit son nom au chat noir sculpté sur son toit, et c’est la seule maison néo-normande de sa rue. Enzo la regarde depuis l’enfance.</p></li>
-      <li data-spring="2"><div class="duo"><div class="med"><img src="assets/carnet/matmata-troglodyte-01.jpg" width="1054" height="1480" alt="Matmata, habitat troglodyte berbère creusé dans le sol" loading="lazy" decoding="async"></div><div class="med"><img src="assets/carnet/matmata-troglodyte-02.jpg" width="1050" height="1475" alt="Matmata, seconde vue de l’habitat troglodyte" loading="lazy" decoding="async"></div></div><h3>Les troglodytes de Matmata, Tunisie</h3><p>Un habitat berbère creusé dans le sol pour se protéger de la chaleur du Sahara. Ces maisons sont devenues un symbole, et un décor de <i>Star Wars</i>.</p></li>
-      <li data-spring="0"><div class="duo"><div class="med"><img src="assets/carnet/tozeur-medina-01.jpg" width="495" height="660" alt="Médina de Tozeur, murs en briques d’argile ocre à motifs" loading="lazy" decoding="async"></div><div class="med"><img src="assets/carnet/tozeur-medina-02.jpg" width="1046" height="1471" alt="Médina de Tozeur, seconde vue" loading="lazy" decoding="async"></div></div><h3>La médina de Tozeur</h3><p>Un mini-village autour d’une cour intérieure, en briques d’argile ocre. Les motifs des briques répondent aux couleurs des tapis et des échoppes. La plus belle qu’il ait vue.</p></li>
-      <li data-spring="1"><div class="med"><img src="assets/carnet/grand-theatre-bordeaux.jpg" width="1429" height="2094" alt="Grand Théâtre de Bordeaux, l’escalier à double volée et la hauteur au-dessus" loading="lazy" decoding="async"></div><h3>Le Grand Théâtre de Bordeaux</h3><p>Un monument néoclassique du XVIIIe siècle. Il en retient surtout l’escalier à double volée et l’immense hauteur au-dessus.</p></li>
-    </ul>
-  </section>
-  <div class="abcta"><p class="mini dim">Un stage, un projet, une question</p><a class="big morph" href="#/contact" data-a="Écrire," data-b="Contact," aria-label="Écrire à Enzo, page contact">Écrire,</a></div>
+
 </section>
 
 <!-- CONTACT -->
+<div class="ea-ph" id="ph" role="dialog" aria-modal="true" aria-label="Photos d'Enzo" hidden>
+  <div class="ea-ph-bg" data-x></div>
+  <div class="ea-ph-set">
+    <figure style="--rot:-3deg"><img src="assets/enzo/portrait-ocean.jpg" alt="Enzo Martin face à l’océan"><figcaption>Face à l’océan</figcaption></figure>
+    <figure style="--rot:2.5deg"><img src="assets/enzo/portrait-micro.jpg" alt="Enzo Martin au micro, en lumière rouge"><figcaption>Prise de parole</figcaption></figure>
+  </div>
+  <button type="button" class="ea-ph-x" data-x>Fermer</button>
+</div>
+
 <section id="p-contact" class="pg" hidden aria-labelledby="h-contact">
   <h1 class="big morph" id="h-contact" tabindex="-1" data-a="Écrire," data-b="Bonjour," aria-label="Contact">Écrire,</h1>
   <p class="clead" data-spring="0">Pour un stage, un projet ou une question sur un de ses travaux, écrivez à Enzo par e-mail.</p>
@@ -1112,6 +1239,29 @@ addEventListener('wheel',e=>{if(!onHome)npFeed(e.deltaMode===1?e.deltaY*40:e.del
 addEventListener('touchstart',e=>{npTouch=e.touches[0].clientY},{passive:true});
 addEventListener('touchmove',e=>{if(npTouch===null||onHome)return;const y=e.touches[0].clientY;npFeed((npTouch-y)*1.4);npTouch=y},{passive:true});
 addEventListener('touchend',()=>{npTouch=null},{passive:true});
+/* ===== À propos : avatar, icônes en orbite, photos ===== */
+{document.body.appendChild(document.getElementById('ph'));
+const av=document.getElementById('av'),ph=document.getElementById('ph'),RMa=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const its=[...av.querySelectorAll('.ea-it')];
+its.forEach((it,k)=>{it.querySelector('.ea-sp').style.setProperty('--pv',(k%2?-1:1)*(14+k*3)+'deg')});
+let on=false,t0=0,raf=0,amt=0;
+const set=o=>{on=o;av.classList.toggle('open',o);av.setAttribute('aria-expanded',String(o));t0=t0||performance.now();if(!raf)raf=requestAnimationFrame(loop)};
+function loop(t){raf=0;amt+=((on?1:0)-amt)*(RMa?1:.06);const W=av.offsetWidth,rx=W*1.02,ry=W*.5,n=its.length,tt=(t-t0)/1000;
+ its.forEach((it,k)=>{const a=-Math.PI/2+(k/n)*Math.PI*2+(RMa?0:tt*.045),bob=RMa?0:Math.sin(tt*.6+k*1.7)*10,rot=RMa?0:Math.sin(tt*.35+k)*8;
+  const x=Math.cos(a)*rx*amt,y=(Math.sin(a)*ry+bob)*amt+(1-amt)*8;it.style.zIndex=Math.sin(a)>.25?'0':'3';it.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(rot*amt).toFixed(2)}deg) scale(${(.15+.85*amt).toFixed(3)})`});
+ if(on||amt>.002)raf=requestAnimationFrame(loop)}
+av.addEventListener('click',e=>{if(e.target.closest('.ea-ph-o')){open();return}if(e.target.closest('.ea-it'))return;set(!on)});
+/* Les yeux suivent la souris */
+const pus=[...av.querySelectorAll('.ea-pu')];let ex=0,ey=0,tx=0,ty=0,er=0;
+addEventListener('pointermove',e=>{const r=av.getBoundingClientRect(),cx=r.left+r.width*.5,cy=r.top+r.height*.46,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/260);tx=dx/d*4.2*k;ty=dy/d*3*k;if(!er)er=requestAnimationFrame(eyes)},{passive:true});
+function eyes(){er=0;ex+=(tx-ex)*(RMa?1:.16);ey+=(ty-ey)*(RMa?1:.16);pus.forEach(g=>g.setAttribute('transform',`translate(${ex.toFixed(2)} ${ey.toFixed(2)})`));if(Math.abs(tx-ex)>.02||Math.abs(ty-ey)>.02)er=requestAnimationFrame(eyes)}
+av.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(!on)}});
+const open=()=>{ph.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>ph.classList.add('on')));setTimeout(()=>ph.querySelector('.ea-ph-x').focus(),300)};
+const close=()=>{ph.classList.remove('on');setTimeout(()=>{ph.hidden=true;av.focus()},450)};
+
+ph.addEventListener('click',e=>{if(e.target.closest('[data-x]'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!ph.hidden)close()});
+}
 function openZoom(id){const fg=document.getElementById(id);if(!fg)return;const im=$('img',fg),w=+im.getAttribute('width'),zw=Math.round(Math.min(Math.max(w,1400),w*3));
  const c=im.cloneNode();c.removeAttribute('loading');c.style.width=zw+'px';$('#zoom-b').replaceChildren(c);$('#zoom-t').textContent=fg.dataset.t;$('#zoom').showModal()}
 document.addEventListener('click',e=>{const z=e.target.closest&&e.target.closest('[data-zoom]');if(z){openZoom(z.dataset.zoom);return}
