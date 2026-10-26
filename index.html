@@ -560,6 +560,10 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
 .pnc-b{grid-column:1/-1;display:block;height:2px;background:rgba(0,0,0,.12);overflow:hidden}
 .pnc-b i{display:block;height:100%;background:#111;transform:scaleX(var(--np,0));transform-origin:0 50%}
 @media(max-width:1023px){.pnc{position:static;opacity:1;transform:none;margin:40px auto 0;justify-self:center}.pnc-v{font-size:64px}}
+/* Jauge v2 (26 oct.) : seulement le pourcentage en bas à droite, barre sur toute la largeur de la page */
+.pnc{display:block!important;transform:none!important;transition:opacity .5s var(--e)!important}
+.pnc-b{position:fixed;left:0;right:0;bottom:0;height:2px}
+@media(max-width:1023px){.pnc{text-align:center;width:100%;align-self:stretch}.pnc-v{justify-content:center}.pnc-b{position:static;margin-top:16px;width:100%}}
 /* Carrousel : l'image seule, sans cote, coins ni légende (demande de Camille, 23 oct.) */
 .card .lb,.card .cote,.card .mk{display:none!important}
 </style>
@@ -1047,7 +1051,7 @@ function renderProject(slug){const p=byS(slug)||P[0],i=ALL.indexOf(p),nx=ALL[(i+
  const ex=(p.ex||[]).filter(([k,v])=>v&&!['Budget','Mission'].includes(k)).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
  const side=`<aside class="pjs" aria-label="Fiche du projet"><p class="pab">${p.ab}</p>${fk4(p).replace('<dl class="fk">','<dl class="fk"><dt>Catégorie</dt><dd>'+p.cat+'</dd>').replace('</dl>',ex+'</dl>')}</aside>`;
  const col=`<div class="pjc"><header class="pjt" style="--pc:${idc(p)}"><h1 id="h-projet" tabindex="-1">${p.sh||p.t}</h1>${p.st?`<p class="state">${p.st}</p>`:''}</header>${body}
-  <div class="pnext" data-next="${nx.s}"><span class="pnk">${nx.atelier?'Atelier suivant':'Projet suivant'}</span><a class="pnl hv" href="#/projet/${nx.s}"><span class="pnn" data-roll>${nx.sh||nx.t}</span></a><span class="pnh">Continuer à défiler pour ouvrir</span><span class="pnc" aria-hidden="true"><span class="pnc-l">Ouverture<br><b>${nx.sh||nx.t}</b></span><span class="pnc-v"><span class="pnc-n">00</span><span class="pnc-u">%</span></span><span class="pnc-b"><i></i></span></span></div></div>`;
+  <div class="pnext" data-next="${nx.s}"><span class="pnk">${nx.atelier?'Atelier suivant':'Projet suivant'}</span><a class="pnl hv" href="#/projet/${nx.s}"><span class="pnn" data-roll>${nx.sh||nx.t}</span></a><span class="pnh">Continuer à défiler pour ouvrir</span><span class="pnc" aria-hidden="true"><span class="pnc-v"><span class="pnc-n">00</span><span class="pnc-u">%</span></span><span class="pnc-b"><i></i></span></span></div></div>`;
  const pj=$('#pj');pj.innerHTML=side+col+`<nav class="pjm" aria-label="Plan de la page"></nav>`;if(!DESK.matches)pj.appendChild($('.pnext',pj));else{$$('body>.pnc').forEach(x=>x.remove());document.body.appendChild($('.pnc',pj))}
  $('.pjm',pj).innerHTML=`<span class="pja" aria-hidden="true"></span><span class="pjs2">`+$$('.pl',pj).map((fg,j,a)=>{const g=grp(fg),h=j===0||grp(a[j-1])!==g?`<span class="pjg" data-g="${g}">${g}</span>`:'';return h+`<button type="button" data-g="${g}" data-to="${fg.id}" aria-label="Aller à : ${fg.dataset.t}" style="--r:${fg.dataset.r.replace('/',' / ')}"><i class="${fg.dataset.d==='1'?'d':''}"><img src="assets/${fg.dataset.src}" alt="" loading="lazy" decoding="async"></i></button>`}).join('')+`</span>`;mapRun();
  rollAll(pj);document.title=`${p.t}, Enzo Martin`;
