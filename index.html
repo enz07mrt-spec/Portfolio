@@ -658,6 +658,13 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
 @media(max-width:900px){#p-about.ab2{overflow:visible;padding:88px 16px 48px;min-height:0;display:flex;flex-direction:column}#p-about .ea-yr{position:static!important;transform:none!important;font-size:30vw!important;display:inline-block;order:-1}#p-about .ea-yr.r{position:absolute!important;right:16px;top:88px}#p-about .ea-facts{margin-top:24px}}
 .ph{--g:rgba(0,0,0,.62);--sp:cubic-bezier(.34,1.56,.64,1)}
 
+/* Contact : page fixe, sans pied de page, contenu centré dans l'écran */
+@media(min-width:1024px){
+ html.ct-on,html.ct-on body{overflow:hidden;height:100%}
+ #p-contact{position:fixed;inset:0;min-height:0!important;padding:60px 20px 0 389px!important;display:flex;flex-direction:column;justify-content:center;z-index:1}
+ #p-contact:not([hidden]){display:flex}
+ #p-contact .ckv{margin-top:40px}
+}
 /* Carrousel : l'image seule, sans cote, coins ni légende (demande de Camille, 23 oct.) */
 .card .lb,.card .cote,.card .mk{display:none!important}
 </style>
@@ -800,7 +807,6 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
     <dt>Formation</dt><dd>Bachelor Architecture d’intérieur, Ynov Campus Bordeaux, depuis 2025</dd>
     <dt>Langues</dt><dd>Français, anglais (bon niveau)</dd>
   </dl>
-  <footer class="foot mini"><span>Enzo Martin, étudiant en architecture d’intérieur, Ynov Campus Bordeaux.</span><span class="dim">Bordeaux · La Rochelle, © 2026</span></footer>
 </section>
 </main>
 
@@ -1252,7 +1258,7 @@ function parse(){const [a,b]=location.hash.replace(/^#\/?/,'').split('/');return
 const C=$('#curtain');
 const cover=()=>RM?C.animate([{opacity:0,transform:'none'},{opacity:1,transform:'none'}],{duration:120,fill:'forwards'}).finished:C.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],{duration:520,easing:EC,fill:'forwards'}).finished;
 const uncover=()=>RM?C.animate([{opacity:1,transform:'none'},{opacity:0,transform:'none'}],{duration:160,fill:'forwards'}).finished:C.animate([{transform:'translateY(0)'},{transform:'translateY(-100%)'}],{duration:640,easing:EC,fill:'forwards'}).finished;
-function show(r,first){Object.entries(pages).forEach(([k,el])=>el.hidden=k!==r.k);onHome=r.k==='home';d.classList.toggle('home',onHome);
+function show(r,first){d.classList.toggle('ct-on',r.k==='contact');Object.entries(pages).forEach(([k,el])=>el.hidden=k!==r.k);onHome=r.k==='home';d.classList.toggle('home',onHome);
  const pp=r.k==='projet'?byS(r.id):null,nv=r.k==='projet'?(pp&&pp.atelier?'index':'home'):r.k;$$('[data-nav]').forEach(a=>a.dataset.nav===nv?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(r.k==='projet')renderProject(r.id);else document.title=TITLES[r.k];if(r.k==='index')renderIndex();
  closeMenu();scrollTo(0,0);if(onHome){geo();draw()}enter(pages[r.k]);
