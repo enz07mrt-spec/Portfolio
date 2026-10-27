@@ -15,7 +15,7 @@
 :root{--paper:#F2F2F0;--sheet:#FBFAF7;--ink:#000;--ink2:#5E5C57;--rule:#CFCBC2;--t2:#E2DED5;--t3:#D7D2C8;
 --e:cubic-bezier(.25,.46,.45,.94);--ec:cubic-bezier(.76,0,.24,1);--m:16px;
 --g:"Archivo","Helvetica Neue",Arial,sans-serif;--s:"Familjen Grotesk","Archivo",Helvetica,Arial,sans-serif}
-@media(min-width:1024px){:root{--m:20px}}
+@media(min-width:1024px){:root{--m:20px;--pgl:200px}}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip;background:var(--paper)}
@@ -195,48 +195,126 @@ html.intro .frame>*,html.intro .fiche,html.intro .cart4,html.intro .counter,html
 
 /* Pages défilantes */
 .pg{position:relative;z-index:1;padding:88px var(--m) 96px;min-height:100vh}
-@media(min-width:1024px){.pg{padding:176px 20px 128px 200px}}
+@media(min-width:1024px){.pg{padding:176px 20px 128px var(--pgl)}}
 .big{font-family:var(--s);font-size:clamp(56px,10vw,168px);line-height:.9;font-weight:400;letter-spacing:-.01em}
 .foot{margin-top:128px;border-top:1px solid #000;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
 
 /* Index */
-.ih{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
-.isum{max-width:38ch;font-size:13px;line-height:18px}
-.ictl{margin-top:32px;display:flex;flex-wrap:wrap;gap:0 32px;align-items:center;border-top:1px solid #000;padding-top:4px}
-.grp{display:flex;flex-wrap:wrap;gap:0 16px}
-.tg{min-height:44px;display:inline-flex;align-items:center;font-size:14px;opacity:.62}
-.tg[aria-pressed="true"]{opacity:1}
-.tg[aria-pressed="true"] [data-roll]{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:2px}
-.ibody{margin-top:16px;display:grid;gap:32px}
-.pane{display:none}
-.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;line-height:20px}
-.tbl th{font-weight:400;font-size:12px;opacity:.62;text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid #000}
-.tbl td{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);vertical-align:middle;transition:opacity .2s}
-.tbl tr{position:relative}
-.tbl tr.sep td{padding-top:40px;border-bottom:1px solid #000;font-size:12px;opacity:.62}
-.tbl .num{text-align:right}
+/* ===== Index (maquette A) : toutes les classes et id préfixés ix- ===== */
+:root{--ix-eo:cubic-bezier(.22,1,.36,1);--ix-dim:rgba(0,0,0,.62);--ix-cols:48px minmax(0,2fr) minmax(0,1.3fr) 56px 128px}
+@media(min-width:1024px){:root{--ix-cols:64px minmax(0,2.2fr) minmax(0,1.3fr) minmax(0,1.3fr) 64px 152px}}
+.ix-band{position:fixed;left:0;right:0;top:0;height:48px;background:var(--paper);z-index:3;pointer-events:none}
+@media(min-width:1024px){.ix-band{height:56px}}
+.ix-ih{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.ix-big{font-family:var(--s);font-weight:500;font-size:clamp(56px,7.8vw,112px);line-height:.9;letter-spacing:-.02em}
+.ix-isum{max-width:34ch;padding-bottom:6px}
+.ix-ctl{margin-top:24px;border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:0 32px}
+.ix-grp{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
+.ix-lab{font-size:12px;line-height:16px;margin-right:-8px}
+.ix-dim{color:var(--ix-dim)}
+.ix-tg{position:relative;min-height:44px;display:inline-flex;align-items:center;gap:4px;font-size:14px;line-height:20px;color:var(--ix-dim);transition:color .3s var(--e)}
+.ix-tg[aria-pressed="true"]{color:var(--ink)}
+.ix-ar{display:inline-block;width:10px;font-size:12px}
+.ix-ind{position:absolute;left:0;bottom:11px;width:1px;height:1px;background:var(--ink);transform-origin:0 0;transition:transform .5s var(--ix-eo);pointer-events:none}
+.ix-cnt{min-height:44px;display:flex;align-items:center;font-variant-numeric:tabular-nums;margin-left:auto}
+.ix-srt{display:flex}
+@media(min-width:768px){.ix-srt{display:none}.ix-v-g .ix-srt{display:flex}}
+.ix-tb{margin:8px -12px 0}
+.ix-tr{position:relative;display:grid;grid-template-columns:var(--ix-cols);column-gap:16px;align-items:center;padding:0 12px;isolation:isolate}
+html:not(.fine) .ix-tr{grid-template-columns:64px var(--ix-cols)}
+.ix-th{min-height:44px;border-bottom:1px solid var(--ink)}
+.ix-sb{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:12px;line-height:16px;color:var(--ix-dim);transition:color .25s var(--e)}
+.ix-sb:hover,[aria-sort="ascending"]>.ix-sb,[aria-sort="descending"]>.ix-sb{color:var(--ink)}
+.ix-sb .ix-ar{text-align:center;opacity:0;transform:translateY(3px);transition:opacity .25s var(--e),transform .4s var(--ix-eo)}
+@media(hover:hover){.ix-sb:hover .ix-ar{opacity:.4;transform:none}}
+[aria-sort="ascending"]>.ix-sb .ix-ar,[aria-sort="descending"]>.ix-sb .ix-ar{opacity:1;transform:none}
+.ix-th .ix-c-m{justify-content:flex-end}
+#ix-rows{position:relative}
+.ix-row{min-height:56px;border-bottom:1px solid var(--rule);transition:opacity .45s var(--e),filter .45s var(--e),color .25s var(--e)}
+.ix-row::before{content:"";position:absolute;inset:-1px 0 0;z-index:-1;background:var(--ix-pc);clip-path:inset(50% 0 50% 0);transition:clip-path .42s var(--ec)}
+.ix-row.ix-on{color:var(--ix-pt)}
+.ix-row.ix-on::before{clip-path:inset(0)}
+.ix-row.ix-on .ix-dim{color:inherit}
+#ix-rows.ix-hov .ix-row:not(.ix-on){opacity:.4;filter:blur(1.5px)}
+html:not(.fine) .ix-row:active{color:var(--ix-pt)}
+html:not(.fine) .ix-row:active::before{clip-path:inset(0);transition-duration:.2s}
+.ix-row:has(a:focus-visible){outline:2px solid var(--ix-pt);outline-offset:-4px}
+.ix-row a:focus-visible{outline:none}
+.ix-c-n{font-size:12px;line-height:16px;font-variant-numeric:tabular-nums}
+.ix-c-t{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;min-width:0;padding:14px 0}
+.ix-c-t a{font-family:var(--s);font-weight:500;font-size:22px;line-height:28px;letter-spacing:-.015em;text-transform:uppercase}
+.ix-c-t a::after{content:"";position:absolute;inset:0;z-index:1}
+.ix-c-t a .rl{white-space:nowrap}
+.ix-st{font-size:12px;line-height:16px;white-space:nowrap}
+.ix-c-x{display:none}
+.ix-c-c,.ix-c-l,.ix-c-y{font-size:14px;line-height:20px;min-width:0}
+.ix-c-y{font-variant-numeric:tabular-nums}
+.ix-c-l{display:none}
+@media(min-width:1024px){.ix-c-l{display:block}}
+.ix-c-m{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ix-c-m b{font-weight:400;min-width:3ch;text-align:right}
+.ix-cote{position:relative;display:block;width:calc(var(--q)*80px);min-width:5px;height:7px;border-left:1px solid currentColor;border-right:1px solid currentColor;opacity:.62;transform-origin:100% 50%}
+.ix-cote::before{content:"";position:absolute;left:0;right:0;top:3px;height:1px;background:currentColor}
+.ix-c-i{display:none;width:64px;aspect-ratio:4/3;overflow:hidden;background:var(--t3)}
+.ix-c-i img{display:block;width:100%;height:100%;object-fit:cover}
+.ix-c-i.ix-d{background:var(--sheet);border:1px solid var(--rule)}
+.ix-c-i.ix-d img{object-fit:contain;padding:3px}
+.ix-c-i.ix-w img{object-position:center 15%}
+html:not(.fine) .ix-row .ix-c-i{display:block}
+.ix-th .ix-c-i,.ix-tf .ix-c-i{background:none;border:0}
+html:not(.fine) .ix-th .ix-c-i,html:not(.fine) .ix-tf .ix-c-i{display:block;height:1px}
+.ix-tf{min-height:44px;font-size:12px;line-height:16px;color:var(--ix-dim)}
+.ix-tf .ix-c-t{display:block;padding:0;font-size:12px}
+.ix-tf .ix-c-m{font-size:12px;line-height:16px}
+@media(max-width:767px){
+ .ix-th{display:none}
+ .ix-tr.ix-row,html:not(.fine) .ix-tr.ix-row{grid-template-columns:32px minmax(0,1fr) 72px;grid-template-areas:"n t i";align-items:start;column-gap:12px;padding:12px;min-height:80px}
+ .ix-row .ix-c-n{grid-area:n;padding-top:5px}
+ .ix-row .ix-c-t{grid-area:t;padding:0}
+ .ix-row .ix-c-t a{font-size:20px;line-height:24px}
+ .ix-row .ix-c-x{display:block;flex-basis:100%;margin-top:4px;font-size:12px;line-height:16px}
+ .ix-row .ix-c-i{grid-area:i;display:block;width:72px}
+ .ix-row .ix-c-c,.ix-row .ix-c-y,.ix-row .ix-c-m,.ix-row .ix-c-l{display:none}
+ .ix-tf,html:not(.fine) .ix-tf{display:flex;justify-content:space-between;align-items:center;padding:0 12px}
+ .ix-tf>span:empty,.ix-tf .ix-c-i{display:none!important}
+}
+/* Grille bento : rangées de 8 px, hauteur de chaque carte mesurée en JS */
+.ix-gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:8px;grid-auto-flow:dense;column-gap:8px;margin-top:16px}
+@media(min-width:768px){.ix-gr{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:12px}}
+.ix-card{min-width:0;transition:opacity .45s var(--e),filter .45s var(--e)}
+.ix-card.ix-xl{grid-column:span 2}
+@media(min-width:768px){.ix-card.ix-w2{grid-column:span 2}}
+.ix-card>a{display:block;padding-bottom:20px}
+.ix-gi{display:block;position:relative;overflow:hidden;background:var(--t3)}
+.ix-gi.ix-d{background:var(--sheet);border:1px solid var(--rule)}
+.ix-gi img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.165,.84,.44,1)}
+.ix-gi.ix-w img{object-position:center 15%}
+.ix-gm{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:2px;margin-top:8px;align-items:baseline}
+.ix-gn{font-size:12px;line-height:16px;font-variant-numeric:tabular-nums}
+.ix-gt{font-family:var(--s);font-weight:500;font-size:18px;line-height:22px;letter-spacing:-.015em;text-transform:uppercase}
+.ix-gt .rl{white-space:nowrap}
+.ix-gc{grid-column:2;font-size:12px;line-height:16px;color:var(--ix-dim)}
+@media(hover:hover){
+ .ix-card>a:hover .ix-gi img{transform:scale(1.04)}
+ .ix-gr:has(.ix-card:hover) .ix-card:not(:hover){opacity:.4;filter:blur(1.5px)}
+}
+.ix-card>a:focus-visible{outline-offset:-2px}
+/* Aperçu qui suit la souris */
+#ix-pv{position:fixed;left:0;top:0;z-index:4;pointer-events:none;width:var(--w,300px);height:var(--h,200px);opacity:0;transition:opacity .24s var(--e),width .45s var(--ix-eo),height .45s var(--ix-eo);will-change:transform}
+#ix-pv.ix-on{opacity:1;transition:opacity .3s var(--e),width .45s var(--ix-eo),height .45s var(--ix-eo)}
+#ix-pv .ix-sc{position:absolute;inset:0;transform:scale(.94);transition:transform .6s var(--ix-eo)}
+#ix-pv.ix-on .ix-sc{transform:none}
+#ix-pv .ix-pl{position:absolute;inset:0;overflow:hidden;background:var(--t3)}
+#ix-pv .ix-pl img{display:block;width:100%;height:100%;object-fit:cover}
+#ix-pv .ix-pl.ix-d{background:var(--sheet);border:1px solid var(--rule)}
+#ix-pv .ix-pl.ix-d img{object-fit:contain;padding:6%}
+#ix-pv .ix-pl.ix-w img{object-position:center 15%}
+@media(max-width:767px){#ix-pv{display:none}}
 .stretch::after{content:"";position:absolute;inset:0}
-.tbl .c-t a{font-family:var(--s);font-size:18px;text-transform:uppercase}
-.tbl .sub{display:block;font-size:12px;line-height:16px;opacity:.62}
-.tbl .tt{display:block;width:84px;aspect-ratio:3/2;overflow:hidden;background:var(--t3)}
 .tt img,.ci img,.pane img,.pni img{display:block;width:100%;height:100%;object-fit:cover}
-.t-s,.t-m{display:none}
-.tbl tr:has(.stretch:focus-visible){outline:2px solid #000;outline-offset:-2px}
-@media(min-width:768px){.t-s{display:table-cell}.tbl .sub{display:none}}
-@media(min-width:1024px){.t-m{display:table-cell}}
-@media(hover:hover){.idx tbody:hover tr:not(:hover):not(.sep) td{opacity:.55}}
-@media(min-width:1280px) and (hover:hover) and (pointer:fine){.ibody{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.pane{display:block;position:sticky;top:176px;align-self:start}.tbl .c-th{display:none}}
-.pane .med{background:var(--t3)}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 8px}
-.cards a{display:grid;gap:8px}
 .ci{display:block;overflow:hidden;background:var(--t3);aspect-ratio:4/3}
 .ct{font-family:var(--s);font-size:17px;line-height:1.15;text-transform:uppercase}
 .ct .rl{white-space:normal}
-.cmeta{font-size:12px;opacity:.62}
-@media(min-width:768px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 16px}}
-@media(min-width:1280px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.cart{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;border-top:1px solid #000;padding-top:8px;margin-top:8px;font-size:12px;line-height:16px}
-.cart .u{min-height:32px;margin-top:4px}
 
 /* Projet */
 .pj{display:grid;row-gap:32px;padding:88px var(--m) 96px;position:relative;z-index:1}
@@ -418,7 +496,6 @@ html.intro .c-cta{opacity:0;translate:0 16px}.mo .c-cta{transition:opacity .8s v
 }
 /* Pages : place pour le grand menu ; colonne m² de l'index en taille normale */
 @media(min-width:1024px){.pg{padding-top:216px!important}}
-.tbl .num{font-size:inherit!important;width:auto!important;height:auto!important;line-height:inherit!important;letter-spacing:normal!important;font-stretch:100%!important;display:table-cell!important}
 /* Identité (24 oct.) : fond gris très clair, titres en Familjen Grotesk */
 .nav a,.mnav a,.cart4 .c-t,.pjt h1,.big,.pnn,.ab-list,.manif,.gcap,.ct,.cmail,.minfo .in,.iname,.logo,.note h3,.sec-t{font-weight:500!important;letter-spacing:-.015em!important}
 /* Bloc de droite épuré : titre, 2 lignes, nuancier réduit, une ligne de données sans intitulés */
@@ -661,8 +738,8 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
 /* Contact : page fixe, sans pied de page, contenu centré dans l'écran */
 @media(min-width:1024px){
  html.ct-on,html.ct-on body{overflow:hidden;height:100%}
- #p-contact{position:fixed;inset:0;min-height:0!important;padding:60px 20px 0 20px!important;display:flex;flex-direction:column;justify-content:center;z-index:1}
- #p-contact .big{margin-top:0!important}
+ #p-contact{position:fixed;inset:0;min-height:0!important;padding:60px 20px 0 var(--pgl)!important;display:flex;flex-direction:column;justify-content:center;z-index:1}
+ #p-contact .big{margin-top:0!important;overflow:visible;padding-bottom:.14em;margin-bottom:-.14em}
  #p-contact>*{transform:translateY(-36px)}
  #p-contact:not([hidden]){display:flex}
  #p-contact .ckv{margin-top:40px}
@@ -730,26 +807,60 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
 
 <!-- INDEX -->
 <section id="p-index" class="pg" hidden aria-labelledby="h-index">
-  <div class="ih">
-    <h1 class="big morph" id="h-index" tabindex="-1" data-a="Index," data-b="Archive," aria-label="Index des projets et des ateliers">Index,</h1>
-    <p class="isum" id="isum" aria-live="polite"></p>
+  <div class="ix-band" aria-hidden="true"></div>
+  <div class="ix-ih">
+    <h1 class="ix-big" id="h-index" tabindex="-1" aria-label="Index des projets et des ateliers">Index,</h1>
+    <p class="ix-isum mini" id="ix-isum" aria-live="polite"></p>
   </div>
-  <div class="ictl">
-    <div class="grp" role="group" aria-label="Vue"><button type="button" class="tg hv" data-iv="liste" aria-pressed="true"><span data-roll>Liste</span></button><button type="button" class="tg hv" data-iv="grille" aria-pressed="false"><span data-roll>Grille</span></button></div>
-    <div class="grp" id="fprog" role="group" aria-label="Afficher"></div>
-  </div>
-  <div class="ibody">
-    <div class="ilist">
-      <table class="tbl idx" id="tbl">
-        <caption class="sr">Index des projets et des ateliers d’Enzo Martin</caption>
-        <thead><tr><th class="c-th" scope="col"><span class="sr">Aperçu</span></th><th scope="col">N°</th><th class="t-s" scope="col">Date</th><th scope="col">Projet</th><th class="t-m" scope="col">Lieu</th><th class="t-s" scope="col">Programme</th><th class="t-s num" scope="col">m²</th><th class="t-m" scope="col">Cadre</th></tr></thead>
-        <tbody id="tb"></tbody>
-      </table>
-      <ul class="cards" id="cards" hidden></ul>
+  <div class="ix-ctl">
+    <div class="ix-grp" role="group" aria-label="Afficher">
+      <button type="button" class="ix-tg hv" data-f="tout" aria-pressed="true"><span class="ix-lb" data-roll>Tout</span></button>
+      <button type="button" class="ix-tg hv" data-f="projets" aria-pressed="false"><span class="ix-lb" data-roll>Projets</span></button>
+      <button type="button" class="ix-tg hv" data-f="ateliers" aria-pressed="false"><span class="ix-lb" data-roll>Ateliers</span></button>
+      <span class="ix-ind" aria-hidden="true"></span>
     </div>
-    <div class="pane" id="pane" aria-hidden="true"></div>
+    <div class="ix-grp" role="group" aria-label="Vue">
+      <button type="button" class="ix-tg hv" data-iv="liste" aria-pressed="true"><span class="ix-lb" data-roll>Liste</span></button>
+      <button type="button" class="ix-tg hv" data-iv="grille" aria-pressed="false"><span class="ix-lb" data-roll>Grille</span></button>
+      <span class="ix-ind" aria-hidden="true"></span>
+    </div>
+    <div class="ix-grp ix-srt" role="group" aria-label="Trier">
+      <span class="ix-lab ix-dim" aria-hidden="true">Trier</span>
+      <button type="button" class="ix-tg hv" data-k="n" aria-pressed="true">N°<span class="ix-ar" aria-hidden="true"></span></button>
+      <button type="button" class="ix-tg hv" data-k="y" aria-pressed="false">Année<span class="ix-ar" aria-hidden="true"></span></button>
+      <button type="button" class="ix-tg hv" data-k="m" aria-pressed="false">Surface<span class="ix-ar" aria-hidden="true"></span></button>
+      <button type="button" class="ix-tg hv" data-k="t" aria-pressed="false">Nom<span class="ix-ar" aria-hidden="true"></span></button>
+    </div>
+    <p class="ix-cnt mini ix-dim" id="ix-cnt"></p>
   </div>
-  <footer class="foot mini"><span>Enzo Martin, étudiant en architecture d’intérieur, Ynov Campus Bordeaux.</span><span class="dim">Bordeaux · La Rochelle, © 2026</span></footer>
+
+  <div class="ix-tb" id="ix-tb" role="table" aria-label="Index des projets et des ateliers d’Enzo Martin" aria-describedby="ix-isum">
+    <div role="rowgroup">
+      <div class="ix-tr ix-th" role="row">
+        <span class="ix-c-i" aria-hidden="true"></span>
+        <span class="ix-c-n" role="columnheader" aria-sort="ascending"><button type="button" class="ix-sb hv" data-k="n"><span data-roll>N°</span><span class="ix-ar" aria-hidden="true">↑</span></button></span>
+        <span class="ix-c-t" role="columnheader" aria-sort="none"><button type="button" class="ix-sb hv" data-k="t"><span data-roll>Projet</span><span class="ix-ar" aria-hidden="true">↑</span></button></span>
+        <span class="ix-c-c" role="columnheader" aria-sort="none"><button type="button" class="ix-sb hv" data-k="c"><span data-roll>Catégorie</span><span class="ix-ar" aria-hidden="true">↑</span></button></span>
+        <span class="ix-c-l" role="columnheader" aria-sort="none"><button type="button" class="ix-sb hv" data-k="l"><span data-roll>Lieu</span><span class="ix-ar" aria-hidden="true">↑</span></button></span>
+        <span class="ix-c-y" role="columnheader" aria-sort="none"><button type="button" class="ix-sb hv" data-k="y"><span data-roll>Année</span><span class="ix-ar" aria-hidden="true">↓</span></button></span>
+        <span class="ix-c-m" role="columnheader" aria-sort="none"><button type="button" class="ix-sb hv" data-k="m"><span data-roll>m²</span><span class="ix-ar" aria-hidden="true">↓</span></button></span>
+      </div>
+    </div>
+    <div role="rowgroup" id="ix-rows"></div>
+    <div role="rowgroup">
+      <div class="ix-tr ix-tf" role="row">
+        <span class="ix-c-i" aria-hidden="true"></span>
+        <span class="ix-c-n" role="cell"></span>
+        <span class="ix-c-t" role="cell" id="ix-tf-n"></span>
+        <span class="ix-c-c" role="cell"></span>
+        <span class="ix-c-l" role="cell"></span>
+        <span class="ix-c-y" role="cell"></span>
+        <span class="ix-c-m" role="cell" id="ix-tf-m"></span>
+      </div>
+    </div>
+  </div>
+  <ul class="ix-gr" id="ix-gr" aria-label="Projets et ateliers en grille" hidden></ul>
+  <div id="ix-pv" aria-hidden="true"><div class="ix-sc"></div></div>
 </section>
 
 <!-- PROJET -->
@@ -1103,24 +1214,153 @@ river.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)retur
 function setView(m){d.classList.toggle('plan-mode',m);$$('[data-view]').forEach(b=>{b.setAttribute('aria-pressed',String(m));const s=b.querySelector('[data-t0]');setRoll(s,m?s.dataset.t1:s.dataset.t0)})}
 $$('[data-view]').forEach(b=>b.addEventListener('click',()=>{used();setView(!d.classList.contains('plan-mode'))}));
 
-/* ===== Index : projets et ateliers ===== */
-const S={v:'liste',f:'tout'};
-const FL=[['tout','Tout',ALL.length],['projets','Projets',P.length],['ateliers','Ateliers',A.length]];
-$('#fprog').innerHTML=FL.map(([k,l,n])=>`<button type="button" class="tg hv" data-f="${k}" aria-pressed="${k==='tout'}"><span data-roll>${l} ${n}</span></button>`).join('');
-rollAll($('#fprog'));
-let paneN='';
-function setPane(p){if(!p||paneN===p.s)return;paneN=p.s;const pn=$('#pane'),c=p.cover;pn.innerHTML=`<div class="med${c.k==='d'?' dwg':''}${c.k==='w'?' wm':''}" style="aspect-ratio:${R(c)}">${img(c,`${p.t} : ${c.t}`)}</div><p class="cart"><span>${p.n}</span><span>${p.t}<br><span class="dim">${c.t}</span></span></p>`;if(!RM)pn.animate([{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)'}],{duration:260,easing:E})}
-const row=p=>`<tr data-s="${p.s}"><td class="c-th"><span class="tt" aria-hidden="true">${img(p.cover,'')}</span></td><td>${p.n}</td><td class="t-s">${p.date||'—'}</td><td class="c-t"><a class="stretch" href="#/projet/${p.s}">${p.t}</a><span class="sub">${[p.cat,p.date].filter(Boolean).join(', ')}</span></td><td class="t-m">${p.lieu||'—'}</td><td class="t-s">${p.cat}</td><td class="t-s num">${p.m2||'—'}</td><td class="t-m">${p.st||p.cadre||'—'}</td></tr>`;
-function renderIndex(){const L=S.f==='projets'?P:S.f==='ateliers'?A:ALL;
- $('#isum').textContent=S.f==='tout'?`${P.length} projets et ${A.length} ateliers, du plus récent au plus ancien. Les ateliers Fabryk sont en bas de la liste.`:S.f==='projets'?`${P.length} projets d’architecture intérieure.`:`${A.length} ateliers Fabryk, mars 2026.`;
- $$('[data-iv]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.iv===S.v)));$$('[data-f]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===S.f)));
- const PR=L.filter(p=>!p.atelier),AT=L.filter(p=>p.atelier);
- $('#tb').innerHTML=PR.map(row).join('')+(AT.length?`<tr class="sep"><td colspan="8">Ateliers</td></tr>`+AT.map(row).join(''):'');
- $('#cards').innerHTML=L.map(p=>`<li><a class="hv" href="#/projet/${p.s}"><span class="ci" aria-hidden="true">${img(p.cover,'')}</span><span class="ct"><span data-roll>${p.t}</span></span><span class="cmeta">${p.n}, ${[p.cat,p.date].filter(Boolean).join(', ')}</span></a></li>`).join('');
- $('#tbl').hidden=S.v!=='liste';$('#cards').hidden=S.v!=='grille';rollAll($('#cards'));paneN='';setPane(L[0])}
-$('#p-index').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.iv)S.v=b.dataset.iv;else if(b.dataset.f)S.f=b.dataset.f;else return;renderIndex()});
-const pv=e=>{const r=e.target.closest&&e.target.closest('tr[data-s]');if(r)setPane(byS(r.dataset.s))};
-$('#tb').addEventListener('pointerover',pv);$('#tb').addEventListener('focusin',pv);
+/* ===== Index (maquette A) : lignes et grille construites depuis P et A ===== */
+let renderIndex=()=>{};
+{
+const sec=$('#p-index'),FINE=d.classList.contains('fine'),EO='cubic-bezier(.22,1,.36,1)',AS='assets/';
+const COL={'eclipse':['#32312F','#FFFFFF'],'maison-pey-berland':['#BDBBB6','#111111'],'brewpub':['#D9C6AE','#111111'],'le-mouvement':['#6C5A56','#FFFFFF'],'espejo-de-salar':['#49628B','#FFFFFF'],'provennica':['#667C57','#FFFFFF'],'throw-it':['#C2A480','#111111'],'fabryk-tapisserie':['#A65A57','#FFFFFF'],'fabryk-capscience':['#E9C482','#111111']};
+const MO={janvier:1,'février':2,mars:3,avril:4,mai:5,juin:6,juillet:7,'août':8,septembre:9,octobre:10,novembre:11,'décembre':12};
+const D=ALL.map((p,i)=>{const dt=p.date||'',yr=(dt.match(/\d{4}/)||[''])[0],[pc,pt]=COL[p.s]||['#D7D2C8','#111111'];
+ return {i,n:p.n,s:p.s,t:p.sh||p.t,cat:p.cat,lieu:p.lieu,date:dt,yr,m2:+p.m2||0,at:!!p.atelier,st:p.st||'',pc,pt,cv:p.cover,dv:yr?+yr*100+(MO[dt.split(' ')[0].toLowerCase()]||0):null}});
+const MAXM=Math.max(...D.map(p=>p.m2));
+const dX=s=>D.find(p=>p.s===s);
+const RAT=c=>c.k==='w'?1920/972:c.w/c.h;
+const NR='<span class="ix-dim" aria-hidden="true">—</span><span class="sr">non renseigné</span>';
+const X={f:'tout',k:'n',dir:1,v:'liste'};
+try{const v=sessionStorage.getItem('ix-view');if(v==='liste'||v==='grille')X.v=v}catch(e){}
+const rowsEl=$('#ix-rows'),gr=$('#ix-gr'),tb=$('#ix-tb');
+const cls=c=>(c.k==='d'?' ix-d':'')+(c.k==='w'?' ix-w':'');
+rowsEl.innerHTML=D.map(p=>{const c=p.cv,meta=[p.lieu,p.yr,p.m2?p.m2+' m²':''].filter(Boolean).join(' / ');
+ return `<div class="ix-tr ix-row" role="row" data-s="${p.s}" style="--ix-pc:${p.pc};--ix-pt:${p.pt}">`+
+ `<span class="ix-c-i${cls(c)}" aria-hidden="true"><img src="${AS+c.f}" alt="" loading="lazy" decoding="async" width="${c.w}" height="${c.h}"></span>`+
+ `<span class="ix-c-n" role="cell">${p.n}</span>`+
+ `<span class="ix-c-t" role="cell"><a class="hv" href="#/projet/${p.s}"><span data-roll>${p.t}</span></a>${p.st?`<span class="ix-st ix-dim">${p.st}</span>`:''}<span class="ix-c-x ix-dim">${p.cat}${meta?`<br>${meta}`:''}</span></span>`+
+ `<span class="ix-c-c" role="cell">${p.cat}</span>`+
+ `<span class="ix-c-l" role="cell">${p.lieu||NR}</span>`+
+ `<span class="ix-c-y" role="cell">${p.yr||NR}</span>`+
+ `<span class="ix-c-m" role="cell">${p.m2?`<span class="ix-cote" style="--q:${p.m2/MAXM}" aria-hidden="true"></span><b>${p.m2}</b>`:NR}</span></div>`}).join('');
+const BIG={'eclipse':'ix-xl','espejo-de-salar':'ix-w2','provennica':'ix-w2'};
+gr.innerHTML=D.map(p=>{const c=p.cv;
+ return `<li class="ix-card ${BIG[p.s]||''}" data-s="${p.s}"><a class="hv" href="#/projet/${p.s}"><span class="ix-gi${cls(c)}" style="aspect-ratio:${R(c)}"><img src="${AS+c.f}" alt="" loading="lazy" decoding="async" width="${c.w}" height="${c.h}"></span>`+
+ `<span class="ix-gm"><span class="ix-gn">${p.n}</span><span class="ix-gt"><span data-roll>${p.t}</span></span><span class="ix-gc">${p.cat}${p.yr?', '+p.yr:''}</span></span></a></li>`}).join('');
+rollAll(rowsEl);rollAll(gr);
+const rowOf=s=>rowsEl.querySelector(`[data-s="${s}"]`),cardOf=s=>gr.querySelector(`[data-s="${s}"]`);
+
+/* Texte de présentation, tiré des dates réelles */
+{const ds=D.filter(p=>p.dv).sort((a,b)=>a.dv-b.dv),lo=ds[0].date.toLowerCase(),hi=ds[ds.length-1].date.toLowerCase();
+ $('#ix-isum').textContent=`${P.length} projets et ${A.length} ateliers, ${/^[aeiouéèàh]/.test(lo)?'d’':'de '}${lo} à ${hi}. `+(FINE?'Survolez une ligne pour voir le projet, cliquez pour l’ouvrir.':'Touchez une ligne pour ouvrir le projet.')}
+
+/* Tri et filtre */
+const DEF={n:1,t:1,c:1,l:1,y:-1,m:-1};
+const LAB={n:'numéro',t:'nom',c:'catégorie',l:'lieu',y:'année',m:'surface'};
+const VAL={n:p=>p.i,t:p=>p.t,c:p=>p.cat,l:p=>p.lieu||null,y:p=>p.dv,m:p=>p.m2||null};
+function order(){const g=VAL[X.k];
+ return D.filter(p=>X.f==='tout'||(X.f==='ateliers')===p.at).sort((a,b)=>{const x=g(a),y=g(b);
+  if(x==null&&y==null)return a.i-b.i;if(x==null)return 1;if(y==null)return -1;
+  const r=typeof x==='string'?x.localeCompare(y,'fr',{sensitivity:'base'}):x-y;return r?r*X.dir:a.i-b.i})}
+
+function moveInd(){$$('.ix-grp',sec).forEach(g=>{const ind=g.querySelector('.ix-ind'),b=g.querySelector('[aria-pressed="true"] .ix-lb');if(!ind||!b)return;const a=g.getBoundingClientRect(),r=b.getBoundingClientRect();ind.style.transform=`translateX(${(r.left-a.left).toFixed(1)}px) scaleX(${r.width.toFixed(1)})`})}
+function layout(){if(gr.hidden)return;$$('.ix-card',gr).forEach(c=>{if(!c.hidden)c.style.gridRowEnd='span '+Math.ceil(c.firstElementChild.offsetHeight/8)})}
+
+function after(L,say){
+ const sum=L.reduce((a,p)=>a+p.m2,0),n=L.length;
+ $('#ix-cnt').textContent=`${n} ${n>1?'entrées':'entrée'} sur ${D.length}`;
+ $('#ix-tf-n').textContent=`${n} ${n>1?'entrées':'entrée'}`;
+ $('#ix-tf-m').textContent=sum?`${sum} m² renseignés`:'';
+ $$('[data-f]',sec).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===X.f)));
+ $$('[data-iv]',sec).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.iv===X.v)));
+ $$('[data-k]',sec).forEach(b=>{const on=b.dataset.k===X.k,a=b.querySelector('.ix-ar'),h=b.closest('[role="columnheader"]');
+  if(h)h.setAttribute('aria-sort',on?(X.dir>0?'ascending':'descending'):'none');else b.setAttribute('aria-pressed',String(on));
+  if(a)a.textContent=on?(X.dir>0?'↑':'↓'):(h?(DEF[b.dataset.k]>0?'↑':'↓'):'')});
+ moveInd();
+ if(say)$('#live').textContent=`${n} ${n>1?'entrées affichées':'entrée affichée'}, triées par ${LAB[X.k]}, ordre ${X.dir>0?'croissant':'décroissant'}.`}
+
+let tok=0;
+async function apply(anim=true){
+ const t=++tok,want=order(),ws=new Set(want.map(p=>p.s)),rows=$$('.ix-row',rowsEl);
+ setOn(null);
+ rows.forEach(r=>r.getAnimations().forEach(a=>a.cancel()));rowsEl.getAnimations().forEach(a=>a.cancel());rowsEl.style.overflow='';
+ const reorder=()=>{want.forEach(p=>{rowsEl.appendChild(rowOf(p.s));gr.appendChild(cardOf(p.s))});D.forEach(p=>{rowOf(p.s).hidden=!ws.has(p.s);cardOf(p.s).hidden=!ws.has(p.s)})};
+ if(X.v==='grille'||!anim||RM){reorder();after(want,anim);layout();
+  if(anim&&!RM&&X.v==='grille')$$('.ix-card',gr).filter(c=>!c.hidden).forEach((c,j)=>c.animate([{opacity:0,filter:'blur(8px)',transform:'translateY(12px)'},{opacity:1,filter:'blur(0px)',transform:'translateY(0)'}],{duration:560,delay:j*45,easing:EO,fill:'backwards'}));
+  return}
+ const vis=rows.filter(r=>!r.hidden),leaving=vis.filter(r=>!ws.has(r.dataset.s));
+ after(want,true);
+ if(leaving.length){await Promise.all(leaving.map(r=>r.animate([{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(6px)'}],{duration:220,easing:E,fill:'forwards'}).finished.catch(()=>{})));if(t!==tok)return}
+ const first=new Map();vis.forEach(r=>{if(ws.has(r.dataset.s))first.set(r,r.getBoundingClientRect().top)});
+ const h0=rowsEl.getBoundingClientRect().height;
+ reorder();
+ leaving.forEach(r=>r.getAnimations().forEach(a=>a.cancel()));
+ const h1=rowsEl.getBoundingClientRect().height;
+ if(Math.abs(h1-h0)>1){rowsEl.style.overflow='hidden';rowsEl.animate([{height:h0+'px'},{height:h1+'px'}],{duration:620,easing:EO}).finished.then(()=>{if(t===tok)rowsEl.style.overflow=''},()=>{})}
+ let k=0;
+ want.forEach((p,j)=>{const r=rowOf(p.s);
+  if(first.has(r)){const dy=first.get(r)-r.getBoundingClientRect().top;if(Math.abs(dy)>.5)r.animate([{transform:`translateY(${dy}px)`},{transform:'translateY(0)'}],{duration:640,delay:j*16,easing:EO,fill:'backwards'})}
+  else r.animate([{opacity:0,filter:'blur(8px)',transform:'translateY(12px)'},{opacity:1,filter:'blur(0px)',transform:'translateY(0)'}],{duration:560,delay:120+k++*45,easing:EO,fill:'backwards'})})}
+
+/* Bascule Liste / Grille : fondu souple */
+let vtok=0;
+async function setView(v,anim){
+ if(v===X.v&&anim)return;const t=++vtok,out=X.v==='liste'?tb:gr,inn=v==='liste'?tb:gr;
+ try{sessionStorage.setItem('ix-view',v)}catch(e){}
+ setOn(null);
+ if(anim&&!RM){X.v=v;$$('[data-iv]',sec).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.iv===v)));moveInd();
+  await out.animate([{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(6px)'}],{duration:200,easing:E,fill:'forwards'}).finished.catch(()=>{});if(t!==vtok)return;
+  out.getAnimations().forEach(a=>a.cancel())}
+ X.v=v;tb.hidden=v!=='liste';gr.hidden=v!=='grille';sec.classList.toggle('ix-v-g',v==='grille');
+ $$('[data-iv]',sec).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.iv===v)));
+ if(v==='grille')layout();moveInd();
+ if(anim&&!RM)inn.animate([{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)'}],{duration:380,easing:EO})}
+
+sec.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.f){if(b.dataset.f===X.f)return;X.f=b.dataset.f;apply()}
+ else if(b.dataset.iv)setView(b.dataset.iv,true)
+ else if(b.dataset.k){const k=b.dataset.k;if(X.k===k)X.dir*=-1;else{X.k=k;X.dir=DEF[k]}apply()}});
+
+/* Survol de la liste : la ligne prend sa couleur, les autres se floutent, l'aperçu suit la souris */
+const pv=$('#ix-pv'),sc=pv.firstElementChild;
+let cur=null,mode='mouse',mx=0,my=0,px=0,py=0,tx=0,ty=0,pw=300,ph=210,shown=false,raf=0,last=0;
+const AREA=300*210;
+const pvOK=()=>innerWidth>=768&&(FINE||mode==='key');
+function dims(p){const r=RAT(p.cv);let w=Math.sqrt(AREA*r),h=Math.sqrt(AREA/r);if(h>320){h=320;w=h*r}if(w>380){w=380;h=w/r}return [Math.round(w),Math.round(h)]}
+function aim(){const W=innerWidth;
+ if(mode==='key'&&cur){const rr=cur.getBoundingClientRect(),a=cur.querySelector('.ix-c-t a').getBoundingClientRect();tx=a.right+24;ty=rr.top-ph-12;if(ty<64)ty=rr.bottom+12}
+ else{tx=mx-pw/2;ty=my-ph-28;if(ty<64)ty=my+28}
+ tx=Math.max(20,Math.min(W-pw-20,tx))}
+function step(t){const dt=Math.min(64,t-last)/16.667;last=t;aim();const k=RM?1:1-Math.pow(1-.14,dt);
+ px+=(tx-px)*k;py+=(ty-py)*k;pv.style.transform=`translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0)`;
+ if(Math.abs(tx-px)<.3&&Math.abs(ty-py)<.3){raf=0;return}raf=requestAnimationFrame(step)}
+function loop(){if(raf)return;last=performance.now();raf=requestAnimationFrame(step)}
+function showPv(p){if(!pvOK())return;const c=p.cv;[pw,ph]=dims(p);pv.style.setProperty('--w',pw+'px');pv.style.setProperty('--h',ph+'px');
+ const el=document.createElement('div');el.className='ix-pl'+cls(c);el.innerHTML=`<img src="${AS+c.f}" alt="" decoding="async">`;sc.appendChild(el);
+ const prune=()=>{while(el.previousSibling)el.previousSibling.remove()};
+ if(!RM&&shown){el.animate([{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:520,easing:EC}).finished.then(prune,()=>{});el.firstChild.animate([{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:700,easing:EO})}
+ else prune();
+ aim();if(!shown){px=tx;py=ty;pv.style.transform=`translate3d(${px}px,${py}px,0)`;shown=true;pv.classList.add('ix-on')}loop()}
+function setOn(r,how){if(how)mode=how;if(cur===r)return;if(cur)cur.classList.remove('ix-on');cur=r;
+ if(!r){rowsEl.classList.remove('ix-hov');pv.classList.remove('ix-on');shown=false;return}
+ r.classList.add('ix-on');rowsEl.classList.add('ix-hov');showPv(dX(r.dataset.s))}
+const hit=()=>{const el=document.elementFromPoint(mx,my),r=el&&el.closest&&el.closest('.ix-row');return r&&rowsEl.contains(r)&&!r.hidden?r:null};
+if(FINE){
+ rowsEl.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;const r=e.target.closest('.ix-row');if(r&&!r.hidden)setOn(r,'mouse');else mode='mouse';loop()});
+ rowsEl.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')setOn(null)});
+ addEventListener('scroll',()=>{if(cur&&mode==='mouse')setOn(hit(),'mouse');if(cur)loop()},{passive:true});
+ rowsEl.addEventListener('pointerenter',()=>D.forEach(p=>{const i=new Image();i.decoding='async';i.src=AS+p.cv.f}),{once:true});
+}
+rowsEl.addEventListener('focusin',e=>{const r=e.target.closest('.ix-row');if(r&&e.target.matches(':focus-visible'))setOn(r,'key')});
+rowsEl.addEventListener('focusout',e=>{if(!rowsEl.contains(e.relatedTarget))setOn(null)});
+rowsEl.addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;const L=$$('.ix-row:not([hidden]) .ix-c-t a',rowsEl),i=L.indexOf(document.activeElement);if(i<0)return;e.preventDefault();L[Math.max(0,Math.min(L.length-1,i+(e.key==='ArrowDown'?1:-1)))].focus()});
+addEventListener('resize',()=>{if(sec.hidden)return;moveInd();layout();if(!pvOK()&&cur)setOn(null)});
+document.fonts&&document.fonts.ready.then(()=>{if(!sec.hidden){moveInd();layout()}});
+
+/* Appelé à chaque arrivée sur la page Index */
+renderIndex=()=>{setOn(null);tb.hidden=X.v!=='liste';gr.hidden=X.v!=='grille';sec.classList.toggle('ix-v-g',X.v==='grille');
+ tok++;apply(false);layout();
+ $$('.ix-ind',sec).forEach(i=>i.style.transition='none');moveInd();requestAnimationFrame(()=>requestAnimationFrame(()=>{$$('.ix-ind',sec).forEach(i=>i.style.transition='');layout()}));
+ if(!RM){const els=[$('.ix-ctl',sec),...(X.v==='liste'?[$('.ix-th',sec),...$$('.ix-row',rowsEl).filter(r=>!r.hidden),$('.ix-tf',sec)]:$$('.ix-card',gr).filter(c=>!c.hidden))];
+  els.forEach((el,i)=>el.animate([{opacity:0,filter:'blur(8px)',transform:'translateY(10px)'},{opacity:1,filter:'blur(0px)',transform:'translateY(0)'}],{duration:640,delay:120+i*45,easing:EO,fill:'backwards'}));
+  if(X.v==='liste')$$('.ix-cote',rowsEl).forEach(c=>c.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:900,delay:620,easing:EO,fill:'backwards'}))}}
+}
 
 /* ===== Page projet ===== */
 let mapIO=null;
