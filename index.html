@@ -218,7 +218,10 @@ html.intro .frame>*,html.intro .fiche,html.intro .cart4,html.intro .counter,html
 .ix-ind{position:absolute;left:0;bottom:11px;width:1px;height:1px;background:var(--ink);transform-origin:0 0;transition:transform .5s var(--ix-eo);pointer-events:none}
 .ix-cnt{min-height:44px;display:flex;align-items:center;font-variant-numeric:tabular-nums;margin-left:auto}
 .ix-srt{display:flex}
-@media(min-width:768px){.ix-srt{display:none}.ix-v-g .ix-srt{display:flex}}
+@media(min-width:768px){.ix-srt{display:none}}
+.ix-v-g .ix-srt{display:none!important}
+#p-index{padding-top:68px!important}
+@media(min-width:1024px){#p-index{padding-top:164px!important}}
 .ix-tb{margin:8px -12px 0}
 .ix-tr{position:relative;display:grid;grid-template-columns:var(--ix-cols);column-gap:16px;align-items:center;padding:0 12px;isolation:isolate}
 html:not(.fine) .ix-tr{grid-template-columns:64px var(--ix-cols)}
@@ -278,27 +281,20 @@ html:not(.fine) .ix-th .ix-c-i,html:not(.fine) .ix-tf .ix-c-i{display:block;heig
  .ix-tf,html:not(.fine) .ix-tf{display:flex;justify-content:space-between;align-items:center;padding:0 12px}
  .ix-tf>span:empty,.ix-tf .ix-c-i{display:none!important}
 }
-/* Grille bento : rangées de 8 px, hauteur de chaque carte mesurée en JS */
-.ix-gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:8px;grid-auto-flow:dense;column-gap:8px;margin-top:16px}
-@media(min-width:768px){.ix-gr{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:12px}}
-.ix-card{min-width:0;transition:opacity .45s var(--e),filter .45s var(--e)}
-.ix-card.ix-xl{grid-column:span 2}
-@media(min-width:768px){.ix-card.ix-w2{grid-column:span 2}}
-.ix-card>a{display:block;padding-bottom:20px}
-.ix-gi{display:block;position:relative;overflow:hidden;background:var(--t3)}
-.ix-gi.ix-d{background:var(--sheet);border:1px solid var(--rule)}
+/* Grille bento : images seules, cadrées en cover, rangées pleines (emplacements calculés en JS) */
+#ix-gw{container-type:inline-size}
+.ix-gr{--ix-gap:6px;--ix-cn:2;--ix-ru:.9;display:grid;grid-template-columns:repeat(var(--ix-cn),minmax(0,1fr));grid-auto-flow:dense;grid-auto-rows:calc((100cqw - (var(--ix-cn) - 1)*var(--ix-gap))/var(--ix-cn)*var(--ix-ru));gap:var(--ix-gap);margin-top:16px}
+@media(min-width:768px){.ix-gr{--ix-gap:8px;--ix-cn:4;--ix-ru:.8}}
+.ix-card{min-width:0;min-height:0;transition:opacity .45s var(--e),filter .45s var(--e)}
+.ix-card>a{display:block;width:100%;height:100%}
+.ix-gi{display:block;position:relative;width:100%;height:100%;overflow:hidden;background:var(--t3)}
+.ix-gi.ix-d{background:var(--sheet)}
 .ix-gi img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.165,.84,.44,1)}
-.ix-gi.ix-w img{object-position:center 15%}
-.ix-gm{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:2px;margin-top:8px;align-items:baseline}
-.ix-gn{font-size:12px;line-height:16px;font-variant-numeric:tabular-nums}
-.ix-gt{font-family:var(--s);font-weight:500;font-size:18px;line-height:22px;letter-spacing:-.015em;text-transform:uppercase}
-.ix-gt .rl{white-space:nowrap}
-.ix-gc{grid-column:2;font-size:12px;line-height:16px;color:var(--ix-dim)}
 @media(hover:hover){
  .ix-card>a:hover .ix-gi img{transform:scale(1.04)}
  .ix-gr:has(.ix-card:hover) .ix-card:not(:hover){opacity:.4;filter:blur(1.5px)}
 }
-.ix-card>a:focus-visible{outline-offset:-2px}
+.ix-card>a:focus-visible{outline-offset:-4px}
 /* Aperçu qui suit la souris */
 #ix-pv{position:fixed;left:0;top:0;z-index:4;pointer-events:none;width:var(--w,300px);height:var(--h,200px);opacity:0;transition:opacity .24s var(--e),width .45s var(--ix-eo),height .45s var(--ix-eo);will-change:transform}
 #ix-pv.ix-on{opacity:1;transition:opacity .3s var(--e),width .45s var(--ix-eo),height .45s var(--ix-eo)}
@@ -859,7 +855,7 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
       </div>
     </div>
   </div>
-  <ul class="ix-gr" id="ix-gr" aria-label="Projets et ateliers en grille" hidden></ul>
+  <div id="ix-gw"><ul class="ix-gr" id="ix-gr" aria-label="Projets et ateliers en grille" hidden></ul></div>
   <div id="ix-pv" aria-hidden="true"><div class="ix-sc"></div></div>
 </section>
 
@@ -1239,11 +1235,9 @@ rowsEl.innerHTML=D.map(p=>{const c=p.cv,meta=[p.lieu,p.yr,p.m2?p.m2+' m²':''].f
  `<span class="ix-c-l" role="cell">${p.lieu||NR}</span>`+
  `<span class="ix-c-y" role="cell">${p.yr||NR}</span>`+
  `<span class="ix-c-m" role="cell">${p.m2?`<span class="ix-cote" style="--q:${p.m2/MAXM}" aria-hidden="true"></span><b>${p.m2}</b>`:NR}</span></div>`}).join('');
-const BIG={'eclipse':'ix-xl','espejo-de-salar':'ix-w2','provennica':'ix-w2'};
 gr.innerHTML=D.map(p=>{const c=p.cv;
- return `<li class="ix-card ${BIG[p.s]||''}" data-s="${p.s}"><a class="hv" href="#/projet/${p.s}"><span class="ix-gi${cls(c)}" style="aspect-ratio:${R(c)}"><img src="${AS+c.f}" alt="" loading="lazy" decoding="async" width="${c.w}" height="${c.h}"></span>`+
- `<span class="ix-gm"><span class="ix-gn">${p.n}</span><span class="ix-gt"><span data-roll>${p.t}</span></span><span class="ix-gc">${p.cat}${p.yr?', '+p.yr:''}</span></span></a></li>`}).join('');
-rollAll(rowsEl);rollAll(gr);
+ return `<li class="ix-card" data-s="${p.s}"><a class="hv" href="#/projet/${p.s}" aria-label="${p.t}"><span class="ix-gi${cls(c)}"><img src="${AS+c.f}" alt="" loading="lazy" decoding="async" width="${c.w}" height="${c.h}"></span></a></li>`}).join('');
+rollAll(rowsEl);
 const rowOf=s=>rowsEl.querySelector(`[data-s="${s}"]`),cardOf=s=>gr.querySelector(`[data-s="${s}"]`);
 
 /* Texte de présentation, tiré des dates réelles */
@@ -1260,7 +1254,11 @@ function order(){const g=VAL[X.k];
   const r=typeof x==='string'?x.localeCompare(y,'fr',{sensitivity:'base'}):x-y;return r?r*X.dir:a.i-b.i})}
 
 function moveInd(){$$('.ix-grp',sec).forEach(g=>{const ind=g.querySelector('.ix-ind'),b=g.querySelector('[aria-pressed="true"] .ix-lb');if(!ind||!b)return;const a=g.getBoundingClientRect(),r=b.getBoundingClientRect();ind.style.transform=`translateX(${(r.left-a.left).toFixed(1)}px) scaleX(${r.width.toFixed(1)})`})}
-function layout(){if(gr.hidden)return;$$('.ix-card',gr).forEach(c=>{if(!c.hidden)c.style.gridRowEnd='span '+Math.ceil(c.firstElementChild.offsetHeight/8)})}
+/* Emplacements bento : [colonne, rangée, largeur, hauteur], chaque gabarit remplit sa grille sans trou */
+const TPL={4:{9:[[1,1,2,2],[3,1,1,2],[4,1,1,1],[4,2,1,1],[1,3,1,2],[2,3,2,2],[4,3,1,2],[1,5,2,2],[3,5,2,2]],7:[[1,1,2,2],[3,1,1,1],[4,1,1,2],[3,2,1,1],[1,3,1,2],[2,3,2,2],[4,3,1,2]],5:[[1,1,2,2],[3,1,1,2],[4,1,1,2],[1,3,3,2],[4,3,1,2]],2:[[1,1,3,3],[4,1,1,3]]},
+ 2:{9:[[1,1,2,2],[1,3,1,2],[2,3,1,1],[2,4,1,1],[1,5,2,1],[1,6,1,2],[2,6,1,1],[2,7,1,1],[1,8,2,2]],7:[[1,1,2,2],[1,3,1,2],[2,3,1,1],[2,4,1,1],[1,5,2,1],[1,6,1,2],[2,6,1,2]],5:[[1,1,2,2],[1,3,1,2],[2,3,1,1],[2,4,1,1],[1,5,2,2]],2:[[1,1,2,2],[1,3,2,2]]}};
+function layout(){if(gr.hidden)return;const cn=innerWidth>=768?4:2,cs=$$('.ix-card',gr).filter(c=>!c.hidden),t=(TPL[cn]||{})[cs.length];
+ cs.forEach((c,i)=>{const q=t&&t[i];c.style.gridArea=q?`${q[1]} / ${q[0]} / span ${q[3]} / span ${q[2]}`:''})}
 
 function after(L,say){
  const sum=L.reduce((a,p)=>a+p.m2,0),n=L.length;
