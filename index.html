@@ -216,8 +216,20 @@ html.intro .frame>*,html.intro .fiche,html.intro .cart4,html.intro .counter,html
 .ix-tg[aria-pressed="true"]{color:var(--ink)}
 .ix-ar{display:inline-block;width:10px;font-size:12px}
 .ix-ind{position:absolute;left:0;bottom:11px;width:1px;height:1px;background:var(--ink);transform-origin:0 0;transition:transform .5s var(--ix-eo);pointer-events:none}
-.ix-cnt{min-height:44px;display:flex;align-items:center;font-variant-numeric:tabular-nums;margin-left:auto}
-.ix-srt{display:flex}
+.ix-cnt{min-height:44px;display:none;align-items:center;font-variant-numeric:tabular-nums;margin-left:auto}
+@media(min-width:768px){.ix-cnt{display:flex}}
+.ix-tog{position:relative;order:2;margin-left:auto;width:67px;height:32px;border:1.5px solid var(--ink);border-radius:16px;background:var(--paper);flex:none}
+.ix-tog::after{content:"";position:absolute;inset:-7px -6px}
+@media(min-width:768px){.ix-tog{margin-left:16px}}
+.ix-tog .ix-knob{position:absolute;left:2px;top:2px;width:25px;height:25px;border-radius:50%;background:var(--ink);transition:transform .6s cubic-bezier(.34,1.7,.5,1)}
+.ix-tog[aria-checked="true"] .ix-knob{transform:translateX(35px)}
+.ix-tog svg{position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;pointer-events:none;transition:color .3s var(--e)}
+.ix-tog .ix-i1{left:8px;color:var(--paper)}.ix-tog .ix-i2{right:8px;color:var(--ink)}
+.ix-tog[aria-checked="true"] .ix-i1{color:var(--ink)}.ix-tog[aria-checked="true"] .ix-i2{color:var(--paper)}
+@media(hover:hover){.ix-tog:hover .ix-knob{transform:scale(1.06)}.ix-tog[aria-checked="true"]:hover .ix-knob{transform:translateX(35px) scale(1.06)}}
+.ix-tog:active .ix-knob{width:29px}
+.ix-tog[aria-checked="true"]:active .ix-knob{width:29px;margin-left:-4px}
+.ix-srt{display:flex;order:3;flex-basis:100%}
 @media(min-width:768px){.ix-srt{display:none}}
 .ix-v-g .ix-srt{display:none!important}
 #p-index{padding-top:68px!important}
@@ -815,11 +827,6 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
       <button type="button" class="ix-tg hv" data-f="ateliers" aria-pressed="false"><span class="ix-lb" data-roll>Ateliers</span></button>
       <span class="ix-ind" aria-hidden="true"></span>
     </div>
-    <div class="ix-grp" role="group" aria-label="Vue">
-      <button type="button" class="ix-tg hv" data-iv="liste" aria-pressed="true"><span class="ix-lb" data-roll>Liste</span></button>
-      <button type="button" class="ix-tg hv" data-iv="grille" aria-pressed="false"><span class="ix-lb" data-roll>Grille</span></button>
-      <span class="ix-ind" aria-hidden="true"></span>
-    </div>
     <div class="ix-grp ix-srt" role="group" aria-label="Trier">
       <span class="ix-lab ix-dim" aria-hidden="true">Trier</span>
       <button type="button" class="ix-tg hv" data-k="n" aria-pressed="true">N°<span class="ix-ar" aria-hidden="true"></span></button>
@@ -828,6 +835,11 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
       <button type="button" class="ix-tg hv" data-k="t" aria-pressed="false">Nom<span class="ix-ar" aria-hidden="true"></span></button>
     </div>
     <p class="ix-cnt mini ix-dim" id="ix-cnt"></p>
+    <button type="button" class="ix-tog" id="ix-tog" role="switch" aria-checked="false" aria-label="Vue grille">
+      <span class="ix-knob"></span>
+      <svg class="ix-i1" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 3.5h16M1 9h16M1 14.5h16"/></svg>
+      <svg class="ix-i2" viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="1.5" width="6" height="6"/><rect x="10.5" y="1.5" width="6" height="6"/><rect x="1.5" y="10.5" width="6" height="6"/><rect x="10.5" y="10.5" width="6" height="6"/></svg>
+    </button>
   </div>
 
   <div class="ix-tb" id="ix-tb" role="table" aria-label="Index des projets et des ateliers d’Enzo Martin" aria-describedby="ix-isum">
@@ -1253,6 +1265,7 @@ function order(){const g=VAL[X.k];
   if(x==null&&y==null)return a.i-b.i;if(x==null)return 1;if(y==null)return -1;
   const r=typeof x==='string'?x.localeCompare(y,'fr',{sensitivity:'base'}):x-y;return r?r*X.dir:a.i-b.i})}
 
+const syncTog=()=>$('#ix-tog').setAttribute('aria-checked',String(X.v==='grille'));
 function moveInd(){$$('.ix-grp',sec).forEach(g=>{const ind=g.querySelector('.ix-ind'),b=g.querySelector('[aria-pressed="true"] .ix-lb');if(!ind||!b)return;const a=g.getBoundingClientRect(),r=b.getBoundingClientRect();ind.style.transform=`translateX(${(r.left-a.left).toFixed(1)}px) scaleX(${r.width.toFixed(1)})`})}
 /* Emplacements bento : [colonne, rangée, largeur, hauteur], chaque gabarit remplit sa grille sans trou */
 const TPL={4:{9:[[1,1,2,2],[3,1,1,2],[4,1,1,1],[4,2,1,1],[1,3,1,2],[2,3,2,2],[4,3,1,2],[1,5,2,2],[3,5,2,2]],7:[[1,1,2,2],[3,1,1,1],[4,1,1,2],[3,2,1,1],[1,3,1,2],[2,3,2,2],[4,3,1,2]],5:[[1,1,2,2],[3,1,1,2],[4,1,1,2],[1,3,3,2],[4,3,1,2]],2:[[1,1,3,3],[4,1,1,3]]},
@@ -1266,7 +1279,7 @@ function after(L,say){
  $('#ix-tf-n').textContent=`${n} ${n>1?'entrées':'entrée'}`;
  $('#ix-tf-m').textContent=sum?`${sum} m² renseignés`:'';
  $$('[data-f]',sec).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===X.f)));
- $$('[data-iv]',sec).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.iv===X.v)));
+ syncTog();
  $$('[data-k]',sec).forEach(b=>{const on=b.dataset.k===X.k,a=b.querySelector('.ix-ar'),h=b.closest('[role="columnheader"]');
   if(h)h.setAttribute('aria-sort',on?(X.dir>0?'ascending':'descending'):'none');else b.setAttribute('aria-pressed',String(on));
   if(a)a.textContent=on?(X.dir>0?'↑':'↓'):(h?(DEF[b.dataset.k]>0?'↑':'↓'):'')});
@@ -1302,17 +1315,17 @@ async function setView(v,anim){
  if(v===X.v&&anim)return;const t=++vtok,out=X.v==='liste'?tb:gr,inn=v==='liste'?tb:gr;
  try{sessionStorage.setItem('ix-view',v)}catch(e){}
  setOn(null);
- if(anim&&!RM){X.v=v;$$('[data-iv]',sec).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.iv===v)));moveInd();
+ if(anim&&!RM){X.v=v;syncTog();moveInd();
   await out.animate([{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(6px)'}],{duration:200,easing:E,fill:'forwards'}).finished.catch(()=>{});if(t!==vtok)return;
   out.getAnimations().forEach(a=>a.cancel())}
  X.v=v;tb.hidden=v!=='liste';gr.hidden=v!=='grille';sec.classList.toggle('ix-v-g',v==='grille');
- $$('[data-iv]',sec).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.iv===v)));
+ syncTog();
  if(v==='grille')layout();moveInd();
  if(anim&&!RM)inn.animate([{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)'}],{duration:380,easing:EO})}
 
 sec.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.f){if(b.dataset.f===X.f)return;X.f=b.dataset.f;apply()}
- else if(b.dataset.iv)setView(b.dataset.iv,true)
+ else if(b.id==='ix-tog')setView(X.v==='liste'?'grille':'liste',true)
  else if(b.dataset.k){const k=b.dataset.k;if(X.k===k)X.dir*=-1;else{X.k=k;X.dir=DEF[k]}apply()}});
 
 /* Survol de la liste : la ligne prend sa couleur, les autres se floutent, l'aperçu suit la souris */
