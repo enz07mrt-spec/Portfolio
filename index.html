@@ -729,6 +729,23 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
 #p-about .ea-face2>*{position:absolute;inset:0;width:100%;height:100%}
 #p-about .ea-av.open .ea-face2{transform:rotate(-3deg) translateY(4px)}
 #p-about .ea-ico{top:42%!important}
+/* ===== Yeux vivants (début CSS) ===== */
+#p-about .ea-face2 .ea-eyes{overflow:visible;pointer-events:none}
+#p-about .ea-face2 .ea-eye{animation:none}
+#p-about .ea-face2 .ea-hit{pointer-events:none}
+#p-about .ea-face2 .ea-hit path{fill:transparent;pointer-events:all}
+.ea-tip{position:fixed;left:0;top:0;z-index:9998;pointer-events:none;will-change:transform}
+.ea-tip span{position:relative;display:block;width:max-content;max-width:11.5em;padding:.6em .8em .66em;background:#111;color:#F2F2F0;font-family:var(--s,"Familjen Grotesk"),"Archivo",Helvetica,Arial,sans-serif;font-size:clamp(28px,2.5vw,34px);line-height:1.04;font-weight:500;letter-spacing:-.02em;border-radius:0;opacity:0;transform:scale(.72);transform-origin:0 100%;transition:opacity .16s var(--e),transform .22s var(--e)}
+.ea-tip span::after{content:"";position:absolute;left:0;bottom:-17px;border-style:solid;border-width:18px 22px 0 0;border-color:#111 transparent transparent transparent}
+.ea-tip.fx span{transform-origin:100% 100%}
+.ea-tip.fx span::after{left:auto;right:0;border-width:18px 0 0 22px}
+.ea-tip.fy span{transform-origin:0 0}
+.ea-tip.fy span::after{bottom:auto;top:-17px;border-width:18px 0 0 22px;border-color:transparent transparent transparent #111}
+.ea-tip.fy.fx span{transform-origin:100% 0}
+.ea-tip.fy.fx span::after{border-width:0 0 18px 22px;border-color:transparent transparent #111 transparent}
+.ea-tip.on span{opacity:1;transform:none;transition:opacity .2s var(--e),transform .55s cubic-bezier(.34,1.7,.56,1)}
+@media (prefers-reduced-motion:reduce){.ea-tip span{transform:none!important;transition:opacity .15s linear!important}}
+/* ===== Yeux vivants (fin CSS) ===== */
 /* À propos v2 (26 oct.) */
 .ea-ph{position:fixed!important;inset:0!important;display:grid!important;place-items:center!important;z-index:6000!important}.ea-ph[hidden]{display:none!important}
 #p-about{font-size:12px;line-height:16px}
@@ -887,8 +904,18 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
     <div class="ea-av" id="av" role="button" tabindex="0" aria-expanded="false" aria-label="Avatar d'Enzo : cliquez pour voir ce qu'il a en tête">
       <div class="ea-face2" aria-hidden="true">
         <img src="assets/enzo/avatar-fond.png" alt="" width="627" height="627" decoding="async">
-        <svg viewBox="0 0 627 627" class="ea-eyes"><g class="ea-eye"><g class="ea-pu"><ellipse cx="268.5" cy="272" rx="9.5" ry="11" fill="#111"/></g></g><g class="ea-eye"><g class="ea-pu"><ellipse cx="188.5" cy="284" rx="6.5" ry="11.5" fill="#111"/></g></g></svg>
+        <svg viewBox="0 0 627 627" class="ea-eyes">
+          <defs>
+            <clipPath id="ea-clr"><path d="M257.5 264 L260 259.5 L264 258 L270 257.3 L276 257 L282 257 L288 257.5 L292 258.5 L296 260 L300 261.5 L304 263.5 L308 265.8 L312 267.6 L316 268.6 L320 270.5 L316 272.2 L312 274 L308 275.8 L304 277.6 L300 279.2 L296 280.8 L292 282.8 L288 283.6 L282 284 L276 283.8 L270 283.3 L264 282 L260 279 Z"/></clipPath>
+            <clipPath id="ea-cll"><path d="M180.5 279 L181.5 275.5 L183.5 272.5 L187 271.3 L192 271 L197 271.3 L201 272.3 L204 273.5 L207 275.5 L210 279.5 L210 281 L208 286.5 L206 291 L204 294.5 L201 298.5 L197 300.5 L192 301.5 L187 300.5 L184.5 297.5 L181.5 290.5 Z"/></clipPath>
+            <clipPath id="ea-cpr"><ellipse class="ea-pc" rx="10" ry="11.5" transform="translate(280.5 270)"/></clipPath>
+            <clipPath id="ea-cpl"><ellipse class="ea-pc" rx="6.8" ry="12" transform="translate(194.5 283.5)"/></clipPath>
+          </defs>
+          <g class="ea-eye" clip-path="url(#ea-clr)"><ellipse class="ea-pu" rx="10" ry="11.5" fill="#111" transform="translate(280.5 270)"/><circle class="ea-gl" cx="277" cy="265.8" r="2.7" fill="#fff" clip-path="url(#ea-cpr)"/></g>
+          <g class="ea-eye" clip-path="url(#ea-cll)"><ellipse class="ea-pu" rx="6.8" ry="12" fill="#111" transform="translate(194.5 283.5)"/><circle class="ea-gl" cx="192.4" cy="279.2" r="1.8" fill="#fff" clip-path="url(#ea-cpl)"/></g>
+        </svg>
         <img src="assets/enzo/avatar-traits.png" alt="" width="627" height="627" decoding="async">
+        <svg viewBox="0 0 627 627" class="ea-hit"><path data-cur d="M166 226 C196 198 292 182 352 206 C372 240 386 276 384 316 C380 362 360 402 322 430 C290 446 250 452 222 450 C198 420 184 372 172 318 C166 288 162 254 166 226 Z"/></svg>
       </div>
       <div class="ea-ico"><div class="ea-it" style="--i:0"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#F4A8BB" transform="translate(-2.5 2.5)" d="M4 36 L4 4 L14 4 L14 26 L36 26 L36 36 Z"/><path class="ea-s" d="M4 36 L4 4 L14 4 L14 26 L36 26 L36 36 Z M14 18 L19 18 M14 11 L19 11 M21 26 L21 21 M28 26 L28 21"/></svg></span></div><div class="ea-it" style="--i:1"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#8EC5EA" transform="translate(-2.5 2.5)" d="M20 3 L36 12 L36 29 L20 38 L4 29 L4 12 Z"/><path class="ea-s" d="M20 3 L36 12 L36 29 L20 38 L4 29 L4 12 Z M4 12 L20 21 L36 12 M20 21 L20 38"/></svg></span></div><div class="ea-it" style="--i:2"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#F09A2A" transform="translate(-2.5 2.5)" d="M4 38 L4 18 C4 9 11 2 20 2 C29 2 36 9 36 18 L36 38 L28 38 L28 19 C28 14 24 10 20 10 C16 10 12 14 12 19 L12 38 Z"/><path class="ea-s" d="M4 38 L4 18 C4 9 11 2 20 2 C29 2 36 9 36 18 L36 38 L28 38 L28 19 C28 14 24 10 20 10 C16 10 12 14 12 19 L12 38 Z"/></svg></span></div><div class="ea-it" style="--i:3"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#F7D04A" transform="translate(-2.5 2.5)" d="M10 4 L30 4 L25 18 L15 18 Z"/><path class="ea-s" d="M10 4 L30 4 L25 18 L15 18 Z M20 18 L20 26 M8 34 L13 28 M32 34 L27 28 M20 38 L20 32"/></svg></span></div><div class="ea-it" style="--i:4"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#8EC5EA" transform="translate(-2.5 2.5)" d="M2 26 C9 19 13 19 20 26 C27 33 31 33 38 26 L38 38 L2 38 Z"/><path class="ea-s" d="M2 24 C9 17 13 17 20 24 C27 31 31 31 38 24 M2 12 C9 5 13 5 20 12 C27 19 31 19 38 12"/></svg></span></div><div class="ea-it" style="--i:5"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#E8452C" transform="translate(-2.5 2.5)" d="M2 20 L38 6 L28 36 L19 24 Z"/><path class="ea-s" d="M2 20 L38 6 L28 36 L19 24 Z M19 24 L38 6"/></svg></span></div><div class="ea-it" style="--i:6"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#3FA055" transform="translate(-2.5 2.5)" d="M6 32 L28 10 L34 16 L12 38 L4 38 Z"/><path class="ea-s" d="M6 32 L28 10 L34 16 L12 38 L4 38 Z M24 14 L30 20 M28 10 L32 6 L38 12 L34 16"/></svg></span></div><div class="ea-it" style="--i:7"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#F4A8BB" transform="translate(-2.5 2.5)" d="M4 6 L36 6 L36 28 L4 28 Z"/><path class="ea-s" d="M4 6 L36 6 L36 28 L4 28 Z M13 38 L20 28 L27 38 M11 12 L18 20 M29 12 L22 20"/></svg></span></div><div class="ea-it ea-ph-o" style="--i:8" role="button" tabindex="-1" aria-label="Voir les photos d'Enzo"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#F7D04A" transform="translate(-2.5 2.5)" d="M6 4 L34 4 L34 38 L6 38 Z"/><path class="ea-s" d="M6 4 L34 4 L34 38 L6 38 Z M10 8 L30 8 L30 28 L10 28 Z M14 22 L19 16 L23 20 L26 17 L30 22"/></svg></span></div></div>
     </div>
@@ -1467,10 +1494,94 @@ function loop(t){raf=0;amt+=((on?1:0)-amt)*(RMa?1:.06);const W=av.offsetWidth,rx
   const x=Math.cos(a)*rx*amt,y=(Math.sin(a)*ry+bob)*amt+(1-amt)*8;it.style.zIndex=Math.sin(a)>.25?'0':'3';it.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(rot*amt).toFixed(2)}deg) scale(${(.15+.85*amt).toFixed(3)})`});
  if(on||amt>.002)raf=requestAnimationFrame(loop)}
 av.addEventListener('click',e=>{if(e.target.closest('.ea-ph-o')){open();return}if(e.target.closest('.ea-it'))return;set(!on)});
-/* Les yeux suivent la souris */
-const pus=[...av.querySelectorAll('.ea-pu')];let ex=0,ey=0,tx=0,ty=0,er=0;
-addEventListener('pointermove',e=>{const r=av.getBoundingClientRect(),cx=r.left+r.width*.5,cy=r.top+r.height*.46,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/260);tx=dx/d*9*k;ty=dy/d*6*k;if(!er)er=requestAnimationFrame(eyes)},{passive:true});
-function eyes(){er=0;ex+=(tx-ex)*(RMa?1:.16);ey+=(ty-ey)*(RMa?1:.16);pus.forEach(g=>g.setAttribute('transform',`translate(${ex.toFixed(2)} ${ey.toFixed(2)})`));if(Math.abs(tx-ex)>.02||Math.abs(ty-ey)>.02)er=requestAnimationFrame(eyes)}
+/* ===== Yeux vivants (début JS) ===== */
+{
+const av=document.getElementById('av');
+if(av){
+const RMe=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg=av.querySelector('.ea-eyes'),hit=av.querySelector('.ea-hit path');
+/* Par œil (repère 627, mesuré sur enzo.png) :
+   c = centre du regard (milieu de la zone utile) ; a = portée vers [gauche, droite, haut, bas] ;
+   y0 + r = zone où peut aller le centre de la pupille (une ligne tous les 0,5 px : x mini, x maxi) — calculée pour que
+   80 % de la pupille reste visible et qu'elle ne soit coupée que par un trait dessiné (paupière, contour), jamais dans le vide ;
+   m = marge à droite (là où la paupière basse n'est plus dessinée) ; g = reflet : décalage dans la pupille et part du mouvement qu'il suit (0 = fixe, 1 = collé à la pupille). */
+const EYES=[
+ {c:[280.5,270],a:[12.5,14,6.5,9],m:2.5,g:[-3.5,-4.2,.85],y0:263,
+  r:[269,286,268,288,267,290,267,292.5,267,294,267,295,267.5,296.5,267.5,297.5,267.5,299,267.5,299.5,268,299,268,298,268,296.5,268,295.5,268,294.5,268,293.5,268.5,292.5,268.5,291,268.5,290,269,289.5,269,289,269,288.5,269.5,287.5,270,287,270,287,270,287,270.5,286,271,286,271,286,271,285,273,285]},
+ {c:[194.5,283.5],a:[9,5.5,5.5,6.5],m:0,g:[-2.1,-4.3,.85],y0:277.5,
+  r:[187.5,198,187,199.5,186.5,201,186.5,202,186.5,202.5,186,203,186,203,185.5,203,185.5,203.5,185,203.5,185,203.5,185,203.5,185,203.5,185,203.5,185,204,185,203.5,185,203.5,185,203.5,185,203.5,185,203,185.5,203,185.5,202.5,186.5,202.5,188.5,202,190,202,190.5,194]}];
+const pus=svg.querySelectorAll('.ea-pu'),pcs=svg.querySelectorAll('.ea-pc'),gls=svg.querySelectorAll('.ea-gl');
+EYES.forEach((E,i)=>{E.pu=pus[i];E.pc=pcs[i];E.gl=gls[i];E.p=[0,0];E.v=[0,0];E.s=1;E.sv=0;E.gx=+E.gl.getAttribute('cx');E.gy=+E.gl.getAttribute('cy')});
+/* Ramène un décalage dans la zone : la hauteur d'abord (pour que « en bas » se lise encore), puis la largeur permise à cette hauteur */
+const fit=(E,ox,oy)=>{const n=E.r.length/2-1,y=Math.min(Math.max(E.c[1]+oy,E.y0),E.y0+n/2),k=Math.round((y-E.y0)*2),x=Math.min(Math.max(E.c[0]+ox,E.r[k*2]),E.r[k*2+1]-E.m);return[x-E.c[0],y-E.c[1]]};
+const draw=E=>{const x=E.c[0]+E.p[0],y=E.c[1]+E.p[1],t=`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${E.s.toFixed(3)})`;
+ E.pu.setAttribute('transform',t);E.pc.setAttribute('transform',t);
+ /* Reflet : la lumière vient d'en haut à gauche, il ne suit que 85 % du mouvement : il dérive à peine vers la lumière, sans sortir de la pupille de la pupille */
+ E.gl.setAttribute('cx',(E.gx+E.p[0]*E.g[2]).toFixed(2));E.gl.setAttribute('cy',(E.gy+E.p[1]*E.g[2]).toFixed(2))};
+EYES.forEach(draw);
+let hov=false;
+if(!RMe){
+let mode='home',px=0,py=0,lastMove=performance.now(),touchT=0,idleG=[0,0],idleNext=0,raf=0,last=0,visible=true;
+const now=()=>performance.now();
+/* Direction du regard d'un œil vers (x, y), depuis son propre centre à l'écran.
+   Atténuation : |g| = dist / hypot(dist, D), D = 0,22 × largeur de l'avatar (≈ 84 px) : 0,5 à 50 px, 0,9 à 175 px, 0,97 à 340 px. */
+const aim=(E,x,y)=>{const r=svg.getBoundingClientRect(),cx=r.left+E.c[0]/627*r.width,cy=r.top+E.c[1]/627*r.height,dx=x-cx,dy=y-cy,h=Math.hypot(dx,dy,r.width*.22);return[dx/h,dy/h]};
+/* g (disque unité) → décalage : portée propre à chaque côté, puis limite réelle de l'œil dans cette direction */
+const off=(E,g)=>fit(E,g[0]*(g[0]<0?E.a[0]:E.a[1]),g[1]*(g[1]<0?E.a[2]:E.a[3]));
+addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&!e.isPrimary)return;px=e.clientX;py=e.clientY;mode=e.pointerType==='mouse'?'track':'touch';lastMove=touchT=now();wake()},{passive:true});
+addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;px=e.clientX;py=e.clientY;mode='touch';lastMove=touchT=now();wake()},{passive:true});
+document.documentElement.addEventListener('mouseleave',()=>{mode='home';lastMove=now();wake()});
+addEventListener('blur',()=>{mode='home';lastMove=now();wake()});
+const tick=t=>{raf=0;const dt=Math.min(.05,last?(t-last)/1000:.016);last=t;
+ if(mode==='touch'&&t-touchT>1600)mode='home';
+ const still=t-lastMove,idle=mode==='track'&&still>2500||mode==='home'&&still>5000;
+ /* Errance : petits regards autour du dernier point visé, parfois un coup d'œil plus large */
+ if(idle&&t>idleNext){const b=mode==='home'?[0,0]:aim(EYES[0],px,py),big=Math.random()<.2,a=Math.random()*Math.PI*2,r=big?.45+Math.random()*.3:.1+Math.random()*.18;
+  idleG=[b[0]*.75+Math.cos(a)*r,b[1]*.75+Math.sin(a)*r*.8];idleNext=t+(big?800+Math.random()*900:1400+Math.random()*1800)}
+ if(!idle)idleNext=0;
+ /* Ressort léger : vif et bien amorti en suivi, plus doux en errance et pour revenir au centre */
+ const K=mode==='home'?40:idle?60:170,C=2*Math.sqrt(K)*(mode==='home'?1:.88);let moving=false;
+ EYES.forEach(E=>{let g=idle?idleG:mode==='home'?[0,0]:aim(E,px,py);const m=Math.hypot(g[0],g[1]);if(m>1)g=[g[0]/m,g[1]/m];
+  const tg=off(E,g);
+  for(let j=0;j<2;j++){E.v[j]+=((tg[j]-E.p[j])*K-E.v[j]*C)*dt;E.p[j]+=E.v[j]*dt;if(Math.abs(tg[j]-E.p[j])>.01||Math.abs(E.v[j])>.02)moving=true}
+  /* Pupille un peu dilatée (×1,1) quand on survole le visage */
+  const st=hov?1.1:1;E.sv+=((st-E.s)*120-E.sv*2*Math.sqrt(120)*.8)*dt;E.s+=E.sv*dt;if(Math.abs(st-E.s)>.001||Math.abs(E.sv)>.01)moving=true;
+  draw(E)});
+ if(visible&&(moving||idle||mode!=='home'||still<6000))raf=requestAnimationFrame(tick)};
+const wake=()=>{if(!raf&&visible){last=0;raf=requestAnimationFrame(tick)}};
+av.addEventListener('ea-wake',wake);
+/* Ne tourne que quand l'avatar est à l'écran */
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{visible=es[es.length-1].isIntersecting;if(visible)wake()}).observe(av);
+wake();
+}
+/* Bulle au survol du visage : grande, en Familjen Grotesk, jamais sur les yeux ni hors de l'écran */
+const tip=document.createElement('div');tip.className='ea-tip';tip.setAttribute('aria-hidden','true');tip.innerHTML='<span>Tu veux savoir ce que j’ai dans la tête&nbsp;?</span>';document.body.appendChild(tip);
+const tsp=tip.firstChild;
+let tOn=false,armed=true,mx=0,my=0,bx=0,by=0,traf=0,tlast=0,fx=false,fy=false;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+/* Côté : vers l'extérieur du visage ; au-dessus du curseur s'il est plus haut que les yeux, en dessous sinon ; retournée si elle sort de l'écran */
+const side=(x,y)=>{const r=av.getBoundingClientRect(),w=tsp.offsetWidth,h=tsp.offsetHeight+18,G=26,M=12;
+ let ax=x<r.left+r.width*.5,ay=y>r.top+r.height*.445;
+ if(ax&&x-G-w<M)ax=false;else if(!ax&&x+G+w>innerWidth-M)ax=true;
+ if(ay&&y+G+h>innerHeight-M)ay=false;else if(!ay&&y-G-h<M)ay=true;
+ if(ax!==fx||ay!==fy){fx=ax;fy=ay;tip.classList.toggle('fx',fx);tip.classList.toggle('fy',fy)}};
+const place=(x,y)=>{const w=tsp.offsetWidth,h=tsp.offsetHeight,G=26,M=12;
+ let l=fx?x-G-w:x+G,tp=fy?y+G+18:y-G-18-h;l=Math.min(Math.max(M,l),innerWidth-M-w);tp=Math.min(Math.max(M,tp),innerHeight-M-h);
+ tip.style.transform=`translate3d(${l.toFixed(1)}px,${tp.toFixed(1)}px,0)`};
+const tloop=t=>{traf=0;const dt=Math.min(.05,tlast?(t-tlast)/1000:.016);tlast=t;const k=RMe?1:1-Math.exp(-dt*10);bx+=(mx-bx)*k;by+=(my-by)*k;side(mx,my);place(bx,by);
+ if(tOn||Math.abs(mx-bx)+Math.abs(my-by)>.3)traf=requestAnimationFrame(tloop)};
+const show=o=>{o=o&&armed&&!av.classList.contains('open');if(o===tOn)return;tOn=o;hov=o;av.dispatchEvent(new Event('ea-wake'));tip.classList.toggle('on',o);if(o&&!traf){tlast=0;traf=requestAnimationFrame(tloop)}};
+if(fine&&hit){
+ hit.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;if(!tOn){bx=mx=e.clientX;by=my=e.clientY;side(mx,my);place(bx,by)}show(true)});
+ hit.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!tOn)show(true)},{passive:true});
+ hit.addEventListener('pointerleave',()=>{armed=true;show(false)});
+ av.addEventListener('pointerdown',()=>{armed=false;show(false)});
+ av.addEventListener('keydown',()=>show(false));
+ new MutationObserver(()=>{if(av.classList.contains('open'))show(false)}).observe(av,{attributes:true,attributeFilter:['class']});
+}
+}
+}
+/* ===== Yeux vivants (fin JS) ===== */
 av.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(!on)}});
 const open=()=>{ph.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>ph.classList.add('on')));setTimeout(()=>ph.querySelector('.ea-ph-x').focus(),300)};
 const close=()=>{ph.classList.remove('on');setTimeout(()=>{ph.hidden=true;av.focus()},450)};
