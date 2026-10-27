@@ -216,11 +216,8 @@ html.intro .frame>*,html.intro .fiche,html.intro .cart4,html.intro .counter,html
 .ix-tg[aria-pressed="true"]{color:var(--ink)}
 .ix-ar{display:inline-block;width:10px;font-size:12px}
 .ix-ind{position:absolute;left:0;bottom:11px;width:1px;height:1px;background:var(--ink);transform-origin:0 0;transition:transform .5s var(--ix-eo);pointer-events:none}
-.ix-cnt{min-height:44px;display:none;align-items:center;font-variant-numeric:tabular-nums;margin-left:auto}
-@media(min-width:768px){.ix-cnt{display:flex}}
 .ix-tog{position:relative;order:2;margin-left:auto;width:67px;height:32px;border:1.5px solid var(--ink);border-radius:16px;background:var(--paper);flex:none}
 .ix-tog::after{content:"";position:absolute;inset:-7px -6px}
-@media(min-width:768px){.ix-tog{margin-left:16px}}
 .ix-tog .ix-knob{position:absolute;left:2px;top:2px;width:25px;height:25px;border-radius:50%;background:var(--ink);transition:transform .6s cubic-bezier(.34,1.7,.5,1)}
 .ix-tog[aria-checked="true"] .ix-knob{transform:translateX(35px)}
 .ix-tog svg{position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;pointer-events:none;transition:color .3s var(--e)}
@@ -293,15 +290,14 @@ html:not(.fine) .ix-th .ix-c-i,html:not(.fine) .ix-tf .ix-c-i{display:block;heig
  .ix-tf,html:not(.fine) .ix-tf{display:flex;justify-content:space-between;align-items:center;padding:0 12px}
  .ix-tf>span:empty,.ix-tf .ix-c-i{display:none!important}
 }
-/* Grille bento : images seules, cadrées en cover, rangées pleines (emplacements calculés en JS) */
-#ix-gw{container-type:inline-size}
-.ix-gr{--ix-gap:6px;--ix-cn:2;--ix-ru:.9;display:grid;grid-template-columns:repeat(var(--ix-cn),minmax(0,1fr));grid-auto-flow:dense;grid-auto-rows:calc((100cqw - (var(--ix-cn) - 1)*var(--ix-gap))/var(--ix-cn)*var(--ix-ru));gap:var(--ix-gap);margin-top:16px}
-@media(min-width:768px){.ix-gr{--ix-gap:8px;--ix-cn:4;--ix-ru:.8}}
-.ix-card{min-width:0;min-height:0;transition:opacity .45s var(--e),filter .45s var(--e)}
+/* Grille « justified rows » : images entières à leur ratio, rangées de largeur exacte (positions calculées en JS) */
+.ix-gr{position:relative;margin-top:16px}
+.ix-card{position:absolute;min-width:0;min-height:0;transition:opacity .45s var(--e),filter .45s var(--e)}
 .ix-card>a{display:block;width:100%;height:100%}
 .ix-gi{display:block;position:relative;width:100%;height:100%;overflow:hidden;background:var(--t3)}
 .ix-gi.ix-d{background:var(--sheet)}
-.ix-gi img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.165,.84,.44,1)}
+.ix-gi.ix-d::after{content:"";position:absolute;inset:0;border:1px solid var(--rule);pointer-events:none}
+.ix-gi img{display:block;width:100%;height:100%;object-fit:contain;transition:transform 1s cubic-bezier(.165,.84,.44,1)}
 @media(hover:hover){
  .ix-card>a:hover .ix-gi img{transform:scale(1.04)}
  .ix-gr:has(.ix-card:hover) .ix-card:not(:hover){opacity:.4;filter:blur(1.5px)}
@@ -834,7 +830,6 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
       <button type="button" class="ix-tg hv" data-k="m" aria-pressed="false">Surface<span class="ix-ar" aria-hidden="true"></span></button>
       <button type="button" class="ix-tg hv" data-k="t" aria-pressed="false">Nom<span class="ix-ar" aria-hidden="true"></span></button>
     </div>
-    <p class="ix-cnt mini ix-dim" id="ix-cnt"></p>
     <button type="button" class="ix-tog" id="ix-tog" role="switch" aria-checked="false" aria-label="Vue grille">
       <span class="ix-knob"></span>
       <svg class="ix-i1" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 3.5h16M1 9h16M1 14.5h16"/></svg>
@@ -867,7 +862,7 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
       </div>
     </div>
   </div>
-  <div id="ix-gw"><ul class="ix-gr" id="ix-gr" aria-label="Projets et ateliers en grille" hidden></ul></div>
+  <ul class="ix-gr" id="ix-gr" aria-label="Projets et ateliers en grille" hidden></ul>
   <div id="ix-pv" aria-hidden="true"><div class="ix-sc"></div></div>
 </section>
 
@@ -900,7 +895,7 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
   </div>
 
   <section class="ea-cols" aria-label="En bref">
-    <div class="ea-c1"><h2>Parcours</h2><ul><li>Bachelor Architecture d’intérieur, Ynov Bordeaux, depuis 2025</li><li>Concours national Ynov × Formica, 2025</li><li>Bac général, La Rochelle, 2025</li></ul></div>
+    <div class="ea-c1"><h2>Parcours</h2><ul><li>B2 Architecture d’intérieur, Ynov Campus Bordeaux</li><li>Concours national Ynov × Formica, 2025</li><li>Bac général, La Rochelle, 2025</li></ul></div>
     <div class="ea-c2"><h2>Logiciels</h2><ul><li>ArchiCAD, AutoCAD, SketchUp</li><li>Twinmotion, Enscape</li><li>Photoshop, InDesign, Illustrator</li></ul></div>
     <div class="ea-c3"><h2>Démarche</h2><p class="ea-man">Observer un lieu pour comprendre ce qui fait son charme et son histoire.</p></div>
     <div class="ea-c4"><h2>Contact</h2><ul><li><a href="mailto:enzo.martin17@ynov.com">enzo.martin17@ynov.com</a></li><li>Bordeaux · La Rochelle</li></ul></div>
@@ -920,12 +915,12 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
 
 <section id="p-contact" class="pg" hidden aria-labelledby="h-contact">
   <h1 class="big" id="h-contact" tabindex="-1">Écrire,</h1>
-  <p class="clead" data-spring="0">Pour un stage, un projet ou une question sur un de ses travaux, écrivez à Enzo par e-mail.</p>
+  <p class="clead" data-spring="0">Pour un stage, un projet ou une question sur un de mes travaux, écrivez-moi par e-mail.</p>
   <a class="cmail hv" href="mailto:enzo.martin17@ynov.com" data-spring="1"><span data-roll>enzo.martin17@ynov.com</span></a>
   <div class="copy"><button type="button" class="u hv" id="copy"><span data-roll>Copier l’adresse</span></button><span id="copied" aria-live="polite" class="dim"></span></div>
   <dl class="ckv" data-spring="2">
     <dt>Lieux</dt><dd>Bordeaux · La Rochelle</dd>
-    <dt>Formation</dt><dd>Bachelor Architecture d’intérieur, Ynov Campus Bordeaux, depuis 2025</dd>
+    <dt>Formation</dt><dd>B2 Architecture d’intérieur, Ynov Campus Bordeaux</dd>
     <dt>Langues</dt><dd>Français, anglais (bon niveau)</dd>
   </dl>
 </section>
@@ -1267,15 +1262,22 @@ function order(){const g=VAL[X.k];
 
 const syncTog=()=>$('#ix-tog').setAttribute('aria-checked',String(X.v==='grille'));
 function moveInd(){$$('.ix-grp',sec).forEach(g=>{const ind=g.querySelector('.ix-ind'),b=g.querySelector('[aria-pressed="true"] .ix-lb');if(!ind||!b)return;const a=g.getBoundingClientRect(),r=b.getBoundingClientRect();ind.style.transform=`translateX(${(r.left-a.left).toFixed(1)}px) scaleX(${r.width.toFixed(1)})`})}
-/* Emplacements bento : [colonne, rangée, largeur, hauteur], chaque gabarit remplit sa grille sans trou */
-const TPL={4:{9:[[1,1,2,2],[3,1,1,2],[4,1,1,1],[4,2,1,1],[1,3,1,2],[2,3,2,2],[4,3,1,2],[1,5,2,2],[3,5,2,2]],7:[[1,1,2,2],[3,1,1,1],[4,1,1,2],[3,2,1,1],[1,3,1,2],[2,3,2,2],[4,3,1,2]],5:[[1,1,2,2],[3,1,1,2],[4,1,1,2],[1,3,3,2],[4,3,1,2]],2:[[1,1,3,3],[4,1,1,3]]},
- 2:{9:[[1,1,2,2],[1,3,1,2],[2,3,1,1],[2,4,1,1],[1,5,2,1],[1,6,1,2],[2,6,1,1],[2,7,1,1],[1,8,2,2]],7:[[1,1,2,2],[1,3,1,2],[2,3,1,1],[2,4,1,1],[1,5,2,1],[1,6,1,2],[2,6,1,2]],5:[[1,1,2,2],[1,3,1,2],[2,3,1,1],[2,4,1,1],[1,5,2,2]],2:[[1,1,2,2],[1,3,2,2]]}};
-function layout(){if(gr.hidden)return;const cn=innerWidth>=768?4:2,cs=$$('.ix-card',gr).filter(c=>!c.hidden),t=(TPL[cn]||{})[cs.length];
- cs.forEach((c,i)=>{const q=t&&t[i];c.style.gridArea=q?`${q[1]} / ${q[0]} / span ${q[3]} / span ${q[2]}`:''})}
+/* Justified rows : 2 à 4 images par rangée (1 à 2 sur mobile), largeur exacte, hauteur proche de la cible ; programmation dynamique sur les ratios réels */
+function justify(R,W,gap,mob){
+ const n=R.length,T=mob?190:320,lo=mob?110:220,hi=mob?300:420,mn=mob?1:2,mx=mob?2:4,f=Array(n+1).fill(Infinity),pr=Array(n+1).fill(0);f[0]=0;
+ for(let i=1;i<=n;i++)for(let k=mn;k<=mx&&k<=i;k++){const j=i-k,sr=R.slice(j,i).reduce((a,b)=>a+b,0),h=(W-gap*(k-1))/sr;
+  let c=(h-T)*(h-T)/T;if(h<lo)c+=(lo-h)*(lo-h)*4;if(h>hi)c+=(h-hi)*(h-hi)*4;if(mob&&k===1&&R[j]<1.6)c+=1e5;
+  if(f[j]+c<f[i]){f[i]=f[j]+c;pr[i]=j}}
+ const rows=[];let i=n;if(!isFinite(f[n])){return [[0,n]]}
+ while(i>0){rows.unshift([pr[i],i]);i=pr[i]}return rows}
+function layout(){if(gr.hidden)return;const W=gr.clientWidth;if(!W)return;
+ const cs=$$('.ix-card',gr).filter(c=>!c.hidden),mob=innerWidth<768,gap=mob?6:8,R=cs.map(c=>{const m=dX(c.dataset.s).cv;return m.w/m.h});
+ let y=0;justify(R,W,gap,mob).forEach(([a,b],ri)=>{const sr=R.slice(a,b).reduce((q,r)=>q+r,0),h=(W-gap*(b-a-1))/sr;let x=0;
+  for(let i=a;i<b;i++){const w=R[i]*h,c=cs[i];c.style.cssText+=`;left:${x}px;top:${y}px;width:${w}px;height:${h}px`;x+=w+gap}
+  y+=h+gap});gr.style.height=Math.max(0,y-gap)+'px'}
 
 function after(L,say){
  const sum=L.reduce((a,p)=>a+p.m2,0),n=L.length;
- $('#ix-cnt').textContent=`${n} ${n>1?'entrées':'entrée'} sur ${D.length}`;
  $('#ix-tf-n').textContent=`${n} ${n>1?'entrées':'entrée'}`;
  $('#ix-tf-m').textContent=sum?`${sum} m² renseignés`:'';
  $$('[data-f]',sec).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===X.f)));
