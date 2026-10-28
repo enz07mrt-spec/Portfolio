@@ -12,7 +12,7 @@
 <link rel="preload" as="image" href="assets/eclipse/ambiance-01-dome-oculus.jpg">
 <script>(()=>{const d=document.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,h=location.hash;let s=null;try{s=sessionStorage.getItem('enzo-intro')}catch(e){}d.classList.add(rm?'rm':'mo');if(!rm&&!s&&(!h||h==='#'||h==='#/'))d.classList.add('intro');if(matchMedia('(hover:hover) and (pointer:fine)').matches)d.classList.add('fine')})()</script>
 <style>
-:root{--paper:#F2F2F0;--sheet:#FBFAF7;--ink:#000;--ink2:#5E5C57;--rule:#CFCBC2;--t2:#E2DED5;--t3:#D7D2C8;
+:root{--paper:#F3F0EA;--sheet:#FBFAF7;--ink:#000;--ink2:#5E5C57;--rule:#CFCBC2;--t2:#E2DED5;--t3:#D7D2C8;
 --e:cubic-bezier(.25,.46,.45,.94);--ec:cubic-bezier(.76,0,.24,1);--m:16px;
 --g:"Archivo","Helvetica Neue",Arial,sans-serif;--s:"Familjen Grotesk","Archivo",Helvetica,Arial,sans-serif}
 @media(min-width:1024px){:root{--m:20px;--pgl:200px}}
@@ -740,7 +740,7 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
 #p-about .ea-trl path{fill:none;stroke:#111;stroke-width:.042;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .2s var(--e),opacity .2s}
 #p-about .ea-av.open .ea-trl path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .55s cubic-bezier(.22,1,.36,1) var(--d,.3s),opacity .05s var(--d,.3s)}
 #p-about .ea-bub{position:absolute;left:0;top:0;z-index:4;pointer-events:none}
-#p-about .ea-bub span{position:relative;display:block;width:max-content;max-width:11.5em;padding:.6em .8em .66em;background:#111;color:#F2F2F0;font-family:var(--s);font-size:clamp(28px,2.1vw,32px);line-height:1.04;font-weight:500;letter-spacing:-.02em;opacity:0;transform:scale(.55) rotate(-5deg);transform-origin:var(--tl,24px) calc(100% + 30px);transition:opacity .16s var(--e),transform .2s var(--e)}
+#p-about .ea-bub span{position:relative;display:block;width:max-content;max-width:11.5em;padding:.6em .8em .66em;background:#111;color:#F3F0EA;font-family:var(--s);font-size:clamp(28px,2.1vw,32px);line-height:1.04;font-weight:500;letter-spacing:-.02em;opacity:0;transform:scale(.55) rotate(-5deg);transform-origin:var(--tl,24px) calc(100% + 30px);transition:opacity .16s var(--e),transform .2s var(--e)}
 #p-about .ea-bub span::after{content:"";position:absolute;left:var(--tl,24px);top:calc(100% - 1px);width:30px;height:31px;background:#111;clip-path:polygon(36% 0,100% 0,0 100%)}
 #p-about .ea-bub.on span{opacity:1;transform:none;transition:opacity .18s var(--e),transform .62s cubic-bezier(.34,1.7,.56,1)}
 @media (prefers-reduced-motion:reduce){#p-about .ea-bub span{transform:none!important;transition:opacity .15s linear!important}#p-about .ea-trl path{transition:none!important}}
@@ -1036,8 +1036,10 @@ const P=[
  {n:'004',s:'le-mouvement',t:'Le Mouvement',cat:'Scénographie, commerce',lieu:'',date:'Mars 2026',m2:'',cadre:'En cours',log:'',st:'En cours',
   ex:[],c:['#6C5A56','#B29C89','#2A1A14'],mn:['Taupe','Sable','Brun profond'],
   d:'Projet en cours, dossier à venir.',ab:'Projet en cours, dossier à venir.',
-  cover:I('le-mouvement/rendu-01-boutique-arche.jpg',882,1076,'Rendu — boutique sous une arche',''),plan:null,
-  imgs:[I('le-mouvement/rendu-01-boutique-arche.jpg',882,1076,'Rendu — une boutique sous une arche','Projet en cours'),{pend:['En cours','Le dossier complet de ce projet est à venir.']}]},
+  cover:I('le-mouvement/rendu-01-boutique-arche.jpg',882,1076,'Rendu — boutique sous une arche',''),plan:I('module/plan.jpg',769,546,'Plan du module de 2,5 × 4 m','','d'),
+  imgs:[I('le-mouvement/rendu-01-boutique-arche.jpg',882,1076,'Rendu — une boutique sous une arche','Projet en cours'),
+   I('module/plan.jpg',769,546,'Plan du module de 2,5 × 4 m','Module, 2,5 × 4 m','d'),I('module/plan-module-ouvert.jpg',844,575,'Plan du module ouvert','Module ouvert','d'),I('module/coupe-aa.jpg',788,540,'Coupe AA du module','Coupe AA','d'),I('module/coupe-bb.jpg',596,455,'Coupe BB du module','Coupe BB','d'),
+   {pend:['En cours','Le dossier complet de ce projet est à venir.']}]},
  {n:'005',s:'espejo-de-salar',t:'Espejo de Salar',cat:'Habitat, tiny house',lieu:'Salar d’Uyuni, Bolivie',date:'Novembre 2025',m2:'30',cadre:'En binôme avec Alexis Rivet',log:'AutoCAD, SketchUp, InDesign, Enscape',
   ex:[],c:['#2D292A','#CEC0B3','#49628B'],mn:['Ardoise','Sel','Ciel du salar'],
   d:'Une tiny house dans le salar d’Uyuni : trois façades en miroir reprennent le reflet du sol après la pluie.',
@@ -1052,7 +1054,9 @@ const P=[
    I('espejo-de-salar/rendu-11-entree-porte-coulissante.jpg',1920,1080,'Rendu — l’entrée et la porte coulissante','Rendu Enscape'),I('espejo-de-salar/rendu-12-sejour-plongee.jpg',1920,1080,'Rendu — le séjour en plongée','Rendu Enscape'),I('espejo-de-salar/rendu-13-sejour-plongee-2.jpg',1920,1080,'Rendu — le séjour en plongée, seconde vue','Rendu Enscape'),I('espejo-de-salar/rendu-14-terrasse.jpg',1920,1080,'Rendu — la terrasse','Rendu Enscape'),
    {note:['Plans et coupes','<p>Le plan coté, le plan d’aménagement et deux coupes de la maison.</p>']},
    I('espejo-de-salar/plan-01.jpg',370,563,'Plan coté — séjour, salle d’eau, terrasse et jardins potagers','Plan, AutoCAD','d'),I('espejo-de-salar/plan-02-mobilier.jpg',379,563,'Plan d’aménagement — mobilier','Plan, AutoCAD','d'),
-   I('espejo-de-salar/coupe-01.jpg',832,352,'Coupe 1','Coupe, AutoCAD','d'),I('espejo-de-salar/coupe-02.jpg',1008,353,'Coupe 2','Coupe, AutoCAD','d')]},
+   I('espejo-de-salar/coupe-01.jpg',832,352,'Coupe 1','Coupe, AutoCAD','d'),I('espejo-de-salar/coupe-02.jpg',1008,353,'Coupe 2','Coupe, AutoCAD','d'),
+   {note:['Planches ESQ','<p>Quatre planches du 17 mars 2026, « Linea Organica », dessinées avec mon binôme Alexis Rivet-Granelle.</p>']},
+   I('espejo-de-salar/plan-rdc-1-100.jpg',2400,1696,'Plan du rez-de-chaussée, 1:100','Planche ESQ, 17 mars 2026','d'),I('espejo-de-salar/plan-r1-1-100.jpg',2400,1696,'Plan de l’étage, 1:100','Planche ESQ, 17 mars 2026','d'),I('espejo-de-salar/coupe-aa-1-100.jpg',2400,1696,'Coupe AA’, 1:100','Planche ESQ, 17 mars 2026','d'),I('espejo-de-salar/coupe-bb-1-100.jpg',2400,1696,'Coupe BB’, 1:100','Planche ESQ, 17 mars 2026','d')]},
  {n:'006',s:'provennica',t:'Provennica',cat:'Hôtellerie, chambre 4 étoiles',lieu:'',date:'Avril 2025',m2:'20',cadre:'Concours national Ynov × Formica',log:'ArchiCAD, SketchUp, Twinmotion, Photoshop',
   ex:[['Matériaux','Stratifiés Formica, FENIX, Homapal'],['Budget','Non défini, mais réalisable']],
   c:['#D9D3C3','#667C57','#BDAD87'],mn:['Plâtre','Vert sauge','Pin'],
@@ -1074,7 +1078,13 @@ const P=[
   ab:'Du désordre spontané au parcours organisé, ce rangement d’entrée transforme un carton de céréales en système de tri intuitif grâce à ses pentes intérieures.',
   cover:I('throw-it/planche-throw-it.jpg',2400,3599,'Planche dessinée à la main',''),plan:null,
   imgs:[I('throw-it/planche-throw-it.jpg',2400,3599,'Planche dessinée à la main — plan, coupes, élévations, axonométrie, mode d’emploi','Planche et maquette en carton','d'),
-   {note:['Le mot d’ordre','<blockquote>« Ne jetez pas vos cartons, jetez plutôt vos objets à l’intérieur ! »</blockquote>']}]}
+   {note:['Le mot d’ordre','<blockquote>« Ne jetez pas vos cartons, jetez plutôt vos objets à l’intérieur ! »</blockquote>']}]},
+ {n:'008',s:'maison-bonnetan',t:'Maison à Bonnetan',cat:'Logement, maison individuelle',lieu:'Bonnetan, allée du Violon',date:'Mars 2026',m2:'',cadre:'Projet d’école, phase DCE',log:'',
+  ex:[['Échelles','Façade et coupe 1:50, plans 1:75'],['Phase','DCE']],c:['#B5652E','#8C8279','#3A3A38'],mn:['Bardage bois','Tuiles rondes','Menuiseries'],
+  d:'Une maison individuelle à Bonnetan, en Gironde : deux volumes à toit à deux pentes, bardage bois vertical et grandes baies au sud.',
+  ab:'Concevoir une maison individuelle à Bonnetan (33), jusqu’au dossier de consultation des entreprises : plans, coupe et façade au 1:50 et 1:75.',
+  cover:I('maison-bonnetan/facade-sud-1-50.jpg',2400,1697,'Façade sud, 1:50','','d'),plan:I('maison-bonnetan/plan-rdc-1-75.jpg',2400,1697,'Plan du rez-de-chaussée, 1:75','','d'),
+  imgs:[I('maison-bonnetan/facade-sud-1-50.jpg',2400,1697,'Façade sud, 1:50','Façade sud, 1:50','d'),I('maison-bonnetan/coupe-a0-1-50.jpg',2400,1697,'Coupe A0, 1:50','Coupe A0, 1:50','d'),I('maison-bonnetan/plan-rdc-1-75.jpg',2400,1697,'Plan du rez-de-chaussée, 1:75','Plan du rez-de-chaussée, 1:75','d'),I('maison-bonnetan/plan-r1-1-75.jpg',2400,1697,'Plan de l’étage, 1:75','Plan de l’étage, 1:75','d')]},
 ];
 const A=[
  {n:'A1',s:'fabryk-tapisserie',t:'Fabryk, tapisserie',cat:'Atelier, tapisserie',lieu:'Fabryk',date:'Mars 2026',m2:'250',cadre:'Atelier, en binôme avec Maëlys',log:'',atelier:true,
@@ -1134,7 +1144,7 @@ if(d.classList.contains('fine')){const cu=$('#cur'),ci=cu.firstElementChild;let 
 const clk=$('#clk'),TF=new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'});
 const tick=()=>{clk.textContent=TF.format(new Date())+', heure de Paris'};tick();setInterval(tick,15000);
 
-/* ===== Accueil : carrousel des 7 projets ===== */
+/* ===== Accueil : carrousel des 8 projets ===== */
 const river=$('#river'),stage=$('#stage'),fiche_=$('#fiche'),cart4=$('#cart4'),mtxt=$('#mtxt'),cnum=$('#cnum'),home=$('#p-home');
 river.insertAdjacentHTML('afterbegin',P.map((p,i)=>{const c=p.cover,r=c.k==='w'?1920/972:c.w/c.h,cls=(r>=1.6?' w':r<1?' pt':'')+(c.k==='w'?' wm':'')+(p.plan?'':' np');
  return `<a class="card${cls}" href="#/projet/${p.s}" data-i="${i}" tabindex="-1" aria-hidden="true" style="--r:${R(c).replace('/',' / ')};--k:${i}"><span class="face fr${c.k==='d'?' dw':''}">${img(c,`${p.t} : ${c.t}`,{eager:true,hi:i<2})}<span class="lb">${c.t}</span></span><span class="face fp dw">${p.plan?img(p.plan,`${p.t} : ${p.plan.t}`)+`<span class="lb">${p.plan.t}</span>`:''}</span><span class="cote"><span>N° ${p.n}</span><span>${p.m2?p.m2+' m²':p.date||p.cat}</span></span><span class="mk"></span></a>`}).join(''));
@@ -1199,6 +1209,7 @@ const F4={
  'provennica':['Concours national Ynov × Formica','Chambre d’hôtel 4 étoiles en stratifiés Formica','—','ArchiCAD, SketchUp, Twinmotion, Photoshop'],
  'fabryk-tapisserie':['Atelier, en binôme avec Maëlys','Remettre en tissu une assise, thème Carnaval de Rio','—','Tapisserie, couture'],
  'fabryk-capscience':['Atelier, avec 2 élèves de 3e année','Abat-jour lattice sans aucun point de colle','—','Découpe laser, impression 3D'],
+ 'maison-bonnetan':['Projet d’école','Maison individuelle, phase DCE','—','—'],
  'throw-it':['Atelier maquette','Rangement d’entrée en carton de récupération','Matériau de récupération','Main levée, maquette en carton']};
 const fk4=p=>{const v=F4[p.s]||[p.cadre,'—','—',p.log||'—'];return `<dl class="fk">${['Cadre','Mission','Budget','Logiciels'].map((k,i)=>`<dt>${k}</dt><dd>${v[i]||'—'}</dd>`).join('')}</dl>`};
 const ficheHTML=fk4;
@@ -1250,7 +1261,7 @@ $$('[data-view]').forEach(b=>b.addEventListener('click',()=>{used();setView(!d.c
 let renderIndex=()=>{};
 {
 const sec=$('#p-index'),FINE=d.classList.contains('fine'),EO='cubic-bezier(.22,1,.36,1)',AS='assets/';
-const COL={'eclipse':['#32312F','#FFFFFF'],'maison-pey-berland':['#BDBBB6','#111111'],'brewpub':['#D9C6AE','#111111'],'le-mouvement':['#6C5A56','#FFFFFF'],'espejo-de-salar':['#49628B','#FFFFFF'],'provennica':['#667C57','#FFFFFF'],'throw-it':['#C2A480','#111111'],'fabryk-tapisserie':['#A65A57','#FFFFFF'],'fabryk-capscience':['#E9C482','#111111']};
+const COL={'eclipse':['#32312F','#FFFFFF'],'maison-pey-berland':['#BDBBB6','#111111'],'brewpub':['#D9C6AE','#111111'],'le-mouvement':['#6C5A56','#FFFFFF'],'espejo-de-salar':['#49628B','#FFFFFF'],'provennica':['#667C57','#FFFFFF'],'throw-it':['#C2A480','#111111'],'maison-bonnetan':['#B5652E','#FFFFFF'],'fabryk-tapisserie':['#A65A57','#FFFFFF'],'fabryk-capscience':['#E9C482','#111111']};
 const MO={janvier:1,'février':2,mars:3,avril:4,mai:5,juin:6,juillet:7,'août':8,septembre:9,octobre:10,novembre:11,'décembre':12};
 const D=ALL.map((p,i)=>{const dt=p.date||'',yr=(dt.match(/\d{4}/)||[''])[0],[pc,pt]=COL[p.s]||['#D7D2C8','#111111'];
  return {i,n:p.n,s:p.s,t:p.sh||p.t,cat:p.cat,lieu:p.lieu,date:dt,yr,m2:+p.m2||0,at:!!p.atelier,st:p.st||'',pc,pt,cv:p.cover,dv:yr?+yr*100+(MO[dt.split(' ')[0].toLowerCase()]||0):null}});
