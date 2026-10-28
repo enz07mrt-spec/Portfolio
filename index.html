@@ -727,25 +727,26 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
 #p-about .ea-hero{width:min(380px,70vw)!important}
 #p-about .ea-face2{position:absolute;inset:0;z-index:1;transition:transform .7s var(--sp)}
 #p-about .ea-face2>*{position:absolute;inset:0;width:100%;height:100%}
-#p-about .ea-av.open .ea-face2{transform:rotate(-3deg) translateY(4px)}
-#p-about .ea-ico{top:42%!important}
-/* ===== Yeux vivants (début CSS) ===== */
+/* ===== Avatar v3 (début CSS) : regard, bulle de BD, gerbe d'icônes ===== */
+#p-about .ea-av{cursor:default}
+#p-about .ea-av.open .ea-face2{transform:translateY(6%) rotate(-2deg)}
+#p-about .ea-ico{top:42%!important;z-index:3}
+#p-about .ea-ico .ea-it{transition:none;will-change:transform,opacity}
 #p-about .ea-face2 .ea-eyes{overflow:visible;pointer-events:none}
 #p-about .ea-face2 .ea-eye{animation:none}
 #p-about .ea-face2 .ea-hit{pointer-events:none}
-#p-about .ea-face2 .ea-hit path{fill:transparent;pointer-events:all}
-.ea-tip{position:fixed;left:0;top:0;z-index:9998;pointer-events:none;will-change:transform}
-.ea-tip span{position:relative;display:block;width:max-content;max-width:11.5em;padding:.6em .8em .66em;background:#111;color:#F2F2F0;font-family:var(--s,"Familjen Grotesk"),"Archivo",Helvetica,Arial,sans-serif;font-size:clamp(28px,2.5vw,34px);line-height:1.04;font-weight:500;letter-spacing:-.02em;border-radius:0;opacity:0;transform:scale(.72);transform-origin:0 100%;transition:opacity .16s var(--e),transform .22s var(--e)}
-.ea-tip span::after{content:"";position:absolute;left:0;bottom:-17px;border-style:solid;border-width:18px 22px 0 0;border-color:#111 transparent transparent transparent}
-.ea-tip.fx span{transform-origin:100% 100%}
-.ea-tip.fx span::after{left:auto;right:0;border-width:18px 0 0 22px}
-.ea-tip.fy span{transform-origin:0 0}
-.ea-tip.fy span::after{bottom:auto;top:-17px;border-width:18px 0 0 22px;border-color:transparent transparent transparent #111}
-.ea-tip.fy.fx span{transform-origin:100% 0}
-.ea-tip.fy.fx span::after{border-width:0 0 18px 22px;border-color:transparent transparent #111 transparent}
-.ea-tip.on span{opacity:1;transform:none;transition:opacity .2s var(--e),transform .55s cubic-bezier(.34,1.7,.56,1)}
-@media (prefers-reduced-motion:reduce){.ea-tip span{transform:none!important;transition:opacity .15s linear!important}}
-/* ===== Yeux vivants (fin CSS) ===== */
+#p-about .ea-face2 .ea-hit path{fill:transparent;pointer-events:all;cursor:pointer}
+#p-about .ea-trl{position:absolute;overflow:visible;pointer-events:none}
+#p-about .ea-trl path{fill:none;stroke:#111;stroke-width:.042;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .2s var(--e),opacity .2s}
+#p-about .ea-av.open .ea-trl path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .55s cubic-bezier(.22,1,.36,1) var(--d,.3s),opacity .05s var(--d,.3s)}
+#p-about .ea-bub{position:absolute;left:0;top:0;z-index:4;pointer-events:none}
+#p-about .ea-bub span{position:relative;display:block;width:max-content;max-width:11.5em;padding:.6em .8em .66em;background:#111;color:#F2F2F0;font-family:var(--s);font-size:clamp(28px,2.1vw,32px);line-height:1.04;font-weight:500;letter-spacing:-.02em;opacity:0;transform:scale(.55) rotate(-5deg);transform-origin:var(--tl,24px) calc(100% + 30px);transition:opacity .16s var(--e),transform .2s var(--e)}
+#p-about .ea-bub span::after{content:"";position:absolute;left:var(--tl,24px);top:calc(100% - 1px);width:30px;height:31px;background:#111;clip-path:polygon(36% 0,100% 0,0 100%)}
+#p-about .ea-bub.on span{opacity:1;transform:none;transition:opacity .18s var(--e),transform .62s cubic-bezier(.34,1.7,.56,1)}
+@media (prefers-reduced-motion:reduce){#p-about .ea-bub span{transform:none!important;transition:opacity .15s linear!important}#p-about .ea-trl path{transition:none!important}}
+/* Mobile : place au-dessus de la tête pour la bulle et la gerbe, sans recouvrir les faits */
+@media(max-width:900px){#p-about .ea-hero{margin-top:150px!important}}
+/* ===== Avatar v3 (fin CSS) ===== */
 /* À propos v2 (26 oct.) */
 .ea-ph{position:fixed!important;inset:0!important;display:grid!important;place-items:center!important;z-index:6000!important}.ea-ph[hidden]{display:none!important}
 #p-about{font-size:12px;line-height:16px}
@@ -915,10 +916,11 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
           <g class="ea-eye" clip-path="url(#ea-cll)"><ellipse class="ea-pu" rx="6.8" ry="12" fill="#111" transform="translate(194.5 283.5)"/><circle class="ea-gl" cx="192.4" cy="279.2" r="1.8" fill="#fff" clip-path="url(#ea-cpl)"/></g>
         </svg>
         <img src="assets/enzo/avatar-traits.png" alt="" width="627" height="627" decoding="async">
-        <svg viewBox="0 0 627 627" class="ea-hit"><path data-cur d="M166 226 C196 198 292 182 352 206 C372 240 386 276 384 316 C380 362 360 402 322 430 C290 446 250 452 222 450 C198 420 184 372 172 318 C166 288 162 254 166 226 Z"/></svg>
+        <svg viewBox="0 0 627 627" class="ea-hit"><path data-cur d="M317 68 L248 73 L226 78 L221 83 L218 88 L204 93 L197 98 L192 103 L188 108 L188 113 L166 118 L161 123 L158 128 L157 133 L157 138 L147 143 L147 148 L150 153 L144 158 L139 163 L136 168 L134 173 L132 178 L132 183 L132 188 L133 193 L135 198 L140 203 L152 208 L152 213 L142 218 L144 223 L165 228 L167 233 L165 238 L163 243 L162 248 L162 253 L162 258 L163 263 L165 268 L167 273 L169 278 L171 283 L174 288 L176 293 L177 298 L177 303 L177 308 L176 313 L175 318 L175 323 L174 328 L174 333 L174 338 L174 343 L175 348 L176 353 L178 358 L180 363 L181 368 L183 373 L185 378 L187 383 L189 388 L191 393 L193 398 L195 403 L197 408 L200 413 L202 418 L203 423 L205 428 L206 433 L207 438 L209 443 L212 448 L217 453 L234 458 L255 463 L255 468 L254 473 L254 478 L253 483 L252 488 L252 493 L239 498 L228 503 L217 508 L206 513 L195 518 L194 523 L199 528 L204 533 L210 538 L217 543 L225 548 L234 553 L245 558 L257 563 L273 568 L296 573 L339 577 L354 577 L395 573 L416 568 L430 563 L441 558 L450 553 L458 548 L465 543 L471 538 L476 533 L481 528 L485 523 L489 518 L492 513 L495 508 L496 503 L489 498 L480 493 L469 488 L454 483 L452 478 L450 473 L448 468 L446 463 L444 458 L443 453 L442 448 L441 443 L440 438 L439 433 L438 428 L437 423 L437 418 L436 413 L436 408 L435 403 L435 398 L436 393 L438 388 L440 383 L443 378 L446 373 L449 368 L451 363 L454 358 L456 353 L457 348 L465 343 L469 338 L472 333 L475 328 L477 323 L479 318 L480 313 L483 308 L484 303 L487 298 L490 293 L492 288 L493 283 L492 278 L492 273 L498 268 L501 263 L502 258 L502 253 L502 248 L501 243 L499 238 L496 233 L493 228 L500 223 L499 218 L495 213 L490 208 L484 203 L484 198 L485 193 L484 188 L482 183 L479 178 L473 173 L463 168 L457 163 L457 158 L457 153 L455 148 L452 143 L448 138 L440 133 L424 128 L421 123 L417 118 L414 113 L411 108 L407 103 L388 98 L378 93 L357 88 L353 83 L349 78 L343 73 L331 68 Z"/></svg>
       </div>
-      <div class="ea-ico"><div class="ea-it" style="--i:0"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#F4A8BB" transform="translate(-2.5 2.5)" d="M4 36 L4 4 L14 4 L14 26 L36 26 L36 36 Z"/><path class="ea-s" d="M4 36 L4 4 L14 4 L14 26 L36 26 L36 36 Z M14 18 L19 18 M14 11 L19 11 M21 26 L21 21 M28 26 L28 21"/></svg></span></div><div class="ea-it" style="--i:1"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#8EC5EA" transform="translate(-2.5 2.5)" d="M20 3 L36 12 L36 29 L20 38 L4 29 L4 12 Z"/><path class="ea-s" d="M20 3 L36 12 L36 29 L20 38 L4 29 L4 12 Z M4 12 L20 21 L36 12 M20 21 L20 38"/></svg></span></div><div class="ea-it" style="--i:2"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#F09A2A" transform="translate(-2.5 2.5)" d="M4 38 L4 18 C4 9 11 2 20 2 C29 2 36 9 36 18 L36 38 L28 38 L28 19 C28 14 24 10 20 10 C16 10 12 14 12 19 L12 38 Z"/><path class="ea-s" d="M4 38 L4 18 C4 9 11 2 20 2 C29 2 36 9 36 18 L36 38 L28 38 L28 19 C28 14 24 10 20 10 C16 10 12 14 12 19 L12 38 Z"/></svg></span></div><div class="ea-it" style="--i:3"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#F7D04A" transform="translate(-2.5 2.5)" d="M10 4 L30 4 L25 18 L15 18 Z"/><path class="ea-s" d="M10 4 L30 4 L25 18 L15 18 Z M20 18 L20 26 M8 34 L13 28 M32 34 L27 28 M20 38 L20 32"/></svg></span></div><div class="ea-it" style="--i:4"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#8EC5EA" transform="translate(-2.5 2.5)" d="M2 26 C9 19 13 19 20 26 C27 33 31 33 38 26 L38 38 L2 38 Z"/><path class="ea-s" d="M2 24 C9 17 13 17 20 24 C27 31 31 31 38 24 M2 12 C9 5 13 5 20 12 C27 19 31 19 38 12"/></svg></span></div><div class="ea-it" style="--i:5"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#E8452C" transform="translate(-2.5 2.5)" d="M2 20 L38 6 L28 36 L19 24 Z"/><path class="ea-s" d="M2 20 L38 6 L28 36 L19 24 Z M19 24 L38 6"/></svg></span></div><div class="ea-it" style="--i:6"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#3FA055" transform="translate(-2.5 2.5)" d="M6 32 L28 10 L34 16 L12 38 L4 38 Z"/><path class="ea-s" d="M6 32 L28 10 L34 16 L12 38 L4 38 Z M24 14 L30 20 M28 10 L32 6 L38 12 L34 16"/></svg></span></div><div class="ea-it" style="--i:7"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#F4A8BB" transform="translate(-2.5 2.5)" d="M4 6 L36 6 L36 28 L4 28 Z"/><path class="ea-s" d="M4 6 L36 6 L36 28 L4 28 Z M13 38 L20 28 L27 38 M11 12 L18 20 M29 12 L22 20"/></svg></span></div><div class="ea-it ea-ph-o" style="--i:8" role="button" tabindex="-1" aria-label="Voir les photos d'Enzo"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#F7D04A" transform="translate(-2.5 2.5)" d="M6 4 L34 4 L34 38 L6 38 Z"/><path class="ea-s" d="M6 4 L34 4 L34 38 L6 38 Z M10 8 L30 8 L30 28 L10 28 Z M14 22 L19 16 L23 20 L26 17 L30 22"/></svg></span></div></div>
+      <div class="ea-ico"><svg class="ea-trl" viewBox="-3 -3 6 3.6" aria-hidden="true"><path pathLength="1" style="--d:0.32s" d="M-2.5 -2.45 L-2.1 -1.4"/><path pathLength="1" style="--d:0.4s" d="M-2.82 -1.9 L-2.48 -1.02"/><path pathLength="1" style="--d:0.48s" d="M-2.2 -2.86 L-2.02 -2.66"/><path pathLength="1" style="--d:0.52s" d="M-2.08 -.6 L-1.92 -.36"/><path pathLength="1" style="--d:0.34s" d="M2.5 -2.45 L2.1 -1.4"/><path pathLength="1" style="--d:0.42s" d="M2.82 -1.9 L2.48 -1.02"/><path pathLength="1" style="--d:0.5s" d="M2.2 -2.86 L2.02 -2.66"/><path pathLength="1" style="--d:0.54s" d="M2.08 -.6 L1.92 -.36"/></svg><div class="ea-it" style="--i:0"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#F4A8BB" transform="translate(-2.5 2.5)" d="M4 36 L4 4 L14 4 L14 26 L36 26 L36 36 Z"/><path class="ea-s" d="M4 36 L4 4 L14 4 L14 26 L36 26 L36 36 Z M14 18 L19 18 M14 11 L19 11 M21 26 L21 21 M28 26 L28 21"/></svg></span></div><div class="ea-it" style="--i:1"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#8EC5EA" transform="translate(-2.5 2.5)" d="M20 3 L36 12 L36 29 L20 38 L4 29 L4 12 Z"/><path class="ea-s" d="M20 3 L36 12 L36 29 L20 38 L4 29 L4 12 Z M4 12 L20 21 L36 12 M20 21 L20 38"/></svg></span></div><div class="ea-it" style="--i:2"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#F09A2A" transform="translate(-2.5 2.5)" d="M4 38 L4 18 C4 9 11 2 20 2 C29 2 36 9 36 18 L36 38 L28 38 L28 19 C28 14 24 10 20 10 C16 10 12 14 12 19 L12 38 Z"/><path class="ea-s" d="M4 38 L4 18 C4 9 11 2 20 2 C29 2 36 9 36 18 L36 38 L28 38 L28 19 C28 14 24 10 20 10 C16 10 12 14 12 19 L12 38 Z"/></svg></span></div><div class="ea-it" style="--i:3"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#F7D04A" transform="translate(-2.5 2.5)" d="M10 4 L30 4 L25 18 L15 18 Z"/><path class="ea-s" d="M10 4 L30 4 L25 18 L15 18 Z M20 18 L20 26 M8 34 L13 28 M32 34 L27 28 M20 38 L20 32"/></svg></span></div><div class="ea-it" style="--i:4"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#8EC5EA" transform="translate(-2.5 2.5)" d="M2 26 C9 19 13 19 20 26 C27 33 31 33 38 26 L38 38 L2 38 Z"/><path class="ea-s" d="M2 24 C9 17 13 17 20 24 C27 31 31 31 38 24 M2 12 C9 5 13 5 20 12 C27 19 31 19 38 12"/></svg></span></div><div class="ea-it" style="--i:5"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#E8452C" transform="translate(-2.5 2.5)" d="M2 20 L38 6 L28 36 L19 24 Z"/><path class="ea-s" d="M2 20 L38 6 L28 36 L19 24 Z M19 24 L38 6"/></svg></span></div><div class="ea-it" style="--i:6"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#3FA055" transform="translate(-2.5 2.5)" d="M6 32 L28 10 L34 16 L12 38 L4 38 Z"/><path class="ea-s" d="M6 32 L28 10 L34 16 L12 38 L4 38 Z M24 14 L30 20 M28 10 L32 6 L38 12 L34 16"/></svg></span></div><div class="ea-it" style="--i:7"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#F4A8BB" transform="translate(-2.5 2.5)" d="M4 6 L36 6 L36 28 L4 28 Z"/><path class="ea-s" d="M4 6 L36 6 L36 28 L4 28 Z M13 38 L20 28 L27 38 M11 12 L18 20 M29 12 L22 20"/></svg></span></div><div class="ea-it ea-ph-o" style="--i:8" role="button" tabindex="-1" aria-label="Voir les photos d'Enzo"><span class="ea-sp"><svg viewBox="0 0 40 40"><path class="ea-f" fill="#F7D04A" transform="translate(-2.5 2.5)" d="M6 4 L34 4 L34 38 L6 38 Z"/><path class="ea-s" d="M6 4 L34 4 L34 38 L6 38 Z M10 8 L30 8 L30 28 L10 28 Z M14 22 L19 16 L23 20 L26 17 L30 22"/></svg></span></div></div>
     </div>
+    <div class="ea-bub" aria-hidden="true"><span>Tu veux savoir ce que j’ai dans la tête&nbsp;?</span></div>
   </div>
 
   <section class="ea-cols" aria-label="En bref">
@@ -1482,29 +1484,56 @@ addEventListener('wheel',e=>{if(!onHome)npFeed(e.deltaMode===1?e.deltaY*40:e.del
 addEventListener('touchstart',e=>{npTouch=e.touches[0].clientY},{passive:true});
 addEventListener('touchmove',e=>{if(npTouch===null||onHome)return;const y=e.touches[0].clientY;npFeed((npTouch-y)*1.4);npTouch=y},{passive:true});
 addEventListener('touchend',()=>{npTouch=null},{passive:true});
-/* ===== À propos : avatar, icônes en orbite, photos ===== */
+/* ===== À propos : avatar, regard, bulle, gerbe d'icônes, photos (v3) ===== */
 {document.body.appendChild(document.getElementById('ph'));
-const av=document.getElementById('av'),ph=document.getElementById('ph'),RMa=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const its=[...av.querySelectorAll('.ea-it')];
+const av=document.getElementById('av'),ph=document.getElementById('ph'),hero=av.parentNode,RMa=matchMedia('(prefers-reduced-motion: reduce)').matches,FINEa=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const its=[...av.querySelectorAll('.ea-it')],trl=av.querySelector('.ea-trl'),hit=av.querySelector('.ea-hit path'),bub=hero.querySelector('.ea-bub'),bsp=bub&&bub.firstElementChild;
 its.forEach((it,k)=>{it.querySelector('.ea-sp').style.setProperty('--pv',(k%2?-1:1)*(14+k*3)+'deg')});
-let on=false,t0=0,raf=0,amt=0;
-const set=o=>{on=o;av.classList.toggle('open',o);av.setAttribute('aria-expanded',String(o));t0=t0||performance.now();if(!raf)raf=requestAnimationFrame(loop)};
-function loop(t){raf=0;amt+=((on?1:0)-amt)*(RMa?1:.06);const W=av.offsetWidth,rx=W*1.02,ry=W*.5,n=its.length,tt=(t-t0)/1000;
- its.forEach((it,k)=>{const a=-Math.PI/2+(k/n)*Math.PI*2+(RMa?0:tt*.045),bob=RMa?0:Math.sin(tt*.6+k*1.7)*10,rot=RMa?0:Math.sin(tt*.35+k)*8;
-  const x=Math.cos(a)*rx*amt,y=(Math.sin(a)*ry+bob)*amt+(1-amt)*8;it.style.zIndex=Math.sin(a)>.25?'0':'3';it.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(rot*amt).toFixed(2)}deg) scale(${(.15+.85*amt).toFixed(3)})`});
- if(on||amt>.002)raf=requestAnimationFrame(loop)}
-av.addEventListener('click',e=>{if(e.target.closest('.ea-ph-o')){open();return}if(e.target.closest('.ea-it'))return;set(!on)});
-/* ===== Yeux vivants (début JS) ===== */
-{
-const av=document.getElementById('av');
-if(av){
-const RMe=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const svg=av.querySelector('.ea-eyes'),hit=av.querySelector('.ea-hit path');
-/* Par œil (repère 627, mesuré sur enzo.png) :
-   c = centre du regard (milieu de la zone utile) ; a = portée vers [gauche, droite, haut, bas] ;
-   y0 + r = zone où peut aller le centre de la pupille (une ligne tous les 0,5 px : x mini, x maxi) — calculée pour que
-   80 % de la pupille reste visible et qu'elle ne soit coupée que par un trait dessiné (paupière, contour), jamais dans le vide ;
-   m = marge à droite (là où la paupière basse n'est plus dessinée) ; g = reflet : décalage dans la pupille et part du mouvement qu'il suit (0 = fixe, 1 = collé à la pupille). */
+const now=()=>performance.now();
+/* ---------- Gerbe d'icônes : elles jaillissent du haut de la tête et se rangent en bouquet au-dessus de lui ----------
+   SL[k] = [x, y, rotation] en unités d'icône (u), y compté depuis la rangée du bas ; ORD[k] = ordre de sortie (le bas d'abord). */
+const SL=[[-1.62,-1,-16],[-1.1,-2.1,-10],[1.62,-.98,14],[.55,-1.12,6],[.56,.02,9],[1.1,-2.06,12],[-.55,-1.15,-5],[-.56,.04,-9],[0,-2.3,3]],ORD=[4,6,5,3,1,8,2,0,7];
+let on=false,tSw=-1e9,raf=0,dyFix=0;
+/* Repères (px, origine = .ea-ico, au centre à 42 % de la hauteur) : haut des cheveux une fois la tête descendue (17 %), rangée du bas juste au-dessus */
+const geo=()=>{const W=av.offsetWidth,u=Math.min(68,W*.2),top=(.17-.42)*W;return{W,u,top,base:top-.55*u+dyFix}};
+const trlPlace=()=>{if(!trl)return;const g=geo();Object.assign(trl.style,{left:(-3*g.u)+'px',top:(g.base-3*g.u)+'px',width:(6*g.u)+'px',height:(3.6*g.u)+'px'})};
+const eob=p=>{const c=1.45;p-=1;return 1+p*p*((c+1)*p+c)};
+function loop(t){raf=0;const g=geo(),tt=t/1000,sc=g.u/68;let busy=on&&!RMa;
+ its.forEach((it,k)=>{const s=SL[k],px=s[0]*g.u,py=g.base+s[1]*g.u,sx=0,sy=g.top+.15*g.u;let x,y,sca,op,rot;
+  if(on){const p=RMa?1:Math.min(1,Math.max(0,(t-tSw-ORD[k]*55)/760)),e=RMa?1:eob(p),lv=RMa?0:Math.min(1,Math.max(0,(t-tSw-ORD[k]*55-500)/900));if(p<1)busy=true;
+   x=sx+(px-sx)*e+(RMa?0:Math.sin(tt*.8+k*2.3)*1.6*lv);y=sy+(py-sy)*e-Math.sin(Math.PI*p)*.4*g.u+(RMa?0:Math.sin(tt*1.15+k*1.9)*3.4*lv);
+   sca=(.2+.8*e)*sc;op=Math.min(1,p*5);rot=s[2]*Math.min(1,e)+(RMa?0:Math.sin(tt*.7+k*1.3)*4*lv)}
+  else{const p=RMa?1:Math.min(1,Math.max(0,(t-tSw-(8-ORD[k])*30)/430)),e=p*p*p;if(p<1)busy=true;
+   x=px+(sx-px)*e;y=py+(sy-py)*e;sca=(1-.8*e)*sc;op=1-e;rot=s[2]*(1-e)}
+  it.style.opacity=op.toFixed(3);it.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${sca.toFixed(3)})`});
+ if(busy&&vis0)raf=requestAnimationFrame(loop)}
+let vis0=true;
+const set=o=>{if(o===on)return;on=o;tSw=now();
+ if(o){dyFix=0;const g=geo(),r=av.getBoundingClientRect(),topV=r.top+.42*g.W+g.base-2.85*g.u,minV=innerWidth<900?72:14;dyFix=Math.max(0,minV-topV);trlPlace();bubShow(false)}
+ av.classList.toggle('open',o);av.setAttribute('aria-expanded',String(o));if(!raf)raf=requestAnimationFrame(loop)};
+addEventListener('resize',()=>{trlPlace();if(on&&!raf)raf=requestAnimationFrame(loop);bubPlace()});
+/* Le clic ne compte que sur le personnage (silhouette), pas dans le vide autour */
+av.addEventListener('click',e=>{if(e.target.closest('.ea-ph-o')){open();return}if(e.target.closest('.ea-it'))return;if(!e.target.closest('.ea-hit'))return;set(!on)});
+av.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(!on)}});
+
+/* ---------- Bulle de BD, fixe en haut à droite de la tête ---------- */
+let bOn=false,armed=true,hov=false;
+const bubPlace=()=>{if(!bub)return;const W=av.offsetWidth,ax=.6*W,ay=.16*W,w=bsp.offsetWidth,h=bsp.offsetHeight,hr=hero.getBoundingClientRect();
+ /* pointe de la queue au-dessus du haut droit des cheveux, la bulle part vers la droite */
+ let L=.46*W;const vL=hr.left+L,mx=innerWidth-12-w;if(vL>mx)L-=vL-mx;if(hr.left+L<12)L=12-hr.left;
+ const tl=Math.min(Math.max(ax+8-L,10),w-44);bub.style.setProperty('--tl',tl.toFixed(1)+'px');bub.style.transform=`translate(${L.toFixed(1)}px,${(ay-34-h).toFixed(1)}px)`};
+const bubShow=o=>{if(!bub)return;o=o&&armed&&!on;if(o===bOn)return;bOn=o;hov=o&&FINEa;if(o)bubPlace();bub.classList.toggle('on',o);wakeEyes()};
+if(hit){
+ hit.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')bubShow(true)});
+ hit.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){armed=true;bubShow(false)}});
+}
+av.addEventListener('pointerdown',e=>{if(!e.target.closest('.ea-hit')&&FINEa)return;armed=false;bubShow(false)});
+av.addEventListener('keydown',()=>bubShow(false));
+/* Tactile : la bulle se montre seule quand l'avatar arrive à l'écran, jusqu'au premier toucher */
+if(!FINEa&&'IntersectionObserver' in window){let shown=false;new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v&&!shown&&!on){shown=true;setTimeout(()=>bubShow(true),700)}},{threshold:.6}).observe(av)}
+
+/* ---------- Yeux vivants ---------- */
+const svg=av.querySelector('.ea-eyes');
 const EYES=[
  {c:[280.5,270],a:[12.5,14,6.5,9],m:2.5,g:[-3.5,-4.2,.85],y0:263,
   r:[269,286,268,288,267,290,267,292.5,267,294,267,295,267.5,296.5,267.5,297.5,267.5,299,267.5,299.5,268,299,268,298,268,296.5,268,295.5,268,294.5,268,293.5,268.5,292.5,268.5,291,268.5,290,269,289.5,269,289,269,288.5,269.5,287.5,270,287,270,287,270,287,270.5,286,271,286,271,286,271,285,273,285]},
@@ -1516,76 +1545,65 @@ EYES.forEach((E,i)=>{E.pu=pus[i];E.pc=pcs[i];E.gl=gls[i];E.p=[0,0];E.v=[0,0];E.s
 const fit=(E,ox,oy)=>{const n=E.r.length/2-1,y=Math.min(Math.max(E.c[1]+oy,E.y0),E.y0+n/2),k=Math.round((y-E.y0)*2),x=Math.min(Math.max(E.c[0]+ox,E.r[k*2]),E.r[k*2+1]-E.m);return[x-E.c[0],y-E.c[1]]};
 const draw=E=>{const x=E.c[0]+E.p[0],y=E.c[1]+E.p[1],t=`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${E.s.toFixed(3)})`;
  E.pu.setAttribute('transform',t);E.pc.setAttribute('transform',t);
- /* Reflet : la lumière vient d'en haut à gauche, il ne suit que 85 % du mouvement : il dérive à peine vers la lumière, sans sortir de la pupille de la pupille */
  E.gl.setAttribute('cx',(E.gx+E.p[0]*E.g[2]).toFixed(2));E.gl.setAttribute('cy',(E.gy+E.p[1]*E.g[2]).toFixed(2))};
 EYES.forEach(draw);
-let hov=false;
-if(!RMe){
-let mode='home',px=0,py=0,lastMove=performance.now(),touchT=0,idleG=[0,0],idleNext=0,raf=0,last=0,visible=true;
-const now=()=>performance.now();
-/* Direction du regard d'un œil vers (x, y), depuis son propre centre à l'écran.
-   Atténuation : |g| = dist / hypot(dist, D), D = 0,22 × largeur de l'avatar (≈ 84 px) : 0,5 à 50 px, 0,9 à 175 px, 0,97 à 340 px. */
+let wakeEyes=()=>{};
+if(!RMa){
+let mode='home',px=0,py=0,lastMove=now(),touchT=0,er=0,last=0,visible=true;
+/* Direction d'un œil vers un point de l'écran, depuis son propre centre ; |g| = d / hypot(d, 0,22 × largeur) */
 const aim=(E,x,y)=>{const r=svg.getBoundingClientRect(),cx=r.left+E.c[0]/627*r.width,cy=r.top+E.c[1]/627*r.height,dx=x-cx,dy=y-cy,h=Math.hypot(dx,dy,r.width*.22);return[dx/h,dy/h]};
-/* g (disque unité) → décalage : portée propre à chaque côté, puis limite réelle de l'œil dans cette direction */
 const off=(E,g)=>fit(E,g[0]*(g[0]<0?E.a[0]:E.a[1]),g[1]*(g[1]<0?E.a[2]:E.a[3]));
-addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&!e.isPrimary)return;px=e.clientX;py=e.clientY;mode=e.pointerType==='mouse'?'track':'touch';lastMove=touchT=now();wake()},{passive:true});
-addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;px=e.clientX;py=e.clientY;mode='touch';lastMove=touchT=now();wake()},{passive:true});
-document.documentElement.addEventListener('mouseleave',()=>{mode='home';lastMove=now();wake()});
-addEventListener('blur',()=>{mode='home';lastMove=now();wake()});
-const tick=t=>{raf=0;const dt=Math.min(.05,last?(t-last)/1000:.016);last=t;
- if(mode==='touch'&&t-touchT>1600)mode='home';
- const still=t-lastMove,idle=mode==='track'&&still>2500||mode==='home'&&still>5000;
- /* Errance : petits regards autour du dernier point visé, parfois un coup d'œil plus large */
- if(idle&&t>idleNext){const b=mode==='home'?[0,0]:aim(EYES[0],px,py),big=Math.random()<.2,a=Math.random()*Math.PI*2,r=big?.45+Math.random()*.3:.1+Math.random()*.18;
-  idleG=[b[0]*.75+Math.cos(a)*r,b[1]*.75+Math.sin(a)*r*.8];idleNext=t+(big?800+Math.random()*900:1400+Math.random()*1800)}
- if(!idle)idleNext=0;
- /* Ressort léger : vif et bien amorti en suivi, plus doux en errance et pour revenir au centre */
- const K=mode==='home'?40:idle?60:170,C=2*Math.sqrt(K)*(mode==='home'?1:.88);let moving=false;
- EYES.forEach(E=>{let g=idle?idleG:mode==='home'?[0,0]:aim(E,px,py);const m=Math.hypot(g[0],g[1]);if(m>1)g=[g[0]/m,g[1]/m];
-  const tg=off(E,g);
-  for(let j=0;j<2;j++){E.v[j]+=((tg[j]-E.p[j])*K-E.v[j]*C)*dt;E.p[j]+=E.v[j]*dt;if(Math.abs(tg[j]-E.p[j])>.01||Math.abs(E.v[j])>.02)moving=true}
-  /* Pupille un peu dilatée (×1,1) quand on survole le visage */
-  const st=hov?1.1:1;E.sv+=((st-E.s)*120-E.sv*2*Math.sqrt(120)*.8)*dt;E.s+=E.sv*dt;if(Math.abs(st-E.s)>.001||Math.abs(E.sv)>.01)moving=true;
+/* ----- Regard au repos : il regarde de vrais éléments de la page, par saccades (~120 ms) et fixations irrégulières ----- */
+const R=Math.random,rv=el=>{if(!el)return null;const r=el.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth?r:null};
+const pickEl=s=>{const l=[...document.querySelectorAll(s)].filter(rv);return l.length?l[Math.floor(R()*l.length)]:null};
+const SRC={nav:'.nav a',facts:'#p-about .ea-facts li span',yl:'#p-about .ea-yr.l',yr:'#p-about .ea-yr.r',dem:'#p-about .ea-c3 .ea-man'};
+let fx=null,prevK='',fixEnd=0,microAt=0,sacT=-1e9,idleT0=-1,gIdle=[0,0];
+const choose=t=>{const W=[['me',on?26:32],['nav',12],['facts',13],['yl',8],['yr',8],['dem',11]];if(on)W.push(['ico',34]);
+ let tot=0;const c=W.filter(w=>w[0]!==prevK);c.forEach(w=>tot+=w[1]);let x=R()*tot,k='me';for(const w of c){x-=w[1];if(x<=0){k=w[0];break}}
+ let f=null;
+ if(k==='me'){const g0=[(R()-.5)*.22,(R()-.5)*.16-.02];f={k,g0,g:g0}}
+ else if(k==='ico'){const l=its.filter(i=>+i.style.opacity>.9),el=l.length?l[Math.floor(R()*l.length)]:its[0];f={k,el,j:[(R()-.5)*14,(R()-.5)*14]}}
+ else{const el=pickEl(SRC[k]),r=rv(el);if(r)f={k,x:r.left+r.width*(.12+.76*R()),y:r.top+r.height*(.2+.6*R()),j:[0,0]};else return choose2(t)}
+ prevK=k;fx=f;av.dataset.gaze=k;
+ /* Durées irrégulières : la plupart entre 0,8 et 2 s, parfois plus longues, l'icône suivie un peu plus longtemps */
+ fixEnd=t+(k==='ico'?1300+R()*1300:650+1350*Math.pow(R(),1.5)+(R()<.14?700:0));microAt=t+220+R()*520;return true};
+const choose2=t=>{prevK='';const g0=[(R()-.5)*.2,(R()-.5)*.14];fx={k:'me',g0,g:g0};av.dataset.gaze='me';fixEnd=t+900+R()*900;microAt=t+300+R()*500;return true};
+const gFix=E=>{if(!fx)return[0,0];const g=gFix0(E),m=fx.mj||[0,0];return[g[0]+m[0],g[1]+m[1]]};
+const gFix0=E=>{if(fx.k==='me')return fx.g;
+ if(fx.k==='ico'){const r=fx.el.getBoundingClientRect();return aim(E,r.left+r.width/2+fx.j[0],r.top+r.height/2+fx.j[1])}
+ return aim(E,fx.x+fx.j[0],fx.y+fx.j[1])};
+addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&!e.isPrimary)return;px=e.clientX;py=e.clientY;mode=e.pointerType==='mouse'?'track':'touch';lastMove=touchT=now();wakeEyes()},{passive:true});
+addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;px=e.clientX;py=e.clientY;mode='touch';lastMove=touchT=now();wakeEyes()},{passive:true});
+document.documentElement.addEventListener('mouseleave',()=>{mode='home';wakeEyes()});
+addEventListener('blur',()=>{mode='home';wakeEyes()});
+const sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const tick=t=>{er=0;const dt=Math.min(.05,last?(t-last)/1000:.016);last=t;
+ if(mode==='touch'&&t-touchT>1600){mode='home';lastMove=t}
+ const idle=t-lastMove>1500;
+ if(idle){if(idleT0<0){idleT0=t;prevK='';choose(t);sacT=-1e9}
+  else if(t>fixEnd){choose(t);sacT=t}
+  else if(t>microAt){/* micro-correction : petit recalage, jamais exactement le même point */
+   fx.mj=[(R()-.5)*.16,(R()-.5)*.12];
+   microAt=t+260+R()*700;sacT=t}}
+ else{idleT0=-1;fx=null;if(av.dataset.gaze)delete av.dataset.gaze}
+ /* Passage souris → repos progressif (0,9 s), sans saut ; ressorts : suivi 170, saccade 1500 (~120 ms), fixation 240 */
+ const w=idle?sm((t-idleT0)/900):0,sac=idle&&t-sacT<150&&w>=1;
+ const K=sac?1500:idle?(w<1?70:240):mode==='home'?60:170,C=2*Math.sqrt(K)*(sac||idle?1:.88);let moving=idle;
+ EYES.forEach(E=>{const gm=mode==='home'?[0,0]:aim(E,px,py);let g=gm;
+  if(idle){const gi=gFix(E),tw=(Math.sin(t/430)+Math.sin(t/170+1.3)*.5)*.018;g=[gm[0]+(gi[0]-gm[0])*w+tw,gm[1]+(gi[1]-gm[1])*w+tw*.6]}
+  const m=Math.hypot(g[0],g[1]);if(m>1)g=[g[0]/m,g[1]/m];const tg=off(E,g);
+  /* intégration par petits pas (≤ 4 ms) : stable même avec des images lentes */
+  const n=Math.ceil(dt/.004),h=dt/n;for(let j=0;j<2;j++){for(let q=0;q<n;q++){E.v[j]+=((tg[j]-E.p[j])*K-E.v[j]*C)*h;E.p[j]+=E.v[j]*h}if(!isFinite(E.p[j])){E.p[j]=0;E.v[j]=0}if(Math.abs(tg[j]-E.p[j])>.01||Math.abs(E.v[j])>.02)moving=true}
+  /* Pupille un peu dilatée (×1,1) quand on survole Enzo */
+  const st=hov?1.1:1;for(let q=0;q<n;q++){E.sv+=((st-E.s)*120-E.sv*2*Math.sqrt(120)*.8)*h;E.s+=E.sv*h}if(Math.abs(st-E.s)>.001||Math.abs(E.sv)>.01)moving=true;
   draw(E)});
- if(visible&&(moving||idle||mode!=='home'||still<6000))raf=requestAnimationFrame(tick)};
-const wake=()=>{if(!raf&&visible){last=0;raf=requestAnimationFrame(tick)}};
-av.addEventListener('ea-wake',wake);
-/* Ne tourne que quand l'avatar est à l'écran */
-if('IntersectionObserver' in window)new IntersectionObserver(es=>{visible=es[es.length-1].isIntersecting;if(visible)wake()}).observe(av);
-wake();
+ if(visible&&(moving||t-lastMove<1700))er=requestAnimationFrame(tick)};
+wakeEyes=()=>{if(!er&&visible){last=0;er=requestAnimationFrame(tick)}};
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{visible=es[es.length-1].isIntersecting;vis0=visible;if(visible){wakeEyes();if(on&&!raf)raf=requestAnimationFrame(loop)}}).observe(av);
+wakeEyes();
 }
-/* Bulle au survol du visage : grande, en Familjen Grotesk, jamais sur les yeux ni hors de l'écran */
-const tip=document.createElement('div');tip.className='ea-tip';tip.setAttribute('aria-hidden','true');tip.innerHTML='<span>Tu veux savoir ce que j’ai dans la tête&nbsp;?</span>';document.body.appendChild(tip);
-const tsp=tip.firstChild;
-let tOn=false,armed=true,mx=0,my=0,bx=0,by=0,traf=0,tlast=0,fx=false,fy=false;
-const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-/* Côté : vers l'extérieur du visage ; au-dessus du curseur s'il est plus haut que les yeux, en dessous sinon ; retournée si elle sort de l'écran */
-const side=(x,y)=>{const r=av.getBoundingClientRect(),w=tsp.offsetWidth,h=tsp.offsetHeight+18,G=26,M=12;
- let ax=x<r.left+r.width*.5,ay=y>r.top+r.height*.445;
- if(ax&&x-G-w<M)ax=false;else if(!ax&&x+G+w>innerWidth-M)ax=true;
- if(ay&&y+G+h>innerHeight-M)ay=false;else if(!ay&&y-G-h<M)ay=true;
- if(ax!==fx||ay!==fy){fx=ax;fy=ay;tip.classList.toggle('fx',fx);tip.classList.toggle('fy',fy)}};
-const place=(x,y)=>{const w=tsp.offsetWidth,h=tsp.offsetHeight,G=26,M=12;
- let l=fx?x-G-w:x+G,tp=fy?y+G+18:y-G-18-h;l=Math.min(Math.max(M,l),innerWidth-M-w);tp=Math.min(Math.max(M,tp),innerHeight-M-h);
- tip.style.transform=`translate3d(${l.toFixed(1)}px,${tp.toFixed(1)}px,0)`};
-const tloop=t=>{traf=0;const dt=Math.min(.05,tlast?(t-tlast)/1000:.016);tlast=t;const k=RMe?1:1-Math.exp(-dt*10);bx+=(mx-bx)*k;by+=(my-by)*k;side(mx,my);place(bx,by);
- if(tOn||Math.abs(mx-bx)+Math.abs(my-by)>.3)traf=requestAnimationFrame(tloop)};
-const show=o=>{o=o&&armed&&!av.classList.contains('open');if(o===tOn)return;tOn=o;hov=o;av.dispatchEvent(new Event('ea-wake'));tip.classList.toggle('on',o);if(o&&!traf){tlast=0;traf=requestAnimationFrame(tloop)}};
-if(fine&&hit){
- hit.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;if(!tOn){bx=mx=e.clientX;by=my=e.clientY;side(mx,my);place(bx,by)}show(true)});
- hit.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!tOn)show(true)},{passive:true});
- hit.addEventListener('pointerleave',()=>{armed=true;show(false)});
- av.addEventListener('pointerdown',()=>{armed=false;show(false)});
- av.addEventListener('keydown',()=>show(false));
- new MutationObserver(()=>{if(av.classList.contains('open'))show(false)}).observe(av,{attributes:true,attributeFilter:['class']});
-}
-}
-}
-/* ===== Yeux vivants (fin JS) ===== */
-av.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(!on)}});
 const open=()=>{ph.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>ph.classList.add('on')));setTimeout(()=>ph.querySelector('.ea-ph-x').focus(),300)};
 const close=()=>{ph.classList.remove('on');setTimeout(()=>{ph.hidden=true;av.focus()},450)};
-
 ph.addEventListener('click',e=>{if(e.target.closest('[data-x]'))close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!ph.hidden)close()});
 }
