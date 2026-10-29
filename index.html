@@ -1730,18 +1730,23 @@ function render(t){
  }
  if(!V&&t>=T.arrow&&!ST.ar){ST.ar=true;d.classList.remove('ouv-noar')}
  draw()}
-function loop(now){if(ST.done||V)return;
+function loop(now){if(ST.done||V||ST.vs)return;
  let t=now-ST.t0-ST.hold;
  /* Chargement réel : si les 8 couvertures ne sont pas prêtes, les planches tournent encore (3,5 s au plus) */
  if(t>=T.grow-10&&!ready()&&now-ST.t0<3500){if(!ST.hs){ST.hs=now;OA.forEach(a=>a.pause())}
   requestAnimationFrame(loop);return}
  if(ST.hs){ST.hold+=now-ST.hs;ST.hs=0;OA.forEach(a=>a.play());t=now-ST.t0-ST.hold}
  render(t);if(t>=T.end){finish();return}requestAnimationFrame(loop)}
+/* Pause quand on quitte l'onglet ou la fenêtre ; reprise au même instant au retour */
+function away(){if(ST.done||V||ST.vs)return;ST.vs=performance.now();OA.forEach(a=>a.pause())}
+function back(){if(ST.done||V||!ST.vs||document.hidden||!document.hasFocus())return;ST.hold+=performance.now()-ST.vs;ST.vs=0;if(!ST.hs)OA.forEach(a=>a.play());requestAnimationFrame(loop)}
+document.addEventListener('visibilitychange',()=>document.hidden?away():back());
+addEventListener('blur',away);addEventListener('focus',back);
 const mark=()=>{try{sessionStorage.setItem(KEY,'1')}catch(e){}};
 function start(){if(V||!ouvOn())return;mark();
  if(RM){const v=document.createElement('div');v.id='ouv-veil';document.body.appendChild(v);finish();
   v.animate([{opacity:1},{opacity:0}],{duration:300,easing:'linear',fill:'forwards'}).finished.then(()=>v.remove(),()=>v.remove());return}
- cancelAnimationFrame(raf);raf=0;prep();d.classList.add('ouv-noar');build();ST={done:false,t0:performance.now(),hold:0,hs:0,ar:false};
+ cancelAnimationFrame(raf);raf=0;prep();d.classList.add('ouv-noar');build();ST={done:false,t0:performance.now(),hold:0,hs:0,vs:0,ar:false};
  render(0);d.classList.remove('ouv-pre');skipBtn(true);requestAnimationFrame(loop)}
 /* Fin : animations annulées (transform revient à none, identique à la dernière image), carrousel normal */
 function finish(){cancelAll();skipBtn(false);ST.done=true;V=false;mark();d.classList.remove('ouv','ouv-pre','seek','ouv-noar');
