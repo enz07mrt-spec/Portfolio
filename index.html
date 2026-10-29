@@ -1656,7 +1656,7 @@ addEventListener('resize',()=>{if(onHome){geo();draw()}});
    Pilote les vrais éléments de l'accueil : cartes, compteur, menu, cartouche, fiche, heure, e-mail.
    0-700      une seule image, au centre, droite (elle se dévoile par le haut)
    700-1700   elle grandit lentement (2,4 fois sur ordinateur)
-   1700-4500  les autres images apparaissent ; la pile fait deux tours (16 cartes) et se pose sur le 01
+   1700-4900  les autres images apparaissent ; la pile part de Provennica, fait 19 cartes et se pose sur le 01
    1700-4300  elle rétrécit et se pose en douceur, sans rebond ; grands textes à partir de 3300
    Grands textes : entrée en grand (translate seul), attente immobile, UNE pose (FLIP) vers « none »
    5450  la flèche de « Projets » ; 5450-6180 les informations ; 6250 fin
@@ -1664,8 +1664,8 @@ addEventListener('resize',()=>{if(onHome){geo();draw()}});
    ===================================================================== */
 const OUV=(()=>{
 const KEY='enzo-ouverture',N=P.length,cl=x=>x<0?0:x>1?1:x,f2=n=>Math.round(n*100)/100;
-const C0=-16,IS=md(C0),cardS=cards[IS];
-const T={grow:700,growD:1000,cur0:1700,curD:2800,arrow:5450,info:5450,end:6250};
+const C0=-19,IS=md(C0),cardS=cards[IS];
+const T={grow:700,growD:1000,cur0:1700,curD:3200,arrow:5450,info:5450,end:6250};
 const SH={t:T.grow+T.growD,D:2600};
 const POSE=900,EPOSE='cubic-bezier(.22,1,.36,1)',EIN='cubic-bezier(.25,1,.5,1)',EINFO='cubic-bezier(.22,1,.36,1)';
 function bez(x1,y1,x2,y2){const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by;
