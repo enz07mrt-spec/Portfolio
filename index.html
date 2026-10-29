@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/eclipse/ambiance-01-dome-oculus.jpg">
-<script>(()=>{const d=document.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,h=location.hash;let s=null;try{s=sessionStorage.getItem('enzo-ouverture')}catch(e){}d.classList.add(rm?'rm':'mo');if((!h||h==='#'||h==='#/')&&(!s||/[?&]rejouer/.test(location.search))){d.classList.add('ouv','ouv-pre','ouv-noar');setTimeout(()=>d.classList.remove('ouv-pre'),6000)}if(matchMedia('(hover:hover) and (pointer:fine)').matches)d.classList.add('fine')})()</script>
+<script>(()=>{const d=document.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,h=location.hash;let s=null;try{s=sessionStorage.getItem('enzo-ouverture')}catch(e){}d.classList.add(rm?'rm':'mo');if((!h||h==='#'||h==='#/')&&(!s||/[?&]rejouer/.test(location.search))){d.classList.add('ouv','ouv-pre','ouv-noar');setTimeout(()=>d.classList.remove("ouv-pre"),7000)}if(matchMedia('(hover:hover) and (pointer:fine)').matches)d.classList.add('fine')})()</script>
 <style>
 :root{--paper:#F5EFE5;--sheet:#FBFAF7;--ink:#000;--ink2:#5E5C57;--rule:#CFCBC2;--t2:#E2DED5;--t3:#D7D2C8;
 --e:cubic-bezier(.25,.46,.45,.94);--ec:cubic-bezier(.76,0,.24,1);--m:16px;
@@ -1651,22 +1651,22 @@ addEventListener('hashchange',route);
 addEventListener('resize',()=>{if(onHome){geo();draw()}});
 
 /* =====================================================================
-   OUVERTURE DE L'ACCUEIL (maquette chantiers/design-portfolio/ouverture.html, v4)
+   OUVERTURE DE L'ACCUEIL (maquette chantiers/design-portfolio/ouverture.html, v5)
    Une fois par session, seulement à l'arrivée sur l'accueil (#/ ou sans hash) ; ?rejouer la force.
    Pilote les vrais éléments de l'accueil : cartes, compteur, menu, cartouche, fiche, heure, e-mail.
-   0-1920     les images seules : une carte au centre où passent 06, 07, 08, 01, 02, 03, 04, puis 05 reste
-   1920-2420  la carte 05 grandit (2,4 fois sur ordinateur)
-   2300-4700  la pile fait un tour et demi (12 cartes) et se pose sur le 01
-   2420-4000  elle rétrécit, puis ressort amorti (0,96, 1,01) posé vers 4550
+   0-700      une seule image, au centre, droite (elle se dévoile par le haut)
+   700-1700   elle grandit lentement (2,4 fois sur ordinateur)
+   1600-5000  la pile fait un tour et demi (12 cartes) et se pose sur le 01
+   1700-4000  elle rétrécit, puis ressort amorti ; grands textes à partir de 3300
    Grands textes : entrée en grand (translate seul), attente immobile, UNE pose (FLIP) vers « none »
-   4250  la flèche de « Projets » ; 4250-4980 les informations ; 5000 fin
+   5450  la flèche de « Projets » ; 5450-6180 les informations ; 6250 fin
    Passer : clic, touche, Échap, molette. Animations réduites : fondu de 300 ms.
    ===================================================================== */
 const OUV=(()=>{
 const KEY='enzo-ouverture',N=P.length,cl=x=>x<0?0:x>1?1:x,f2=n=>Math.round(n*100)/100;
 const C0=-12,IS=md(C0),cardS=cards[IS];
-const T={flash:240,nFl:N-1,show:(N-1)*240,grow:1920,growD:500,cur0:2300,curD:2400,arrow:4250,info:4250,end:5000};
-const SH={t:T.grow+T.growD,D:1580,m:1.6,depth:.04};
+const T={grow:700,growD:1000,cur0:1600,curD:3400,arrow:5450,info:5450,end:6250};
+const SH={t:T.grow+T.growD,D:2300,m:1.6,depth:.04};
 const POSE=900,EPOSE='cubic-bezier(.22,1,.36,1)',EIN='cubic-bezier(.25,1,.5,1)',EINFO='cubic-bezier(.22,1,.36,1)';
 function bez(x1,y1,x2,y2){const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by;
  const X=t=>((ax*t+bx)*t+cx)*t,Y=t=>((ay*t+by)*t+cy)*t,dX=t=>(3*ax*t+2*bx)*t+cx;
@@ -1675,14 +1675,11 @@ function bez(x1,y1,x2,y2){const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*
 const bEC=bez(.76,0,.24,1),EF=bez(.7,0,.12,1),EX=bez(.16,1,.3,1);
 
 /* Planches : les 7 autres couvertures, dans l'ordre où la pile les fera ensuite passer (créées seulement si l'ouverture se joue) */
-let FL=null,FLI=[],shown=-2,loaded=0,covers=[];
+let FL=null,loaded=0,covers=[];
 function prep(){if(FL)return;
- FL=document.createElement('span');FL.className='ouv-fl';FL.setAttribute('aria-hidden','true');
- FL.innerHTML=Array.from({length:N-1},(_,j)=>(IS+1+j)%N).map(i=>{const c=P[i].cover;return `<img src="assets/${c.f}" alt="" decoding="async" hidden${c.k==='w'?' style="object-position:center 15%"':''}>`}).join('');
- $('.fr',cardS).appendChild(FL);FLI=$$('img',FL);shown=-2;
+ FL=1;
  covers=$$('.fr>img',river);loaded=0;covers.forEach(im=>{const ok=()=>{loaded++};if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok,{once:true});im.addEventListener('error',ok,{once:true})}})}
 const ready=()=>loaded>=covers.length;
-function setFlash(k){if(!FL||k===shown)return;shown=k;FL.hidden=k<0;FLI.forEach((im,j)=>im.hidden=j!==k)}
 
 let ST={done:true},OA=[],V=false,sSmall=1,S0=2.4,shrinkEls=[],skipAt=0,POSES=[];
 function cancelAll(){OA.forEach(a=>{try{a.cancel()}catch(e){}});OA=[];shrinkEls.forEach(e=>e.style.removeProperty('transform-origin'));shrinkEls=[];POSES=[]}
@@ -1697,7 +1694,7 @@ function fly(name,el,o){const D=o.p1+o.h+POSE,k1=+(o.p1/D).toFixed(5),k2=+((o.p1
 function info(el,at){if(!el)return;OA.push(el.animate([{filter:'opacity(0)',translate:'0px 7px'},{filter:'opacity(1)',translate:'0px 0px'}],{duration:520,delay:at,easing:EINFO,fill:'both'}))}
 function build(){const W=innerWidth,H=innerHeight,dk=DESK.matches;
  sSmall=W*(dk?.36:.66)/cardS.offsetWidth;S0=dk?2.4:1.9;
- const rn=cnum.getBoundingClientRect(),I0=T.info,t1=2400,t2=2500,t3=2600,HO=500;
+ const rn=cnum.getBoundingClientRect(),I0=T.info,t1=3300,t2=3400,t3=3500,HO=500;
  if(dk){
   fly('01',cnum,{or:'0% 100%',s:3,t1:[W*.03,0],t0:[W*.03,rn.height*3*.95],at:t1,p1:600,h:HO});
   $$('.nav a').forEach((a,i)=>{const r=a.getBoundingClientRect(),s=2,y=H*.13+i*r.height*s*.96-r.top;fly('menu '+(i+1),a,{or:'0% 0%',s,t1:[0,y],t0:[-(r.width*s+60),y],at:t2+i*60,p1:520,h:HO})});
@@ -1715,8 +1712,6 @@ function build(){const W=innerWidth,H=innerHeight,dk=DESK.matches;
   info($('.mbtn'),I0);info($('.minfo .ic'),I0+40);info($('.minfo .ix'),I0+90);info($('.ma'),I0+140);info($('.hint'),I0+190);
  }}
 /* Défilement des planches : départ rapide puis ralentissement (durées croissantes, même durée totale) */
-const FLT=(()=>{const n=T.nFl,w=Array.from({length:n},(_,i)=>100+i*280/Math.max(1,n-1)),sm=w.reduce((a,b)=>a+b,0);let acc=0;return w.map(x=>acc+=x/sm*T.show)})();
-const flashAt=t=>{for(let i=0;i<FLT.length;i++)if(t<FLT[i])return i;return FLT.length-1};
 const curAt=t=>C0*(1-EF(cl((t-T.cur0)/T.curD)));
 function scaleAt(t){if(t<T.grow)return sSmall;
  if(t<SH.t)return sSmall+(S0-sSmall)*bEC(cl((t-T.grow)/T.growD));
@@ -1727,8 +1722,8 @@ function render(t){
  S=scaleAt(t);{const t0=T.grow+T.growD;STR=t<t0?1:1-bEC(cl((t-t0)/700))}
  if(t<T.grow){cur=C0;NA=0;VEL=0;
   const e=EX(cl(t/420));cardS.style.clipPath=e>=1?'':`inset(${((1-e)*100).toFixed(2)}% 0 0 0)`;
-  setFlash(t<T.show?flashAt(t):-1);
- }else{cardS.style.clipPath='';setFlash(-1);
+
+ }else{cardS.style.clipPath='';
   NA=cl((t-T.grow-240)/260);cur=curAt(t);VEL=Math.max(-1.5,Math.min(1.5,(cur-curAt(t-16.67))*5.85));
  }
  if(!V&&t>=T.arrow&&!ST.ar){ST.ar=true;d.classList.remove('ouv-noar')}
@@ -1736,8 +1731,8 @@ function render(t){
 function loop(now){if(ST.done||V)return;
  let t=now-ST.t0-ST.hold;
  /* Chargement réel : si les 8 couvertures ne sont pas prêtes, les planches tournent encore (3,5 s au plus) */
- if(t>=T.show-10&&!ready()&&now-ST.t0<3500){if(!ST.hs){ST.hs=now;OA.forEach(a=>a.pause())}
-  setFlash(Math.floor((now-ST.hs)/T.flash)%T.nFl);requestAnimationFrame(loop);return}
+ if(t>=T.grow-10&&!ready()&&now-ST.t0<3500){if(!ST.hs){ST.hs=now;OA.forEach(a=>a.pause())}
+  requestAnimationFrame(loop);return}
  if(ST.hs){ST.hold+=now-ST.hs;ST.hs=0;OA.forEach(a=>a.play());t=now-ST.t0-ST.hold}
  render(t);if(t>=T.end){finish();return}requestAnimationFrame(loop)}
 const mark=()=>{try{sessionStorage.setItem(KEY,'1')}catch(e){}};
@@ -1748,7 +1743,7 @@ function start(){if(V||!ouvOn())return;mark();
  render(0);d.classList.remove('ouv-pre');requestAnimationFrame(loop)}
 /* Fin : animations annulées (transform revient à none, identique à la dernière image), carrousel normal */
 function finish(){cancelAll();ST.done=true;V=false;mark();d.classList.remove('ouv','ouv-pre','seek','ouv-noar');
- S=1;NA=1;VEL=0;STR=0;cur=tgt=0;pend=0;cardS.style.clipPath='';if(FL){FL.remove();FL=null;FLI=[]}draw();
+ S=1;NA=1;VEL=0;STR=0;cur=tgt=0;pend=0;cardS.style.clipPath='';FL=null;draw();
  /* Couches des cartes recréées à l'échelle 1 (sinon Chrome garde la trame de l'échelle d'ouverture : image moins nette) */
  cards.forEach(c=>c.style.willChange='auto');requestAnimationFrame(()=>requestAnimationFrame(()=>cards.forEach(c=>c.style.removeProperty('will-change'))))}
 function skip(){if(!ouvOn()||V)return;skipAt=performance.now();finish()}
