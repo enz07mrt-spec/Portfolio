@@ -2,3 +2,7 @@
 .vercel
 .git
 README.md
+scripts/
+assets/MANIFEST.txt
+.DS_Store
+node_modules/
