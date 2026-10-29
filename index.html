@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/eclipse/ambiance-01-dome-oculus.jpg">
-<script>(()=>{const d=document.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,h=location.hash;let s=null;try{s=sessionStorage.getItem('enzo-ouverture')}catch(e){}d.classList.add(rm?'rm':'mo');if((!h||h==='#'||h==='#/')&&(!s||/[?&]rejouer/.test(location.search))){d.classList.add('ouv','ouv-pre','ouv-noar');setTimeout(()=>d.classList.remove("ouv-pre"),7000)}if(matchMedia('(hover:hover) and (pointer:fine)').matches)d.classList.add('fine')})()</script>
+<script>(()=>{const d=document.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,h=location.hash;d.classList.add(rm?'rm':'mo');if(!h||h==='#'||h==='#/'){d.classList.add('ouv','ouv-pre','ouv-noar');setTimeout(()=>d.classList.remove("ouv-pre"),7000)}if(matchMedia('(hover:hover) and (pointer:fine)').matches)d.classList.add('fine')})()</script>
 <style>
 :root{--paper:#F5EFE5;--sheet:#FBFAF7;--ink:#000;--ink2:#5E5C57;--rule:#CFCBC2;--t2:#E2DED5;--t3:#D7D2C8;
 --e:cubic-bezier(.25,.46,.45,.94);--ec:cubic-bezier(.76,0,.24,1);--m:16px;
@@ -764,6 +764,9 @@ html.ouv-noar .nav a[aria-current] [data-roll]{transform:none!important}
 /* Les planches qui défilent dans la première carte */
 .ouv-fl{position:absolute;inset:0;z-index:1;background:var(--t3)}
 .ouv-fl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#ouv-skip{position:fixed;right:20px;bottom:20px;z-index:3001;font:inherit;font-size:11px;line-height:14px;color:var(--ink);background:none;border:0;padding:6px 0 0 12px;cursor:pointer;opacity:.62;transition:opacity .3s}
+#ouv-skip:hover,#ouv-skip:focus-visible{opacity:1}
+@media(max-width:1023px){#ouv-skip{font-size:12px;line-height:16px;right:16px;bottom:16px}}
 #ouv-veil{position:fixed;inset:0;z-index:3000;background:var(--paper);pointer-events:none}
 html.seek .nav a::before,html.seek .nav a::after,html.seek .nav a [data-roll]{transition:none!important}
 </style>
@@ -1217,7 +1220,7 @@ function sync(i,dir){if(i===last)return;const inst=last<0;last=i;const p=P[i];
 
 /* Molette, trackpad, flèches, glisser */
 let onHome=false,acc=0,lock=0,lastW=0;
-addEventListener('wheel',e=>{if(ouvOn()){OUV.skip();return}if(!onHome||$('#zoom').open||!$('#mnav').hidden)return;e.preventDefault();used();
+addEventListener('wheel',e=>{if(ouvOn()){e.preventDefault();return}if(!onHome||$('#zoom').open||!$('#mnav').hidden)return;e.preventDefault();used();
  const v=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX,px=e.deltaMode===1?v*40:e.deltaMode===2?v*800:v;
  const n=px*(10.8/innerHeight)*Math.min(1,1512/innerWidth,982/innerHeight),pad=e.deltaMode===0&&(e.deltaX!==0||Math.abs(e.deltaY)<24);
  wheeling=true;clearTimeout(snapT);
@@ -1225,7 +1228,7 @@ addEventListener('wheel',e=>{if(ouvOn()){OUV.skip();return}if(!onHome||$('#zoom'
  else pend+=Math.sign(n)*Math.max(1,Math.min(4,Math.round(Math.abs(n)*.7)));
  kick()},{passive:false});
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!onHome||ouvOn())return;mxT=(e.clientX/innerWidth)*2-1;kick()},{passive:true});
-addEventListener('keydown',e=>{if(ouvOn()){OUV.skip();return}if(e.key==='Escape')closeMenu();if(!onHome||e.altKey||e.metaKey||e.ctrlKey||!$('#mnav').hidden)return;const t=e.target,k=e.key;
+addEventListener('keydown',e=>{if(ouvOn()){if(e.key!=='Tab'&&!(e.target.closest&&e.target.closest('#ouv-skip')))e.preventDefault();return}if(e.key==='Escape')closeMenu();if(!onHome||e.altKey||e.metaKey||e.ctrlKey||!$('#mnav').hidden)return;const t=e.target,k=e.key;
  if(k==='ArrowDown'||k==='ArrowRight'||k==='PageDown'||(k===' '&&t===stage)){e.preventDefault();go(tgt+1)}
  else if(k==='ArrowUp'||k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(tgt-1)}
  else if(k==='Home'){e.preventDefault();go(0)}else if(k==='End'){e.preventDefault();go(P.length-1)}
@@ -1652,7 +1655,7 @@ addEventListener('resize',()=>{if(onHome){geo();draw()}});
 
 /* =====================================================================
    OUVERTURE DE L'ACCUEIL (maquette chantiers/design-portfolio/ouverture.html, v5)
-   Une fois par session, seulement à l'arrivée sur l'accueil (#/ ou sans hash) ; ?rejouer la force.
+   À chaque chargement ou rechargement de l'accueil (#/ ou sans hash), jamais en changeant de page.
    Pilote les vrais éléments de l'accueil : cartes, compteur, menu, cartouche, fiche, heure, e-mail.
    0-700      une seule image, au centre, droite (elle se dévoile par le haut)
    700-1700   elle grandit lentement (2,4 fois sur ordinateur)
@@ -1660,7 +1663,7 @@ addEventListener('resize',()=>{if(onHome){geo();draw()}});
    1700-4300  elle rétrécit et se pose en douceur, sans rebond ; grands textes à partir de 3300
    Grands textes : entrée en grand (translate seul), attente immobile, UNE pose (FLIP) vers « none »
    5450  la flèche de « Projets » ; 5450-6180 les informations ; 6250 fin
-   Passer : clic, touche, Échap, molette. Animations réduites : fondu de 300 ms.
+   Passer : seulement le texte « Passer », en bas à droite (clic, molette et touches ne font rien). Animations réduites : fondu de 300 ms.
    ===================================================================== */
 const OUV=(()=>{
 const KEY='enzo-ouverture',N=P.length,cl=x=>x<0?0:x>1?1:x,f2=n=>Math.round(n*100)/100;
@@ -1739,16 +1742,20 @@ function start(){if(V||!ouvOn())return;mark();
  if(RM){const v=document.createElement('div');v.id='ouv-veil';document.body.appendChild(v);finish();
   v.animate([{opacity:1},{opacity:0}],{duration:300,easing:'linear',fill:'forwards'}).finished.then(()=>v.remove(),()=>v.remove());return}
  cancelAnimationFrame(raf);raf=0;prep();d.classList.add('ouv-noar');build();ST={done:false,t0:performance.now(),hold:0,hs:0,ar:false};
- render(0);d.classList.remove('ouv-pre');requestAnimationFrame(loop)}
+ render(0);d.classList.remove('ouv-pre');skipBtn(true);requestAnimationFrame(loop)}
 /* Fin : animations annulées (transform revient à none, identique à la dernière image), carrousel normal */
-function finish(){cancelAll();ST.done=true;V=false;mark();d.classList.remove('ouv','ouv-pre','seek','ouv-noar');
+function finish(){cancelAll();skipBtn(false);ST.done=true;V=false;mark();d.classList.remove('ouv','ouv-pre','seek','ouv-noar');
  S=1;NA=1;VEL=0;STR=0;cur=tgt=0;pend=0;cardS.style.clipPath='';FL=null;draw();
  /* Couches des cartes recréées à l'échelle 1 (sinon Chrome garde la trame de l'échelle d'ouverture : image moins nette) */
  cards.forEach(c=>c.style.willChange='auto');requestAnimationFrame(()=>requestAnimationFrame(()=>cards.forEach(c=>c.style.removeProperty('will-change'))))}
 function skip(){if(!ouvOn()||V)return;skipAt=performance.now();finish()}
 /* Le clic qui passe l'ouverture n'ouvre pas de lien */
-addEventListener('pointerdown',()=>{if(ouvOn())skip()},{capture:true});
-addEventListener('click',e=>{if(performance.now()-skipAt<500){e.preventDefault();e.stopPropagation()}},{capture:true});
+/* Pendant l'ouverture, un clic ne fait rien ; seul « Passer », en bas à droite, la termine */
+let SKB=null;
+function skipBtn(on){if(on){if(SKB)return;SKB=document.createElement('button');SKB.type='button';SKB.id='ouv-skip';SKB.className='u hv';SKB.innerHTML='<span data-roll>Passer</span>';
+  SKB.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();skip()});document.body.appendChild(SKB);if(typeof roll==='function')$$('[data-roll]',SKB).forEach(roll)}
+ else if(SKB){SKB.remove();SKB=null}}
+addEventListener('click',e=>{if((ouvOn()||performance.now()-skipAt<500)&&!(e.target.closest&&e.target.closest('#ouv-skip'))){e.preventDefault();e.stopPropagation()}},{capture:true});
 let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0&&ouvOn()&&!V)skip();w0=innerWidth});
 function boot(){Promise.race([document.fonts.ready,wait(1500)]).then(()=>{if(!ouvOn()||V)return;if(!onHome){finish();return}fitTitle(cart4);start()})}
 /* Contrôle pour les tests : seek(ms) fige l'instant ; poses() donne les fenêtres de pose ; finish() termine */
