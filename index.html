@@ -88,8 +88,6 @@ html.fine,html.fine *{cursor:none!important}
 .skip{position:fixed;left:16px;top:8px;z-index:300;background:var(--ink);color:var(--paper);padding:12px 16px;transform:translateY(-300%)}
 .skip:focus{transform:none}
 .mini{font-size:12px;line-height:16px}
-/* Accueil : sans le lieu ni l'heure en haut */
-html.home .clock{display:none!important}
 .dim{opacity:.62}
 .ul,.u [data-roll]{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:2px}
 .u{display:inline-flex;align-items:center;min-height:44px}
@@ -152,7 +150,9 @@ html:not(.home) .hint,html.used .hint{opacity:0!important}
  .mail a{min-height:44px;display:inline-flex;align-items:center}
  .hint{left:auto;right:20px;top:auto;bottom:20px;text-align:right}
  .hint .h-d{display:inline}.hint .h-m{display:none}
- html:not(.home) .vue{display:none}
+ /* Échange « Vue Rendu » (accueil) ↔ « Bordeaux · La Rochelle » (autres pages) : l'un sort vers le haut, l'autre entre juste après */
+ html .frame>.vue,html .frame>.clock{transition:opacity .5s var(--e) .2s,translate .5s var(--e) .2s,visibility 0s linear 0s}
+ html.home .frame>.clock,html:not(.home) .frame>.vue{opacity:0;translate:0 -6px;visibility:hidden;pointer-events:none;transition:opacity .25s var(--e),translate .25s var(--e),visibility 0s linear .25s}
 }
 #mnav{position:fixed;inset:0;z-index:95;background:var(--paper);padding:72px 16px 24px;display:flex;flex-direction:column;justify-content:space-between}
 #mnav a.big-l{display:flex;align-items:center;min-height:64px;font-family:var(--s);font-size:44px;line-height:1;text-transform:uppercase;border-bottom:1px solid var(--rule)}
@@ -697,14 +697,10 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
 #p-about .ea-yrl.r{right:20px;text-align:right}
 #p-about /* Faits,#p-about en haut à droite */
 /* En bref : même grammaire que les colonnes du bas (intitulé gris, filets fins), calé sur les 2 dernières colonnes de la grille */
-.ea-facts{position:absolute;right:20px;top:66px;width:calc((100vw - 216px)/6 + 16px);min-width:200px;font-family:"Archivo",Helvetica,Arial,sans-serif;font-weight:400;letter-spacing:0;font-size:14px;line-height:20px;text-align:left}
-#p-about .ea-facts h2{margin:0 0 8px;font-size:12px;line-height:16px;font-weight:400;color:var(--g)}
-#p-about .ea-facts ul{margin:0;padding:0;list-style:none;border-bottom:1px solid rgba(0,0,0,.12)}
-#p-about .ea-facts li{border-top:1px solid rgba(0,0,0,.12);padding:5px 0 6px}
-@media (min-width:901px) and (max-height:899px){#p-about .ea-facts li{padding:3px 0 4px}}
+.ea-facts{position:absolute;right:20px;top:66px;width:34ch;font-family:"Archivo",Helvetica,Arial,sans-serif;font-weight:400;letter-spacing:0;font-size:12px;line-height:16px;text-align:left}
+/* Même style que le texte d'introduction de l'Index (« 8 projets et 2 ateliers… ») */
+#p-about .ea-facts p{margin:0;max-width:34ch}
 @media (min-width:901px) and (max-height:799px){#p-about .ea-yr{font-size:min(27vw,41vh)}}
-#p-about .ea-facts li{overflow:hidden}
-#p-about .ea-facts span{display:inline-block}
 #p-about /* Avatar */
 .ea-hero{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(300px,62vw);display:grid;justify-items:center;z-index:3}
 #p-about .ea-av{position:relative;width:100%;aspect-ratio:300/380;cursor:pointer;touch-action:manipulation}
@@ -959,14 +955,7 @@ html.seek .nav a::before,html.seek .nav a::after,html.seek .nav a [data-roll]{tr
   <p class="ea-yrl l">Né en</p><p class="ea-yrl r">Bordeaux · La Rochelle</p>
 
   <div class="ea-facts">
-  <h2>En bref</h2>
-  <ul>
-    <li><span>Créatif depuis l’enfance</span></li>
-    <li><span>Entre Bordeaux et La Rochelle</span></li>
-    <li><span>Dix ans de natation</span></li>
-    <li><span>Europe, Caraïbes, Tunisie</span></li>
-    <li><span>Vise la scénographie</span></li>
-  </ul>
+  <p class="mini"><span>Créatif depuis l’enfance, Enzo vit entre Bordeaux et La Rochelle.</span> <span>Il a nagé pendant dix ans et voyagé en Europe, aux Caraïbes et en Tunisie.</span> <span>Aujourd’hui, il vise la scénographie.</span></p>
   </div>
 
   <div class="ea-hero">
@@ -1633,7 +1622,7 @@ const off=(E,g)=>fit(E,g[0]*(g[0]<0?E.a[0]:E.a[1]),g[1]*(g[1]<0?E.a[2]:E.a[3]));
 /* ----- Regard au repos : il regarde de vrais éléments de la page, par saccades (~120 ms) et fixations irrégulières ----- */
 const R=Math.random,rv=el=>{if(!el)return null;const r=el.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth?r:null};
 const pickEl=s=>{const l=[...document.querySelectorAll(s)].filter(rv);return l.length?l[Math.floor(R()*l.length)]:null};
-const SRC={nav:'.nav a',facts:'#p-about .ea-facts li span',yl:'#p-about .ea-yr.l',yr:'#p-about .ea-yr.r',dem:'#p-about .ea-c3 .ea-man'};
+const SRC={nav:'.nav a',facts:'#p-about .ea-facts p span',yl:'#p-about .ea-yr.l',yr:'#p-about .ea-yr.r',dem:'#p-about .ea-c3 .ea-man'};
 let fx=null,prevK='',fixEnd=0,microAt=0,sacT=-1e9,idleT0=-1,gIdle=[0,0];
 const choose=t=>{const W=[['me',on?26:32],['nav',12],['facts',13],['yl',8],['yr',8],['dem',11]];if(on)W.push(['ico',34]);
  let tot=0;const c=W.filter(w=>w[0]!==prevK);c.forEach(w=>tot+=w[1]);let x=R()*tot,k='me';for(const w of c){x-=w[1];if(x<=0){k=w[0];break}}
