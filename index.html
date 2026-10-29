@@ -790,6 +790,67 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
 @media(max-width:900px){#p-about .ea-hero{margin-top:170px!important}}
 /* Ordinateur : personnage un peu plus bas (jusqu'à 55 px), moins sur les écrans peu hauts pour ne jamais toucher les colonnes du bas */
 @media(min-width:901px){#p-about .ea-hero{top:calc(50% + min(55px, max(0px, (100vh - 720px) / 2.6)))}}
+/* ===== À propos : planche CARNET (5 fiches d'archive, préfixe ea-cn-) ===== */
+#p-about{--cn-eo:cubic-bezier(.22,1,.36,1);--cn-ei:cubic-bezier(.5,0,.75,0);--cn-eio:cubic-bezier(.76,0,.24,1);--cn-ratio:4/5;--cn-m:20px;--cn-gut:16px}
+@media (min-width:901px) and (max-height:820px){#p-about{--cn-ratio:1/1}}
+@media (max-width:900px) and (max-height:740px){#p-about{--cn-ratio:1/1}}
+#p-about .ea-av{transform-origin:50% 0;transition:transform 520ms var(--cn-eo) 240ms}
+#p-about.ea-cn-open .ea-av{transition:transform 600ms var(--cn-eo) 0ms}
+#p-about .ea-cols{transition:opacity 240ms linear 520ms,visibility 0s 0s}
+#p-about.ea-cn-open .ea-cols{opacity:0;visibility:hidden;transition:opacity 180ms linear,visibility 0s 180ms}
+.ea-cn{position:absolute;left:0;right:0;bottom:0;z-index:5;isolation:isolate;padding:12px var(--cn-m) 24px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--cn-gut);align-items:start;font:400 12px/16px "Archivo","Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+.ea-cn[hidden]{display:none}
+.ea-cn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg);border-top:1px solid var(--ink);transform:translateY(101%);transition:transform 420ms var(--cn-eio) 280ms}
+.ea-cn-open .ea-cn::before{transform:none;transition:transform 560ms var(--cn-eo) 60ms}
+.ea-cn-lab{grid-column:1/2;grid-row:1;margin:0;min-width:0}
+.ea-cn-lab h2{margin:0;font-family:var(--s);font-weight:500;font-size:16px;line-height:18px;letter-spacing:-.01em;text-transform:uppercase;color:var(--ink)}
+.ea-cn-lab p{margin:4px 0 0;color:var(--g)}
+.ea-cn-lab .ea-cn-k{margin-top:16px}
+.ea-cn-x{grid-column:12/13;grid-row:1;justify-self:end;margin-top:-12px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;font:inherit;font-size:14px;line-height:18px;color:var(--ink);background:none;border:0;padding:0;cursor:pointer}
+.ea-cn-x span{border-bottom:1px solid var(--ink)}
+.ea-cn-x svg{width:12px;height:12px;stroke:currentColor;stroke-width:1.5;fill:none}
+.ea-cn-lab,.ea-cn-x{opacity:0;transition:opacity 160ms linear}
+.ea-cn-open .ea-cn-lab,.ea-cn-open .ea-cn-x{opacity:1;transition:opacity 240ms linear 320ms}
+.ea-cn-row{grid-column:2/12;grid-row:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--cn-gut);margin:0;padding:0;list-style:none}
+.ea-cn-row>li{min-width:0;margin:0;padding:0}
+.ea-cn-f{display:block;margin:0;transform:translateY(calc(100% + 64px));opacity:0;transition:transform 380ms var(--cn-ei) calc((4 - var(--i)) * 40ms),opacity 200ms linear calc(160ms + (4 - var(--i)) * 40ms)}
+.ea-cn-open .ea-cn-f{transform:none;opacity:1;transition:transform 760ms var(--cn-eo) calc(180ms + var(--i) * 70ms),opacity 280ms linear calc(180ms + var(--i) * 70ms)}
+.ea-cn-f:focus-visible,.ea-cn-x:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+.ea-cn-im{margin:0;aspect-ratio:var(--cn-ratio);background:var(--t2);overflow:hidden}
+.ea-cn-im img{display:block;width:100%;height:100%;object-fit:cover}
+.ea-cn-cart{border-top:1px solid var(--ink);transition:box-shadow 160ms linear}
+@media (hover:hover){.ea-cn-f:hover .ea-cn-cart{box-shadow:inset 0 1px 0 var(--ink)}}
+.ea-cn-f:focus-visible .ea-cn-cart{box-shadow:inset 0 1px 0 var(--ink)}
+.ea-cn-cart>*{margin:0;border-bottom:1px solid rgba(0,0,0,.12);font-size:12px;line-height:16px}
+.ea-cn-n{padding:5px 0 6px;font-variant-numeric:tabular-nums}
+.ea-cn-cart .ea-cn-t{font-family:var(--s);font-weight:500;font-size:clamp(14px,1.1vw,16px);line-height:18px;letter-spacing:-.01em;text-transform:uppercase;padding:7px 0 8px;color:var(--ink)}
+.ea-cn-w{padding:5px 0 6px;color:var(--g)}
+.ea-cn-cart .ea-cn-d{padding:6px 0 0;border-bottom:0}
+.ea-cn-d em{font-style:italic}
+@media (min-width:901px) and (max-width:1279px){
+  .ea-cn-lab{grid-column:1/9;display:flex;gap:12px;align-items:baseline;min-height:32px}
+  .ea-cn-lab p{margin:0}.ea-cn-lab .ea-cn-k{display:none}
+  .ea-cn-x{grid-column:9/13;margin-top:-12px}
+  .ea-cn-row{grid-column:1/-1;grid-row:2}
+}
+@media (max-width:900px){
+  .ea-cn{position:fixed;z-index:50;padding:0 0 calc(16px + env(safe-area-inset-bottom));grid-template-columns:minmax(0,1fr) auto;column-gap:0}
+  .ea-cn-lab{grid-column:1;padding:14px 16px 0;display:flex;gap:8px;align-items:baseline}
+  .ea-cn-lab p{margin:0}.ea-cn-lab .ea-cn-k{display:none}
+  .ea-cn-x{grid-column:2;margin:0 16px 0 0}
+  .ea-cn-row{grid-column:1/-1;grid-row:2;margin-top:4px;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(60vw,260px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:0 16px;scroll-padding:0 16px;scrollbar-width:none}
+  .ea-cn-row::-webkit-scrollbar{display:none}
+  .ea-cn-row>li{scroll-snap-align:start}
+  .ea-cn-cart .ea-cn-t{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  #p-about .ea-av,#p-about.ea-cn-open .ea-av{transition:none}
+  .ea-cn-f,.ea-cn-open .ea-cn-f{transform:none;transition:opacity 200ms linear}
+  .ea-cn::before,.ea-cn-open .ea-cn::before{transform:none;opacity:0;transition:opacity 200ms linear}
+  .ea-cn-open .ea-cn::before{opacity:1}
+  .ea-cn-lab,.ea-cn-x,.ea-cn-open .ea-cn-lab,.ea-cn-open .ea-cn-x{transition-delay:0s}
+  #p-about .ea-cols,#p-about.ea-cn-open .ea-cols{transition-delay:0s}
+}
 /* ===== Avatar v3 (fin CSS) ===== */
 /* À propos v2 (26 oct.) */
 .ea-ph{position:fixed!important;inset:0!important;display:grid!important;place-items:center!important;z-index:6000!important}.ea-ph[hidden]{display:none!important}
@@ -959,7 +1020,7 @@ html.seek .nav a::before,html.seek .nav a::after,html.seek .nav a [data-roll]{tr
   </div>
 
   <div class="ea-hero">
-    <div class="ea-av" id="av" role="button" tabindex="0" aria-expanded="false" aria-label="Avatar d'Enzo : cliquez pour voir ce qu'il a en tête">
+    <div class="ea-av" id="av" role="button" tabindex="0" aria-expanded="false" aria-controls="ea-cn" aria-label="Avatar d'Enzo : cliquez pour voir ce qu'il a en tête">
       <div class="ea-face2" aria-hidden="true">
         <img src="assets/enzo/avatar-fond.png" alt="" width="627" height="627" decoding="async">
         <svg viewBox="0 0 627 627" class="ea-eyes">
@@ -979,6 +1040,63 @@ html.seek .nav a::before,html.seek .nav a::after,html.seek .nav a [data-roll]{tr
     </div>
     <div class="ea-bub" aria-hidden="true"><span>Tu veux savoir ce que j’ai dans la tête&nbsp;?</span></div>
   </div>
+
+  <!-- Planche CARNET : juste après le visage dans l'ordre du clavier -->
+  <section class="ea-cn" id="ea-cn" aria-labelledby="ea-cn-t" hidden inert>
+    <div class="ea-cn-lab">
+      <h2 id="ea-cn-t">Carnet</h2>
+      <p>5 lieux qui l’inspirent</p>
+      <p class="ea-cn-k">Échap pour fermer</p>
+    </div>
+    <button type="button" class="ea-cn-x" id="ea-cn-x"><span>Fermer</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1 11 11M11 1 1 11"/></svg></button>
+    <ol class="ea-cn-row">
+      <li><article class="ea-cn-f" style="--i:0" tabindex="0" aria-labelledby="ea-cn-f1">
+        <figure class="ea-cn-im"><img src="assets/carnet/ephemera-under-the-sea-800.jpg" width="800" height="1090" loading="lazy" decoding="async" style="object-position:50% 62%" alt="Salle du restaurant plongée dans le bleu : écrans courbes où passent des méduses, étoiles de mer suspendues au plafond"></figure>
+        <div class="ea-cn-cart">
+          <p class="ea-cn-n">01</p>
+          <h3 class="ea-cn-t" id="ea-cn-f1">Ephemera « Under the Sea »</h3>
+          <p class="ea-cn-w">Chaîne de restaurants immersifs</p>
+          <p class="ea-cn-d">Un décor sous l’océan fait de lumière et de projection sur écrans&nbsp;: la scénographie qu’il vise.</p>
+        </div>
+      </article></li>
+      <li><article class="ea-cn-f" style="--i:1" tabindex="0" aria-labelledby="ea-cn-f2">
+        <figure class="ea-cn-im"><img src="assets/carnet/maison-du-chat-800.jpg" width="800" height="1051" loading="lazy" decoding="async" style="object-position:50% 88%" alt="Façade à colombages rouges et blancs de la maison, sous un ciel bleu"></figure>
+        <div class="ea-cn-cart">
+          <p class="ea-cn-n">02</p>
+          <h3 class="ea-cn-t" id="ea-cn-f2">La Maison du Chat</h3>
+          <p class="ea-cn-w">1926, Maurice Morguet, architecte</p>
+          <p class="ea-cn-d">Nommée d’après le chat noir sculpté sur son toit, seule maison néo-normande de sa rue. Enzo la regarde depuis l’enfance.</p>
+        </div>
+      </article></li>
+      <li><article class="ea-cn-f" style="--i:2" tabindex="0" aria-labelledby="ea-cn-f3">
+        <figure class="ea-cn-im"><img src="assets/carnet/matmata-troglodyte-01-800.jpg" width="800" height="1123" loading="lazy" decoding="async" style="object-position:50% 58%" alt="Cour creusée dans le sol ocre, porte voûtée blanchie et jarre, désert à l’horizon"></figure>
+        <div class="ea-cn-cart">
+          <p class="ea-cn-n">03</p>
+          <h3 class="ea-cn-t" id="ea-cn-f3">Les troglodytes de Matmata</h3>
+          <p class="ea-cn-w">Tunisie</p>
+          <p class="ea-cn-d">Un habitat berbère creusé dans le sol contre la chaleur du Sahara, devenu un symbole et un décor de <em>Star Wars</em>.</p>
+        </div>
+      </article></li>
+      <li><article class="ea-cn-f" style="--i:3" tabindex="0" aria-labelledby="ea-cn-f4">
+        <figure class="ea-cn-im"><img src="assets/carnet/tozeur-medina-02-800.jpg" width="800" height="1125" loading="lazy" decoding="async" style="object-position:50% 36%" alt="Tapis tissés étalés au sol devant une porte en bois et des murs de briques ocre"></figure>
+        <div class="ea-cn-cart">
+          <p class="ea-cn-n">04</p>
+          <h3 class="ea-cn-t" id="ea-cn-f4">La médina de Tozeur</h3>
+          <p class="ea-cn-w">Tunisie</p>
+          <p class="ea-cn-d">Un mini-village d’argile ocre autour d’une cour&nbsp;; ses briques répondent aux couleurs des tapis. «&nbsp;La plus belle qu’il ait vue.&nbsp;»</p>
+        </div>
+      </article></li>
+      <li><article class="ea-cn-f" style="--i:4" tabindex="0" aria-labelledby="ea-cn-f5">
+        <figure class="ea-cn-im"><img src="assets/carnet/grand-theatre-bordeaux-800.jpg" width="800" height="1172" loading="lazy" decoding="async" style="object-position:50% 45%" alt="Coupole, verrières bleues et colonnes au-dessus de l’escalier du théâtre"></figure>
+        <div class="ea-cn-cart">
+          <p class="ea-cn-n">05</p>
+          <h3 class="ea-cn-t" id="ea-cn-f5">Le Grand Théâtre de Bordeaux</h3>
+          <p class="ea-cn-w">XVIII<sup>e</sup>&nbsp;siècle, néoclassique</p>
+          <p class="ea-cn-d">Il en retient l’escalier à double volée et l’immense hauteur au-dessus.</p>
+        </div>
+      </article></li>
+    </ol>
+  </section>
 
   <section class="ea-cols" aria-label="En bref">
     <div class="ea-c1"><h2>Parcours</h2><ul><li>B2 Architecture d’intérieur, Ynov Campus Bordeaux</li><li>Concours national Ynov × Formica, 2025</li><li>Bac général, La Rochelle, 2025</li></ul></div>
@@ -1560,13 +1678,13 @@ const now=()=>performance.now();
    SL[k] = [x, y, rotation] en unités d'icône (u), y compté depuis la rangée du bas ; ORD[k] = ordre de sortie (le bas d'abord). */
 /* écarts +25 % en largeur, +20 % en hauteur */
 const SL=[[-1.62,-1,-16],[-1.1,-2.1,-10],[1.62,-.98,14],[.55,-1.12,6],[.56,.02,9],[1.1,-2.06,12],[-.55,-1.15,-5],[-.56,.04,-9],[0,-2.3,3]].map(([x,y,r])=>[x*1.25,y*1.2,r]),ORD=[4,6,5,3,1,8,2,0,7];
-let on=false,tSw=-1e9,raf=0,dyFix=0;
+let on=false,tSw=-1e9,raf=0,dyFix=0,cnD=0;
 /* Repères (px, origine = .ea-ico, au centre à 42 % de la hauteur) : haut des cheveux une fois la tête descendue (17 %), rangée du bas juste au-dessus */
 const geo=()=>{const W=av.offsetWidth,u=Math.min(68,W*.2),top=(.17-.42)*W;return{W,u,top,base:top-.55*u+dyFix}};
 const eob=p=>{const c=1.45;p-=1;return 1+p*p*((c+1)*p+c)};
 function loop(t){raf=0;const g=geo(),tt=t/1000,sc=g.u/68;let busy=on&&!RMa;
  its.forEach((it,k)=>{const s=SL[k],px=s[0]*g.u,py=g.base+s[1]*g.u,sx=0,sy=g.top+.15*g.u;let x,y,sca,op,rot;
-  if(on){const p=RMa?1:Math.min(1,Math.max(0,(t-tSw-ORD[k]*55)/760)),e=RMa?1:eob(p),lv=RMa?0:Math.min(1,Math.max(0,(t-tSw-ORD[k]*55-500)/900));if(p<1)busy=true;
+  if(on){const p=RMa?(t-tSw>=cnD?1:0):Math.min(1,Math.max(0,(t-tSw-cnD-ORD[k]*55)/760)),e=RMa?1:eob(p),lv=RMa?0:Math.min(1,Math.max(0,(t-tSw-cnD-ORD[k]*55-500)/900));if(p<1)busy=true;
    x=sx+(px-sx)*e+(RMa?0:Math.sin(tt*.8+k*2.3)*1.6*lv);y=sy+(py-sy)*e-Math.sin(Math.PI*p)*.4*g.u+(RMa?0:Math.sin(tt*1.15+k*1.9)*3.4*lv);
    sca=(.2+.8*e)*sc;op=Math.min(1,p*5);rot=s[2]*Math.min(1,e)+(RMa?0:Math.sin(tt*.7+k*1.3)*4*lv)}
   else{const p=RMa?1:Math.min(1,Math.max(0,(t-tSw-(8-ORD[k])*30)/430)),e=p*p*p;if(p<1)busy=true;
@@ -1575,9 +1693,39 @@ function loop(t){raf=0;const g=geo(),tt=t/1000,sc=g.u/68;let busy=on&&!RMa;
  if(busy&&vis0)raf=requestAnimationFrame(loop)}
 let vis0=true;
 const set=o=>{if(o===on)return;on=o;tSw=now();
- if(o){dyFix=0;const g=geo(),r=av.getBoundingClientRect(),topV=r.top+.42*g.W+g.base-3.3*g.u,minV=innerWidth<900?72:14;dyFix=Math.max(0,minV-topV);bubShow(false)}
+ if(o){dyFix=0;bubShow(false)}
+ cnD=o?(RMa?300:1000):0;cnSet(o);
  av.classList.toggle('open',o);av.setAttribute('aria-expanded',String(o));if(!raf)raf=requestAnimationFrame(loop)};
 addEventListener('resize',()=>{if(on&&!raf)raf=requestAnimationFrame(loop);bubPlace()});
+
+/* ---------- Planche CARNET : les fiches montent, puis la gerbe d'icônes (1 s plus tard) ----------
+   La tête remonte et rétrécit (transform de .ea-av, origine en haut) pour rester au-dessus de la planche ;
+   les icônes sont dans .ea-av : elles suivent le même calcul. Hauteur utile = du haut de la gerbe au bas du visage. */
+const cn=document.getElementById('ea-cn'),pg=document.getElementById('p-about'),cxb=document.getElementById('ea-cn-x'),colsEl=pg.querySelector('.ea-cols'),MOBa=matchMedia('(max-width:900px)');
+const FB=.8; /* bas du visage, en part de la largeur de l'avatar (cou et épaules passent sous la planche) */
+let tHide=0,cnRaf=0,cnT=0;
+const preload=()=>cn.querySelectorAll('img[loading=lazy]').forEach(i=>{i.loading='eager'});
+function cnLayout(scrollIt){
+ const W=av.offsetWidth,u=Math.min(68,W*.2),hr=hero.getBoundingClientRect(),mob=MOBa.matches;
+ const F=cn.getBoundingClientRect().top-(mob?12:16),safe=mob?64:60;
+ const need=(FB-.17)*W+3.81*u,s=Math.min(1,Math.max(.4,(F-safe)/need));
+ let nat=hr.top;
+ if(scrollIt&&mob){const st=Math.max(0,Math.min(hr.top+scrollY-(F-FB*W*s),document.documentElement.scrollHeight-innerHeight));nat=hr.top+scrollY-st;scrollTo({top:st,behavior:RMa?'auto':'smooth'})}
+ let lift=F-FB*W*s-nat;
+ if(lift>0)lift=Math.max(0,Math.min(lift,safe-(nat+(.17*W-3.81*u)*s)));
+ av.style.transform=`translateY(${lift.toFixed(1)}px) scale(${s.toFixed(3)})`}
+function cnSet(o){clearTimeout(tHide);
+ if(o){cn.hidden=false;cn.inert=false;colsEl.inert=true;preload();void cn.offsetWidth;pg.classList.add('ea-cn-open');cnLayout(true)}
+ else{pg.classList.remove('ea-cn-open');av.style.transform='';cn.inert=true;colsEl.inert=false;tHide=setTimeout(()=>{if(!on)cn.hidden=true},RMa?220:820)}}
+const cnAgain=()=>{if(!on)return;cancelAnimationFrame(cnRaf);cnRaf=requestAnimationFrame(()=>cnLayout(false))};
+addEventListener('resize',cnAgain);
+addEventListener('scroll',()=>{if(!on||!MOBa.matches)return;clearTimeout(cnT);cnT=setTimeout(cnAgain,150)},{passive:true});
+cxb.addEventListener('click',()=>{set(false);av.focus({preventScroll:true})});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&on&&ph.hidden){set(false);av.focus({preventScroll:true})}});
+av.addEventListener('pointerenter',preload,{once:true});av.addEventListener('focus',preload,{once:true});
+cn.addEventListener('focusin',e=>{const f=e.target.closest('.ea-cn-f');if(f&&MOBa.matches)f.scrollIntoView({inline:'start',block:'nearest',behavior:RMa?'auto':'smooth'})});
+/* Quitter la page À propos ferme la planche, sans attendre */
+new MutationObserver(()=>{if(pg.hidden&&on){set(false);clearTimeout(tHide);cn.hidden=true}}).observe(pg,{attributes:true,attributeFilter:['hidden']});
 /* Le clic ne compte que sur le personnage (silhouette), pas dans le vide autour */
 av.addEventListener('click',e=>{if(e.target.closest('.ea-ph-o')){open();return}if(e.target.closest('.ea-it'))return;if(!e.target.closest('.ea-hit'))return;set(!on)});
 av.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(!on)}});
