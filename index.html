@@ -696,7 +696,13 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
 #p-about .ea-yrl.l{left:20px}
 #p-about .ea-yrl.r{right:20px;text-align:right}
 #p-about /* Faits,#p-about en haut à droite */
-.ea-facts{position:absolute;right:20px;top:92px;margin:0;padding:0;list-style:none;text-align:right;font-family:"Archivo",Helvetica,Arial,sans-serif;font-weight:400;letter-spacing:0;font-size:14px;line-height:20px}
+/* En bref : même grammaire que les colonnes du bas (intitulé gris, filets fins), calé sur les 2 dernières colonnes de la grille */
+.ea-facts{position:absolute;right:20px;top:66px;width:calc((100vw - 216px)/6 + 16px);min-width:200px;font-family:"Archivo",Helvetica,Arial,sans-serif;font-weight:400;letter-spacing:0;font-size:14px;line-height:20px;text-align:left}
+#p-about .ea-facts h2{margin:0 0 8px;font-size:12px;line-height:16px;font-weight:400;color:var(--g)}
+#p-about .ea-facts ul{margin:0;padding:0;list-style:none;border-bottom:1px solid rgba(0,0,0,.12)}
+#p-about .ea-facts li{border-top:1px solid rgba(0,0,0,.12);padding:5px 0 6px}
+@media (min-width:901px) and (max-height:899px){#p-about .ea-facts li{padding:3px 0 4px}}
+@media (min-width:901px) and (max-height:799px){#p-about .ea-yr{font-size:min(27vw,41vh)}}
 #p-about .ea-facts li{overflow:hidden}
 #p-about .ea-facts span{display:inline-block}
 #p-about /* Avatar */
@@ -757,7 +763,7 @@ html:not(.pnview) body>.pnc,body>.pnc[hidden]{opacity:0}
 #p-about .top{display:none}
 #p-about .ea-yr{font-size:42vw;top:120px;transform:none}
 #p-about .ea-yrl{display:none}
-#p-about .ea-facts{position:static;text-align:left;font-size:14px;margin-bottom:40px}
+#p-about .ea-facts{position:static;width:auto;min-width:0;margin-bottom:40px}
 #p-about .ea-hero{position:relative;left:auto;top:auto;transform:none;margin:0 auto 48px}
 #p-about .ea-cols{position:static;grid-template-columns:1fr 1fr;gap:28px 16px}
 #p-about .ea-cols>div{grid-column:auto!important;text-align:left!important}
@@ -952,13 +958,16 @@ html.seek .nav a::before,html.seek .nav a::after,html.seek .nav a [data-roll]{tr
   <p class="ea-yr l" aria-hidden="true">20</p><p class="ea-yr r" aria-hidden="true">07</p>
   <p class="ea-yrl l">Né en</p><p class="ea-yrl r">Bordeaux · La Rochelle</p>
 
-  <ul class="ea-facts">
+  <div class="ea-facts">
+  <h2>En bref</h2>
+  <ul>
     <li><span>Créatif depuis l’enfance</span></li>
     <li><span>Entre Bordeaux et La Rochelle</span></li>
     <li><span>Dix ans de natation</span></li>
     <li><span>Europe, Caraïbes, Tunisie</span></li>
     <li><span>Vise la scénographie</span></li>
   </ul>
+  </div>
 
   <div class="ea-hero">
     <div class="ea-av" id="av" role="button" tabindex="0" aria-expanded="false" aria-label="Avatar d'Enzo : cliquez pour voir ce qu'il a en tête">
