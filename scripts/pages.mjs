@@ -16,18 +16,18 @@ let html = fs.readFileSync(idx, 'utf8');
 const a = html.indexOf('const I=(f,w,h,t,m,k');
 const b = html.indexOf('const ALL=');
 if (a < 0 || b < 0) throw new Error('Données P/A introuvables dans index.html');
-const { P, A, ALT } = new Function(html.slice(a, b) + ';return {P,A,ALT}')();
-const ALL = [...P, ...A];
+const { P, A, ALT, ORD } = new Function(html.slice(a, b) + ';return {P,A,ALT,ORD}')();
+const ALL = ORD ? ORD.map(s => [...P, ...A].find(p => p.s === s)) : [...P, ...A];
 
 /* --- textes SEO du rapport (analyse-seo.html, section 5) --- */
 const SEO = {
   'eclipse': ['Eclipse, bibliothèque dans une ancienne galerie | Enzo Martin', 'Projet d’architecture d’intérieur : une ancienne galerie d’art et boulangerie devient une bibliothèque de 500 m² à Bordeaux. Plans, coupe, rendus.'],
   'maison-pey-berland': ['Suite parentale place Pey-Berland, Bordeaux | Enzo Martin', 'Exercice d’école, phase DCE : une suite parentale avec vue sur la place Pey-Berland depuis la chambre, la salle de bains et le dressing.'],
   'brewpub': ['Brewpub, d’un bar à une brasserie | Enzo Martin', 'Projet d’école : transformer un bar en brasserie. Un comptoir de 5,22 m en chêne et inox s’enroule autour des poteaux. Zone du bar au 1:20.'],
-  'le-mouvement': ['Le Mouvement, scénographie d’une boutique | Enzo Martin', 'Projet en cours : scénographie d’une boutique sous une arche, dans un module de 2,5 × 4 m. Plan et rendus.'],
+  'le-mouvement': ['Le Mouvement, stand modulable de 12 m² | Enzo Martin', 'Challenge de 48 h en groupe de quatre : un stand de 12 m² modulable et simple à installer, en tiges métalliques et matériaux PERENE. Rendu, plans et coupes.'],
   'espejo-de-salar': ['Espejo de Salar, tiny house dans le salar d’Uyuni | Enzo Martin', 'Une tiny house de 30 m² dans le salar d’Uyuni, en Bolivie : trois façades en miroir reprennent le reflet du sol après la pluie. Plans et rendus.'],
   'provennica': ['Provennica, chambre d’hôtel 4 étoiles en Formica | Enzo Martin', 'Chambre d’hôtel 4 étoiles de 20 m² en stratifiés Formica, FENIX et Homapal. Concours national Talent lycéen architecture d’intérieur, Ynov × Formica.'],
-  'throw-it': ['Throw It, rangement d’entrée en carton | Enzo Martin', 'Un rangement d’entrée qui transforme un carton de céréales en système de tri intuitif grâce à ses pentes intérieures. Planche à la main, maquette.'],
+  'throw-it': ['Throw It, rangement d’entrée en carton | Enzo Martin', 'Un mobilier d’entrée en boîte de céréales recyclée : on y lance un objet, une double pente le fait redescendre doucement. Planche à la main, maquette.'],
   'maison-bonnetan': ['Maison individuelle à Bonnetan, dossier DCE | Enzo Martin', 'Maison individuelle à Bonnetan (33) jusqu’au dossier de consultation des entreprises : plans, coupe et façade au 1:50 et 1:75.'],
   'fabryk-tapisserie': ['Fabryk, atelier de tapisserie : une assise Carnaval de Rio | Enzo Martin', 'Atelier d’école dans un espace de 250 m² dédié à la tapisserie et à la couture : une assise sur le thème du Carnaval de Rio, en trois tissus.'],
   'fabryk-capscience': ['Abat-jour lattice au FabLab de Capscience | Enzo Martin', 'Atelier au FabLab de Capscience : un abat-jour sur le thème du lattice, sans aucun point de colle, réalisé en découpe laser et impression 3D.'],
@@ -41,7 +41,7 @@ const ANON = [
   ['Atelier, en binôme avec Maëlys', 'Atelier, en binôme'],
   ['avec mon binôme Alexis Rivet-Granelle', 'en binôme'],
   ['On y retrouve Axelle et Léonie, deux anciennes', 'On y retrouve deux anciennes'],
-  ['Enzo et Maëlys, sur le thème', 'Enzo, en binôme, sur le thème'],
+  ['Avec Maëlys, nous avons choisi le thème', 'En binôme, nous avons choisi le thème'],
   ['accueillis par Alexandre et Aymeric', 'accueillis par l’équipe du FabLab'],
   ['Alexandre et Aymeric, du FabLab', 'L’équipe du FabLab'],
   ['Axelle et Léonie', 'Les deux anciennes indépendantes'],
@@ -66,6 +66,7 @@ function body(p) {
     if (Array.isArray(x)) return `<div class="duo">${x.map(f).join('')}</div>`;
     if (x.note) return `<section class="note"><h2>${anon(x.note[0])}</h2>${anon(x.note[1])}</section>`;
     if (x.pend) return `<section class="note"><h2>${anon(x.pend[0])}</h2><p>${anon(x.pend[1])}</p></section>`;
+    if (x.pair) return `<div class="duo">${x.pair[0].map(f).join('')}</div><section class="note"><h2>${anon(x.pair[1])}</h2>${anon(x.pair[2])}</section>`;
     if (x.mats) return `<section class="note"><h2>Matières</h2><p>Les trois matières du projet, traduites en stratifiés.</p></section><div class="trio">${x.mats.map(f).join('')}</div>`;
     return f(x);
   }).join('\n');
@@ -226,7 +227,7 @@ ${ALL.map(p => `  <url><loc>${SITE}/projet/${p.s}</loc></url>`).join('\n')}
 
 /* Liens crawlables dans l'accueil (nav .sr, non focalisables au clavier) */
 const links = ALL.map(p => `<a href="/projet/${p.s}" tabindex="-1">${esc(name(p))}</a>`).join('');
-const re = /(<nav class="sr" aria-label="Pages des projets et des ateliers">)[\s\S]*?(<\/nav>)/;
+const re = /(<nav class="sr" aria-label="Pages des projets et des exercices">)[\s\S]*?(<\/nav>)/;
 if (!re.test(html)) throw new Error('nav .sr introuvable dans index.html');
 const html2 = html.replace(re, (_, o, c) => o + links + c);
 if (html2 !== html) fs.writeFileSync(idx, html2);
