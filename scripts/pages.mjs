@@ -46,6 +46,7 @@ const ANON = [
   ['Alexandre et Aymeric, du FabLab', 'L’équipe du FabLab'],
   ['Axelle et Léonie', 'Les deux anciennes indépendantes'],
   ['Maëlys au travail', 'Le binôme au travail'],
+  [', avec Alexis Rivet et Jyhanne Tie By', ', à trois'],
 ];
 const anon = s => ANON.reduce((t, [x, y]) => t.split(x).join(y), String(s ?? ''));
 
