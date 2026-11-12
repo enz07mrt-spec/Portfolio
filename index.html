@@ -401,6 +401,7 @@ html:not(.fine) .ix-th .ix-c-i,html:not(.fine) .ix-tf .ix-c-i{display:block;heig
 .rooms b{font-weight:500}
 @media(min-width:1024px){.pair{gap:28px}.note .rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}.pair-t{max-width:none}.pair-t .rooms li{max-width:none}}
 .pair+.pair{margin-top:48px}
+.vid{margin:0}.vid video{display:block;width:100%;aspect-ratio:16/9;background:#111;object-fit:cover}.vid figcaption{margin-top:8px;font-size:13px}
 .note .rooms li{padding:8px 0 8px 28px}.note .rooms li::before{top:8px}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 8px;align-items:start}
 @media(min-width:768px){.duo{gap:32px 16px}}
@@ -920,7 +921,7 @@ html.seek .nav a::before,html.seek .nav a::after,html.seek .nav a [data-roll]{tr
   </nav>
   <div class="vue mini" style="--dl:.25s"><span class="dim">Vue</span><button type="button" class="hv" data-view aria-pressed="false" aria-label="Vue en plan"><span data-roll data-t0="Rendu" data-t1="Plan">Rendu</span></button><span aria-hidden="true">—</span></div>
   <p class="clock mini" style="--dl:.3s"><span class="dim">Bordeaux · La Rochelle</span><br><span id="clk">--:--</span></p>
-  <p class="mail mini" style="--dl:.35s"><span class="dim">Pour écrire</span><a class="hv" href="mailto:enzo.martin17@ynov.com"><span data-roll class="ul">enzo.martin17@ynov.com</span></a></p>
+  <p class="mail mini" style="--dl:.35s"><span class="dim">Pour écrire</span><a class="hv" href="mailto:emartin.archi17@gmail.com"><span data-roll class="ul">emartin.archi17@gmail.com</span></a></p>
   <p class="hint" aria-hidden="true" style="--dl:.5s"><span class="h-d">Molette, flèches ou glisser</span><span class="h-m">Glisser pour changer de projet</span></p>
   <button class="mbtn hv" type="button" aria-expanded="false" aria-controls="mnav" style="--dl:.15s"><span data-roll>Menu</span></button>
 </header>
@@ -934,7 +935,7 @@ html.seek .nav a::before,html.seek .nav a::after,html.seek .nav a [data-roll]{tr
       <li><a class="big-l hv" data-nav="contact" href="#/contact"><span data-roll>Contact</span></a></li>
     </ul>
   </nav>
-  <p class="mini"><a class="u" href="mailto:enzo.martin17@ynov.com"><span data-roll>enzo.martin17@ynov.com</span></a><br><span class="dim">Bordeaux · La Rochelle</span></p>
+  <p class="mini"><a class="u" href="mailto:emartin.archi17@gmail.com"><span data-roll>emartin.archi17@gmail.com</span></a><br><span class="dim">Bordeaux · La Rochelle</span></p>
   <button class="mclose hv" type="button"><span data-roll>Fermer</span></button>
 </div>
 
@@ -1110,10 +1111,10 @@ html.seek .nav a::before,html.seek .nav a::after,html.seek .nav a [data-roll]{tr
   </section>
 
   <section class="ea-cols" aria-label="En bref">
-    <div class="ea-c1"><h2>Parcours</h2><ul><li>B2 Architecture d’intérieur, Ynov Campus Bordeaux</li><li>Concours national Ynov × Formica, 2025</li><li>Bac général, La Rochelle, 2025</li></ul></div>
+    <div class="ea-c1"><h2>Parcours</h2><ul><li>B2 Architecture d’intérieur, Ynov Campus Bordeaux</li><li>Lauréat du Prix Talents Lycéens, concours Ynov × Formica, 2025</li><li>Bac général, La Rochelle, 2025</li></ul></div>
     <div class="ea-c2"><h2>Logiciels</h2><ul><li>ArchiCAD, AutoCAD, SketchUp</li><li>Twinmotion, Enscape</li><li>Photoshop, InDesign, Illustrator</li></ul></div>
     <div class="ea-c3"><h2>Démarche</h2><p class="ea-man">Observer un lieu pour comprendre ce qui fait son charme et son histoire.</p></div>
-    <div class="ea-c4"><h2>Contact</h2><ul><li><a href="mailto:enzo.martin17@ynov.com">enzo.martin17@ynov.com</a></li><li>Bordeaux · La Rochelle</li></ul></div>
+    <div class="ea-c4"><h2>Contact</h2><ul><li><a href="mailto:emartin.archi17@gmail.com">emartin.archi17@gmail.com</a></li><li><a href="https://www.linkedin.com/in/enzo-martin-27044b3b9/" target="_blank" rel="noopener">LinkedIn</a></li><li>Bordeaux · La Rochelle</li></ul></div>
   </section>
 
 </section>
@@ -1131,7 +1132,7 @@ html.seek .nav a::before,html.seek .nav a::after,html.seek .nav a [data-roll]{tr
 <section id="p-contact" class="pg" hidden aria-labelledby="h-contact">
   <h1 class="big" id="h-contact" tabindex="-1">Écrire,</h1>
   <p class="clead" data-spring="0">Pour un stage, un projet ou une question sur un de mes travaux, écrivez-moi par e-mail.</p>
-  <a class="cmail hv" href="mailto:enzo.martin17@ynov.com" data-spring="1"><span data-roll>enzo.martin17@ynov.com</span></a>
+  <a class="cmail hv" href="mailto:emartin.archi17@gmail.com" data-spring="1"><span data-roll>emartin.archi17@gmail.com</span></a>
   <div class="copy"><button type="button" class="u hv" id="copy"><span data-roll>Copier l’adresse</span></button><span id="copied" aria-live="polite" class="dim"></span></div>
   <dl class="ckv" data-spring="2">
     <dt>Lieux</dt><dd>Bordeaux · La Rochelle</dd>
@@ -1173,11 +1174,11 @@ const SP=(()=>{let x=0,v=0,p=[];for(let i=0;i<160;i++){v+=(-170*(x-1)-15*v)/60;x
    type : r = rendu ou photo, w = rendu Twinmotion recadré (filigrane), d = dessin technique (agrandissable), m = matière */
 const I=(f,w,h,t,m,k='r')=>({f,w,h,t,m,k});
 const P=[
- {n:'001',s:'provennica',t:'Provennica',cat:'Hôtellerie, chambre 4 étoiles',lieu:'',date:'Avril 2025',m2:'20',cadre:'Concours national Ynov × Formica',log:'ArchiCAD, SketchUp, Twinmotion, Photoshop',
-  ex:[['Matériaux','Stratifiés Formica, FENIX, Homapal'],['Budget','Non défini, mais réalisable']],
+ {n:'001',s:'provennica',t:'Provennica',cat:'Hôtellerie, chambre 4 étoiles',lieu:'Hôtel imaginaire',date:'Avril 2025',m2:'20',cadre:'Concours national Ynov × Formica, lauréat du Prix Talents Lycéens',log:'ArchiCAD, SketchUp, Twinmotion, Photoshop',
+  ex:[['Matériaux','Stratifiés Formica, FENIX, Homapal'],['Résultat','Lauréat du <a class="u" href="https://formica.com/fr-fr/articles/commercial-interiors/2025/talents-d-archi-interior-design-competition-france" target="_blank" rel="noopener">Prix Talents Lycéens</a>']],
   c:['#D9D3C3','#667C57','#BDAD87'],mn:['Plâtre','Vert sauge','Pin'],
   d:'Une chambre d’hôtel de 20 m² inspirée de la Provence, en stratifiés Formica, où chaque meuble se range dans les murs.',
-  ab:'Concevoir une chambre d’hôtel 4 étoiles de 20 m², entièrement en stratifiés des gammes Formica, FENIX et Homapal. Concours national Talent lycéen architecture d’intérieur, Ynov × Formica.',
+  ab:'Concevoir une chambre d’hôtel 4 étoiles de 20 m², entièrement en stratifiés des gammes Formica, FENIX et Homapal. Concours national Talent lycéen architecture d’intérieur, Ynov × Formica : j’ai remporté le Prix Talents Lycéens.',
   cover:I('provennica/rendu-01-lit-fenetre-arche.jpg',1920,1080,'Rendu Twinmotion — le lit et la fenêtre en arche','','w'),plan:I('provennica/plan-01-amenagement.jpg',626,628,'Plan d’aménagement, coté','','d'),
   imgs:[I('provennica/rendu-01-lit-fenetre-arche.jpg',1920,1080,'Rendu — le lit dans sa niche en arche, la fenêtre cintrée','Rendu Twinmotion, recadré','w'),
    [I('provennica/rendu-02-alcove-lit.jpg',1920,1080,'Rendu — l’alcôve du lit','Rendu Twinmotion, recadré','w'),I('provennica/rendu-03-bureau-niches.jpg',1920,1080,'Rendu — le bureau et les niches','Rendu Twinmotion, recadré','w')],
@@ -1190,7 +1191,7 @@ const P=[
    I('provennica/elevation-ouest.jpg',1108,601,'Élévation ouest','Élévation intérieure','d'),I('provennica/elevation-est.jpg',1128,604,'Élévation est','Élévation intérieure','d'),I('provennica/elevation-sud.jpg',977,631,'Élévation sud','Élévation intérieure','d'),I('provennica/elevation-nord.jpg',944,608,'Élévation nord','Élévation intérieure','d'),
    I('provennica/axonometrie.jpg',693,628,'Axonométrie de la chambre','Axonométrie','d'),
    {mats:[I('provennica/matiere-platre-truelle.jpg',1000,1000,'Plâtre blanc à la truelle','Matière','m'),I('provennica/matiere-bois-pin.jpg',1024,1024,'Pin','Matière','m'),I('provennica/matiere-beton-fonce.jpg',960,540,'Béton foncé','Matière','m')]}]},
- {n:'002',s:'eclipse',t:'Eclipse',cat:'Culture, bibliothèque',lieu:'Bordeaux, rue Saint-François',date:'Février 2026',m2:'500',cadre:'En binôme avec Alexis Rivet',log:'AutoCAD, Photoshop, InDesign',
+ {n:'002',s:'eclipse',t:'Eclipse',cat:'Culture, bibliothèque',lieu:'Bordeaux, rue Saint-François',date:'Janvier à mars 2026',m2:'500',cadre:'En binôme avec Alexis Rivet',log:'AutoCAD, Photoshop, InDesign',
   ex:[['Budget','750 000 à 825 000 €'],['Mission','Réaménagement d’un lieu existant']],
   c:['#32312F','#B3B1AD','#F4F2EE'],mn:['Béton sombre','Gris de lumière','Oculus'],
   d:'Une ancienne galerie d’art et boulangerie devient une bibliothèque, sous un dôme percé d’un oculus.',
@@ -1198,36 +1199,34 @@ const P=[
   cover:I('eclipse/ambiance-01-dome-oculus.jpg',1199,672,'Image d’ambiance — le dôme et son oculus',''),plan:I('eclipse/plan-rdc.jpg',2400,1833,'Plan du rez-de-chaussée','','d'),
   imgs:[I('eclipse/ambiance-01-dome-oculus.jpg',1199,672,'Image d’ambiance — le dôme et son oculus','Image d’ambiance'),I('eclipse/ambiance-02-lumiere-rasante.jpg',665,1000,'Image d’ambiance — la lumière rasante','Image d’ambiance'),
    {note:['Lire comme la nuit','<p>Le soir, avant de dormir, est le moment où l’on lit le mieux. Avec mon binôme, nous avons imaginé une bibliothèque ouverte le jour, où l’on se croit pourtant la nuit : tout l’inverse de la bibliothèque classique, lumineuse.</p>']},
-   /* Organigrammes : à ajouter ici quand Enzo les envoie */
+   {pair:[[I('eclipse/organigramme-rdc.jpg',2000,1471,'Organigramme du rez-de-chaussée — le feu de camp, les marches, la terrasse, le motif d’étoiles','Organigramme','d')],
+    'Le parcours','<p>Le parcours salle par salle, chacune dessinée avec l’image qui l’inspire.</p>']},
+   I('eclipse/organigramme-sous-sol.jpg',872,1911,'Organigramme du sous-sol — la salle cinéma, la caverne, la réserve','Organigramme','d'),
    {pair:[[I('eclipse/plan-rdc.jpg',2400,1833,'Plan du rez-de-chaussée — entrée, salle des blocs, salle lunaire, dôme, bar','Plan coté, AutoCAD','d')],
     'Au rez-de-chaussée','<ol class="rooms"><li><b>L’entrée.</b> Réservation des livres, casiers, toilettes.</li><li><b>La salle des blocs.</b> Des blocs de béton empilés, des moucharabiehs qui imitent les étoiles.</li><li><b>La salle lunaire.</b> Un escalier-assise sous une lumière de pleine lune, voilée par un drap qui bouge.</li><li><b>Le dôme.</b> Presque dehors : l’oculus éclaire comme un feu de camp.</li><li><b>Le bar.</b> Une lampe par table, comme une lampe de chevet.</li></ol>']},
    {pair:[[I('eclipse/plan-sous-sol.jpg',2400,1833,'Plan du sous-sol — caverne de lecture, salle cinéma, réserve, bureau','Plan coté, AutoCAD','d')],
     'Au sous-sol','<ol class="rooms" style="counter-reset:r 5"><li><b>La caverne.</b> Sous les blocs, la lumière filtre par les fentes, comme sous une porte la nuit.</li><li><b>La salle cinéma.</b> Des écrans à 360° : la lueur de la télé le soir, ou un livre audio au casque.</li><li><b>Les coulisses.</b> La réserve de livres et la salle du personnel.</li></ol>',1]},
    I('eclipse/coupe-aa.jpg',2400,1697,'Coupe AA’ — le dôme et la salle de lecture','Dôme de 3,45 m de haut, 7,30 m sous plafond','d')]},
  {n:'003',s:'espejo-de-salar',t:'Espejo de Salar',cat:'Habitat, tiny house',lieu:'Salar d’Uyuni, Bolivie',date:'Novembre 2025',m2:'30',cadre:'En binôme avec Alexis Rivet',log:'AutoCAD, SketchUp, InDesign, Enscape',
-  ex:[],c:['#2D292A','#CEC0B3','#49628B'],mn:['Basalte','Sel','Ciel du salar'],
+  ex:[['Matériaux','Basalte, ardoise']],c:['#2D292A','#CEC0B3','#49628B'],mn:['Basalte','Sel','Ciel du salar'],
   d:'Une tiny house dans le salar d’Uyuni : ses façades en miroir la rendent comme invisible.',
   ab:'Créer une tiny house de 30 m² à l’endroit de son choix dans le monde, sur un site aux conditions difficiles. Avec mon binôme, nous avons choisi le salar d’Uyuni, en Bolivie.',
-  cover:I('espejo-de-salar/rendu-01-exterieur-salar.jpg',1920,1080,'Rendu Enscape — extérieur dans le salar',''),plan:I('espejo-de-salar/plan-01.jpg',370,563,'Plan coté','','d'),
-  imgs:[I('espejo-de-salar/rendu-01-exterieur-salar.jpg',1920,1080,'Rendu — la maison dans le salar','Rendu Enscape'),
-   [I('espejo-de-salar/rendu-02-sejour-crepuscule.jpg',1920,1080,'Rendu — le séjour au crépuscule','Rendu Enscape'),I('espejo-de-salar/rendu-03-sejour-jour.jpg',1920,1080,'Rendu — le séjour de jour, ouvert sur le ciel','Rendu Enscape')],
-   [I('espejo-de-salar/rendu-04-sejour-baie.jpg',1920,1080,'Rendu — le séjour et sa baie toute hauteur','Rendu Enscape'),I('espejo-de-salar/rendu-05-mezzanine-echelle.jpg',1920,1080,'Rendu — le lit face au salar','Rendu Enscape')],
-   [I('espejo-de-salar/rendu-06-bureau-ardoise.jpg',1920,1080,'Rendu — la cuisine ouverte sur le ciel','Rendu Enscape'),I('espejo-de-salar/rendu-07-vue-depuis-le-lit.jpg',1920,1080,'Rendu — l’échelle-bibliothèque et le bureau','Rendu Enscape')],
-   [I('espejo-de-salar/rendu-08-salle-deau-ciel.jpg',1920,1080,'Rendu — la mezzanine et le bureau','Rendu Enscape'),I('espejo-de-salar/rendu-12-sejour-plongee.jpg',1920,1080,'Rendu — vers la mezzanine','Rendu Enscape')],
-   [I('espejo-de-salar/rendu-13-sejour-plongee-2.jpg',1920,1080,'Rendu — la terrasse','Rendu Enscape'),I('espejo-de-salar/rendu-14-terrasse.jpg',1920,1080,'Rendu — la cuisine et le séjour','Rendu Enscape')],
+  cover:I('espejo-de-salar/rendu-01-salar-miroir.jpg',1672,941,'Rendu — la maison posée sur le salar en miroir',''),plan:I('espejo-de-salar/plan-rdc-1-100.jpg',1795,1684,'Plan du rez-de-chaussée, 1:100','','d'),
+  imgs:[I('espejo-de-salar/rendu-01-salar-miroir.jpg',1672,941,'Rendu — la maison posée sur le salar en miroir','Rendu'),
+   [I('espejo-de-salar/rendu-05-cuisine-coucher.jpg',1672,941,'Rendu — la cuisine et le séjour au coucher du soleil','Rendu'),I('espejo-de-salar/rendu-06-sejour-cuisine.jpg',1672,941,'Rendu — le séjour et la cuisine ouverts sur le salar','Rendu')],
+   [I('espejo-de-salar/rendu-02-mezzanine-bureau.jpg',1672,941,'Rendu — la mezzanine, l’échelle-bibliothèque et le bureau','Rendu'),I('espejo-de-salar/rendu-04-bureau-echelle.jpg',1672,941,'Rendu — le bureau sous la mezzanine','Rendu')],
+   [I('espejo-de-salar/rendu-03-vue-depuis-le-lit.jpg',1672,941,'Rendu — la vue depuis le lit','Rendu'),I('espejo-de-salar/rendu-07-sejour-pierre.jpg',1672,941,'Rendu — le séjour contre le mur de pierre','Rendu')],
    {note:['Le miroir de sel','<p>Espejo de Salar veut dire « le miroir de sel ». Quand il pleut, le salar reflète le ciel. Nos façades en miroir reflètent à leur tour le salar : la maison devient comme invisible.</p>']},
-   {pair:[[I('espejo-de-salar/plan-01.jpg',370,563,'Plan coté — séjour, salle d’eau, terrasse et jardins potagers','Plan, AutoCAD','d'),I('espejo-de-salar/plan-02-mobilier.jpg',379,563,'Plan d’aménagement — mobilier','Plan, AutoCAD','d')],
-    'Un site extrême','<ol class="rooms"><li><b>Le site.</b> Presque 4 000 m d’altitude, et de grands écarts de température entre le jour et la nuit.</li><li><b>Deux saisons.</b> Sèche, puis pluvieuse de décembre à mars : une fine couche d’eau change le sol en immense miroir.</li><li><b>Les miroirs.</b> Toutes les façades, sauf celle de l’entrée, reflètent le paysage.</li><li><b>Le basalte.</b> Le matériau principal, une pierre que l’on trouve sur place.</li></ol>']},
-   I('espejo-de-salar/coupe-01.jpg',832,352,'Coupe 1','Coupe, AutoCAD','d'),I('espejo-de-salar/coupe-02.jpg',1008,353,'Coupe 2','Coupe, AutoCAD','d'),
-   {note:['Planches ESQ','<p>Quatre planches du 17 mars 2026, « Linea Organica », dessinées avec mon binôme Alexis Rivet-Granelle.</p>']},
-   I('espejo-de-salar/plan-rdc-1-100.jpg',2400,1696,'Plan du rez-de-chaussée, 1:100','Planche ESQ, 17 mars 2026','d'),I('espejo-de-salar/plan-r1-1-100.jpg',2400,1696,'Plan de l’étage, 1:100','Planche ESQ, 17 mars 2026','d'),I('espejo-de-salar/coupe-aa-1-100.jpg',2400,1696,'Coupe AA’, 1:100','Planche ESQ, 17 mars 2026','d'),I('espejo-de-salar/coupe-bb-1-100.jpg',2400,1696,'Coupe BB’, 1:100','Planche ESQ, 17 mars 2026','d')]},
- {n:'004',s:'maison-bonnetan',t:'Maison à Bonnetan',cat:'Logement, maison individuelle',lieu:'Bonnetan, allée du Violon',date:'Mars 2026',m2:'',cadre:'Projet d’école, phase DCE',log:'',
+   {pair:[[I('espejo-de-salar/plan-rdc-1-100.jpg',1795,1684,'Plan du rez-de-chaussée, 1:100 — salon-cuisine, chambre-bureau, salle de bain, jardins potagers','Plan, esquisse finale','d'),I('espejo-de-salar/plan-r1-1-100.jpg',1823,1684,'Plan de l’étage, 1:100','Plan, esquisse finale','d')],
+    'Un site extrême','<ol class="rooms"><li><b>Le site.</b> Presque 4 000 m d’altitude, et de grands écarts de température entre le jour et la nuit.</li><li><b>Deux saisons.</b> Sèche, puis pluvieuse de décembre à mars : une fine couche d’eau change le sol en immense miroir.</li><li><b>Les miroirs.</b> Toutes les façades, sauf celle de l’entrée, reflètent le paysage.</li><li><b>Le basalte.</b> Le matériau principal, une pierre que l’on trouve sur place. L’ardoise complète.</li></ol>']},
+   I('espejo-de-salar/coupe-aa-1-100.jpg',1614,905,'Coupe AA’, 1:100','Coupe, esquisse finale','d'),I('espejo-de-salar/coupe-bb-1-100.jpg',1438,899,'Coupe BB’, 1:100','Coupe, esquisse finale','d')]},
+ {n:'004',s:'maison-bonnetan',t:'Maison à Bonnetan',cat:'Logement, maison individuelle',lieu:'Bonnetan, allée du Violon',date:'Mars 2026',m2:'210',cadre:'Exercice AutoCAD, sur des plans existants',log:'AutoCAD',
   ex:[['Échelles','Façade et coupe 1:50, plans 1:75'],['Phase','DCE']],c:['#B5652E','#8C8279','#3A3A38'],mn:['Bardage bois','Tuiles rondes','Menuiseries'],
   d:'Une maison individuelle à Bonnetan, en Gironde : deux volumes à toit à deux pentes, bardage bois vertical et grandes baies au sud.',
-  ab:'Concevoir une maison individuelle à Bonnetan (33), jusqu’au dossier de consultation des entreprises : plans, coupe et façade au 1:50 et 1:75.',
+  ab:'Un exercice AutoCAD : redessiner une maison individuelle à Bonnetan (33) à partir de plans existants, jusqu’au dossier de consultation des entreprises, au 1:50 et au 1:75.',
   cover:I('maison-bonnetan/facade-sud-1-50.jpg',2400,1697,'Façade sud, 1:50','','d'),plan:I('maison-bonnetan/plan-rdc-1-75.jpg',2400,1697,'Plan du rez-de-chaussée, 1:75','','d'),
   imgs:[I('maison-bonnetan/plan-rdc-1-75.jpg',2400,1697,'Plan du rez-de-chaussée, 1:75','Plan du rez-de-chaussée, 1:75','d'),I('maison-bonnetan/plan-r1-1-75.jpg',2400,1697,'Plan de l’étage, 1:75','Plan de l’étage, 1:75','d'),I('maison-bonnetan/coupe-a0-1-50.jpg',2400,1697,'Coupe A0, 1:50','Coupe A0, 1:50','d'),I('maison-bonnetan/facade-sud-1-50.jpg',2400,1697,'Façade sud, 1:50','Façade sud, 1:50','d')]},
- {n:'005',s:'maison-pey-berland',t:'Maison individuelle, place Pey-Berland',sh:'Maison Pey-Berland',cat:'Logement',lieu:'Bordeaux, place Pey-Berland',date:'Mars 2026',m2:'',cadre:'Exercice d’école, phase DCE',log:'ArchiCAD',
+ {n:'005',s:'maison-pey-berland',t:'Maison individuelle, place Pey-Berland',sh:'Maison Pey-Berland',cat:'Logement',lieu:'Bordeaux, place Pey-Berland',date:'Mars 2026',m2:'128',cadre:'Exercice AutoCAD, sur des plans existants',log:'AutoCAD',
   ex:[['Maître d’ouvrage','Mme Sicot (exercice)'],['Échelles','RDC 1:75, étage 1:50']],
   c:['#EFECE6','#BDBBB6','#2B2B2B'],mn:['Papier','Poché gris','Trait'],
   d:'Une suite parentale qui offre la vue sur la place depuis la chambre, la salle de bains et le dressing.',
@@ -1246,20 +1245,26 @@ const P=[
   imgs:[I('brewpub/plan-bar-1-20.jpg',2400,1659,'Plan du projet de bar — comptoir, caisses, machine à glaçons, zone cocktail','1:20, zone bar','d'),
    {note:['Le comptoir','<ul><li>Un comptoir de 5,22 m, arrondi, qui s’enroule autour des poteaux existants.</li><li>Côté clients, un plan de travail en chêne de 40 mm. Côté service, un plan revêtu d’inox de 28 mm, avec dosseret.</li><li>Des caissons en mélaminé blanc, des racks à bouteilles, une zone cocktail, une machine à glaçons et un évier.</li></ul>']},
    I('brewpub/coupe-dd-1-20.jpg',2400,1659,'Coupe DD — le comptoir, côté clients et côté service','1:20','d')]},
- {n:'008',s:'le-mouvement',t:'Le Mouvement',cat:'Scénographie, stand',lieu:'',date:'Mars 2026',m2:'12',cadre:'Challenge de 48 h, en groupe de 4',log:'',
-  ex:[['Partenaire','PERENE'],['Durée','48 h']],c:['#6C5A56','#B29C89','#2A1A14'],mn:['Taupe','Sable','Brun profond'],
-  d:'Un stand de 12 m² modulable et simple à installer, conçu en 48 h avec PERENE.',
-  ab:'Concevoir en 48 h un stand de 12 m² en partenariat avec PERENE. Un challenge de l’école, en groupe de quatre : deux élèves de 1re année et deux de 2e année.',
-  cover:I('le-mouvement/rendu-01-boutique-arche.jpg',882,1076,'Rendu — le stand sous son arche',''),plan:I('module/plan.jpg',769,546,'Plan du stand','','d'),
-  imgs:[I('le-mouvement/rendu-01-boutique-arche.jpg',882,1076,'Rendu — le stand sous son arche','Rendu'),
-   {note:['Modulable, simple, original','<p>Notre concept : un stand modulable et simple à installer, qui allie praticité, efficacité et originalité.</p>']},
-   {pair:[[I('module/plan.jpg',769,546,'Plan du stand','Plan','d'),I('module/plan-module-ouvert.jpg',844,575,'Plan du stand ouvert','Plan, stand ouvert','d')],
-    'Un assemblage','<ol class="rooms"><li><b>La structure.</b> Des tiges métalliques.</li><li><b>Le remplissage.</b> Les matériaux de PERENE, assemblés sur les tiges.</li><li><b>Le montage.</b> Pensé pour s’installer vite et se moduler.</li></ol>']},
-   I('module/coupe-aa.jpg',788,540,'Coupe AA du stand','Coupe AA','d'),I('module/coupe-bb.jpg',596,455,'Coupe BB du stand','Coupe BB','d')]},
+ {n:'008',s:'le-mouvement',t:'Le Mouvement',cat:'Scénographie, stand',lieu:'Salons Procédés Chênel',date:'Mars 2026',m2:'10',cadre:'Challenge de 48 h, en groupe de 4',log:'AutoCAD, SketchUp, Twinmotion',
+  ex:[['Partenaire','Procédés Chênel, architectures de papier'],['Durée','48 h'],['Équipe','Alice Guichard, Abigaelle Froustey, Jade-Lou Amouroux']],c:['#6C5A56','#B29C89','#2A1A14'],mn:['Taupe','Papier','Kraft'],
+  d:'Un stand de 10 m² pour Procédés Chênel : une arche de papier qui s’ouvre peu à peu, de l’intérieur protégé à la terrasse.',
+  ab:'Concevoir en 48 h un stand de 10 m² pour Procédés Chênel, avec ses matériaux en papier et ses tabourets existants. Un stand pensé pour n’importe lequel de leurs salons. Un challenge de l’école, en groupe de quatre.',
+  cover:I('le-mouvement/rendu-02-face.jpg',1920,1080,'Rendu — le stand de face, sous son arche',''),plan:I('module/plan.jpg',769,546,'Plan du stand','','d'),
+  imgs:[I('le-mouvement/rendu-02-face.jpg',1920,1080,'Rendu — le stand de face : l’arche, la claustra, le comptoir','Rendu Twinmotion'),
+   [I('le-mouvement/rendu-05-trois-quarts.jpg',1920,1080,'Rendu — le stand de trois quarts, la terrasse et ses tabourets','Rendu Twinmotion'),I('le-mouvement/rendu-06-interieur.jpg',1920,1080,'Rendu — sous l’arche, entre la claustra et le comptoir','Rendu Twinmotion')],
+   [I('le-mouvement/rendu-03-face-vide.jpg',1920,1080,'Rendu — l’arche et ses lames de papier éclairées','Rendu Twinmotion'),I('le-mouvement/rendu-04-arche-claustra.jpg',1920,1080,'Rendu — l’arche et la claustra verticale','Rendu Twinmotion')],
+   {note:['Un espace qui s’ouvre','<p>Nous avons voulu un stand qui fonctionne comme une petite architecture. La forme arrondie crée un intérieur protégé ; l’ouverture vers l’avant donne l’impression d’une petite terrasse. Le stand ne sert pas qu’à poser un objet : il met la marque en scène, avec une forme simple, moderne et architecturale.</p>']},
+   {video:['le-mouvement/video-3d.mp4','le-mouvement/rendu-02-face.jpg','Vidéo 3D — la visite du stand, Twinmotion']},
+   {pair:[[I('module/plan.jpg',769,546,'Plan du stand, 1:50','Plan, AutoCAD','d'),I('module/plan-module-ouvert.jpg',844,575,'Plan du stand avec les coupes, 1:50','Plan, AutoCAD','d')],
+    'Le mouvement','<ol class="rooms"><li><b>La progression.</b> L’arche guide le regard : l’espace ne s’ouvre pas d’un coup, mais peu à peu.</li><li><b>Plusieurs entrées.</b> On traverse le stand et on y entre par plusieurs côtés : chacun choisit son parcours.</li><li><b>La terrasse.</b> L’avant prolonge l’intérieur vers l’extérieur, du protégé vers l’ouvert.</li><li><b>Les matériaux Chênel.</b> Papier Pipe &amp; drop, papier kraft et tabourets Stooly de la marque.</li></ol>']},
+   I('module/coupe-aa.jpg',788,540,'Coupe AA du stand, 1:50','Coupe, AutoCAD','d'),I('module/coupe-bb.jpg',596,455,'Coupe BB du stand, 1:50','Coupe, AutoCAD','d'),
+   [I('le-mouvement/croquis-final.jpg',1800,1064,'Croquis final — l’arche, la claustra, les tabourets et le comptoir','Croquis à la main','d'),I('le-mouvement/croquis-interieur.jpg',1588,1501,'Croquis — l’intérieur de l’arche','Croquis à la main','d')],
+   {note:['Les planches','<p>Les deux planches rendues à la fin des 48 h : note d’intention, moodboard, matériaux, croquis, plans, coupes et rendus.</p>']},
+   [I('le-mouvement/planche-01.jpg',2100,2978,'Planche 1 — note d’intention, concept, moodboard, matériaux, façades et croquis','Planche du challenge','d'),I('le-mouvement/planche-02.jpg',2100,2978,'Planche 2 — coupes, plans et rendus 3D','Planche du challenge','d')]]},
 ];
 const A=[
- {n:'006',s:'throw-it',t:'Throw It',cat:'Objet, mobilier d’entrée',lieu:'',date:'',m2:'',cadre:'Exercice de design mobilier',log:'',atelier:true,
-  ex:[['Outils','Main levée, carton']],c:['#C2A480','#F4F1EC','#6C5E50'],mn:['Carton','Papier','Brun'],
+ {n:'006',s:'throw-it',t:'Throw It',cat:'Objet, mobilier d’entrée',lieu:'',date:'Mars à juin',m2:'',cadre:'Exercice de design mobilier',log:'',atelier:true,
+  ex:[['Outils','Main levée, carton'],['Dimensions','Celles d’une boîte de céréales : toutes ont le même collage, l’objet se fabrique avec n’importe laquelle']],c:['#C2A480','#F4F1EC','#6C5E50'],mn:['Carton','Papier','Brun'],
   d:'Une boîte de céréales recyclée devient un mobilier d’entrée : on y lance un objet, il redescend doucement.',
   ab:'Créer un mobilier utile pour l’entrée d’une maison ou d’un appartement.',
   cover:I('throw-it/planche-throw-it.jpg',2400,3599,'Planche dessinée à la main',''),plan:null,
@@ -1299,7 +1304,7 @@ const ALT={
  'eclipse/ambiance-01-dome-oculus.jpg':'Image d’ambiance d’Eclipse : le dôme percé d’un oculus dans la bibliothèque, Bordeaux',
  'eclipse/plan-rdc.jpg':'Plan coté du rez-de-chaussée d’Eclipse : accueil, escalier-gradin, café-bar et dôme',
  'eclipse/coupe-aa.jpg':'Coupe AA d’Eclipse, bibliothèque rue Saint-François à Bordeaux',
- 'espejo-de-salar/rendu-01-exterieur-salar.jpg':'Rendu Enscape de la tiny house Espejo de Salar posée dans le salar d’Uyuni, Bolivie',
+ 'espejo-de-salar/rendu-01-salar-miroir.jpg':'Rendu Enscape de la tiny house Espejo de Salar posée dans le salar d’Uyuni, Bolivie',
  'provennica/rendu-01-lit-fenetre-arche.jpg':'Rendu de la chambre d’hôtel 4 étoiles Provennica : lit sous une arche, mur vert sauge',
  'maison-bonnetan/facade-sud-1-50.jpg':'Façade sud au 1:50 de la maison individuelle de Bonnetan',
  'throw-it/planche-throw-it.jpg':'Planche dessinée à la main du rangement d’entrée Throw It',
@@ -1396,16 +1401,16 @@ const nameIn=el=>fitTitle(el);
 /* Fiche de l'accueil : toujours les 4 mêmes rubriques, dans le même ordre (Cadre, Mission, Budget, Logiciels) */
 const F4={
  'eclipse':['Projet d’école, en binôme avec Alexis Rivet','Réhabilitation d’une galerie-boulangerie en bibliothèque','750 000 à 825 000 €','AutoCAD, Photoshop, InDesign'],
- 'maison-pey-berland':['Exercice d’école, maître d’ouvrage Mme Sicot','Suite parentale avec vue sur la place, phase DCE','—','ArchiCAD'],
+ 'maison-pey-berland':['Exercice AutoCAD, sur des plans existants','Suite parentale avec vue sur la place, phase DCE','—','AutoCAD'],
  'brewpub':['Projet d’école','Transformer un bar en brasserie, détail du comptoir au 1:20','—','—'],
- 'le-mouvement':['Challenge de 48 h, en groupe de 4','Stand modulable de 12 m² avec PERENE','—','—'],
+ 'le-mouvement':['Challenge de 48 h, en groupe de 4','Stand de 10 m² pour Procédés Chênel','—','AutoCAD, SketchUp, Twinmotion'],
  'espejo-de-salar':['Projet d’école, en binôme avec Alexis Rivet','Tiny house de 30 m² sur un site extrême','—','AutoCAD, SketchUp, InDesign, Enscape'],
- 'provennica':['Concours national Ynov × Formica','Chambre d’hôtel 4 étoiles en stratifiés Formica','—','ArchiCAD, SketchUp, Twinmotion, Photoshop'],
+ 'provennica':['Concours national Ynov × Formica, Prix Talents Lycéens','Chambre d’hôtel 4 étoiles en stratifiés Formica','—','ArchiCAD, SketchUp, Twinmotion, Photoshop'],
  'fabryk-tapisserie':['Atelier, en binôme avec Maëlys','Remettre en tissu une assise, thème Carnaval de Rio','—','Tapisserie, couture'],
  'fabryk-capscience':['Atelier, avec 2 élèves de 3e année','Abat-jour lattice sans aucun point de colle','—','Découpe laser, impression 3D'],
- 'maison-bonnetan':['Projet d’école','Maison individuelle, phase DCE','—','—'],
- 'throw-it':['Exercice de design mobilier','Mobilier d’entrée en carton recyclé','Matériau de récupération','Main levée, maquette en carton']};
-const fk4=p=>{const v=F4[p.s]||[p.cadre,'—','—',p.log||'—'];return `<dl class="fk">${['Cadre','Mission','Budget','Logiciels'].map((k,i)=>`<dt>${k}</dt><dd>${v[i]||'—'}</dd>`).join('')}</dl>`};
+ 'maison-bonnetan':['Exercice AutoCAD, sur des plans existants','Maison individuelle, phase DCE','—','AutoCAD'],
+ 'throw-it':['Exercice de design mobilier','Mobilier d’entrée en carton recyclé','—','Main levée, maquette en carton']};
+const fk4=p=>{const v=F4[p.s]||[p.cadre,'—','—',p.log||'—'];return `<dl class="fk">${['Cadre','Mission','Budget','Logiciels'].map((k,i)=>k==='Budget'&&(!v[i]||v[i]==='—')?'':`<dt>${k}</dt><dd>${v[i]||'—'}</dd>`).join('')}</dl>`};
 const ficheHTML=fk4;
 const dataHTML=(p,soft)=>`<dl class="c-data">${[['Lieu',p.lieu],['Année',yr(p.date)],['Surface',p.m2?p.m2+' m²':''],[soft?'Catégorie':'Logiciel',soft?p.cat:(p.log?p.log.split(',')[0]:'')]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v||'—'}</dd></div>`).join('')}</dl>`;
 const band=(p,cls)=>`<span class="${cls}" role="img" aria-label="Palette : ${p.mn.join(', ')}">${p.c.map((c,i)=>`<i style="background:${c};flex:${[6,3,1][i]}"></i>`).join('')}</span>`;
@@ -1622,6 +1627,7 @@ function renderProject(slug){const p=byS(slug)||P[0],i=ALL.indexOf(p),nx=ALL[(i+
   if(Array.isArray(x))return `<div class="duo">${x.map(y=>fig(p,y,++k,n)).join('')}</div>`;
   if(x.note)return `<div class="note" data-spring><h2>${x.note[0]}</h2>${x.note[1]}</div>`;
   if(x.pair)return `<div class="pair${x.pair[3]?' rev':''}"><div class="pair-f${x.pair[0].length>1?' n2':''}">${x.pair[0].map(y=>fig(p,y,++k,n)).join('')}</div><div class="note pair-t" data-spring><h2>${x.pair[1]}</h2>${x.pair[2]}</div></div>`;
+  if(x.video)return `<figure class="vid"><video src="assets/${x.video[0]}" poster="assets/${x.video[1]}" controls playsinline preload="none" aria-label="${esc(x.video[2])}"></video><figcaption class="dim mini">${x.video[2]}</figcaption></figure>`;
   if(x.pend)return `<div class="note pend" data-spring><h2>${x.pend[0]}</h2><p>${x.pend[1]}</p></div>`;
   if(x.mats)return `<section aria-labelledby="h-mat"><div class="note"><h2 id="h-mat">Matières</h2><p>Les trois matières du projet, traduites en stratifiés.</p></div><div class="duo" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px">${x.mats.map(y=>fig(p,y,++k,n)).join('')}</div></section>`;
   return fig(p,x,++k,n)}).join('');
@@ -1716,7 +1722,7 @@ function loop(t){raf=0;const g=geo(),tt=t/1000,sc=g.u/68;let busy=on&&!RMa;
 let vis0=true;
 const set=o=>{if(o===on)return;on=o;tSw=now();
  if(o){dyFix=0;bubShow(false)}
- cnD=o?(RMa?300:1000):0;cnSet(o);
+ cnD=0;if(!o&&window.pzClose)pzClose();
  av.classList.toggle('open',o);av.setAttribute('aria-expanded',String(o));if(!raf)raf=requestAnimationFrame(loop)};
 addEventListener('resize',()=>{if(on&&!raf)raf=requestAnimationFrame(loop);bubPlace()});
 
@@ -1749,7 +1755,7 @@ cn.addEventListener('focusin',e=>{const f=e.target.closest('.ea-cn-f');if(f&&MOB
 /* Quitter la page À propos ferme la planche, sans attendre */
 new MutationObserver(()=>{if(pg.hidden&&on){set(false);clearTimeout(tHide);cn.hidden=true}}).observe(pg,{attributes:true,attributeFilter:['hidden']});
 /* Le clic ne compte que sur le personnage (silhouette), pas dans le vide autour */
-av.addEventListener('click',e=>{if(e.target.closest('.ea-ph-o')){open();return}if(e.target.closest('.ea-it'))return;if(!e.target.closest('.ea-hit'))return;set(!on)});
+av.addEventListener('click',e=>{const it=e.target.closest('.ea-it');if(it){window.pzOpen&&pzOpen(it);return}if(!e.target.closest('.ea-hit'))return;set(!on)});
 av.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(!on)}});
 
 /* ---------- Bulle de BD, fixe en haut à droite de la tête ---------- */
@@ -1850,7 +1856,7 @@ document.addEventListener('click',e=>{const z=e.target.closest&&e.target.closest
  if(t.dataset.to){const el=document.getElementById(t.dataset.to);el&&el.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}
  else if(t.id==='zoom-x')$('#zoom').close();
  else if(t.hasAttribute('data-skip')){e.preventDefault();(onHome?stage:$('#main')).focus()}
- else if(t.id==='copy'){const ok=()=>{$('#copied').textContent='Adresse copiée.'},ko=()=>{$('#copied').textContent='Copie impossible : sélectionnez l’adresse ci-dessus.'};navigator.clipboard?navigator.clipboard.writeText('enzo.martin17@ynov.com').then(ok,ko):ko()}});
+ else if(t.id==='copy'){const ok=()=>{$('#copied').textContent='Adresse copiée.'},ko=()=>{$('#copied').textContent='Copie impossible : sélectionnez l’adresse ci-dessus.'};navigator.clipboard?navigator.clipboard.writeText('emartin.archi17@gmail.com').then(ok,ko):ko()}});
 
 /* ===== Micro-animations d'entrée ===== */
 function split(h){if(h.dataset.sp)return;h.dataset.sp=1;h.innerHTML=h.textContent.trim().split(/\s+/).map(w=>`<span class="wm"><span class="wi">${w}</span></span>`).join(' ')}
@@ -2010,6 +2016,114 @@ return {boot,skip};
 
 geo();sync(0,1);route();draw();
 if(ouvOn())OUV.boot();
+})();
+</script>
+
+<style>
+/* ===== À propos : cartes Polaroid à droite (12 nov.) ===== */
+.pz{position:fixed;right:clamp(16px,4vw,64px);top:50%;z-index:5000;width:min(340px,86vw);pointer-events:none}
+.pz-c{position:absolute;right:0;top:0;width:100%;transform:translate(0,-50%) rotate(var(--r,-2deg));will-change:transform,filter;pointer-events:auto;background:#fff;padding:12px 12px 16px;box-shadow:0 30px 60px -28px rgba(0,0,0,.4)}
+.pz-c.out{pointer-events:none}
+.pz-im{position:relative;aspect-ratio:4/5;background:#EEEAE3;overflow:hidden}
+.pz-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pz-im .pz-ph{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--g);text-align:center;padding:24px}
+.pz-t{margin:14px 0 6px;font-family:var(--df);font-weight:500;text-transform:uppercase;font-size:20px;line-height:1.05;letter-spacing:-.01em}
+.pz-d{margin:0;font-size:13px;line-height:18px;max-width:36ch;min-height:36px}
+.pz-f{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px;color:var(--g)}
+.pz-n{background:none;border:0;padding:0;min-height:32px;font:inherit;color:#111;cursor:pointer;border-bottom:1px solid #111}
+.pz-lb{position:fixed;left:0;top:0;z-index:4900;pointer-events:none}
+.pz-lb span{position:relative;display:block;width:max-content;max-width:12em;padding:.55em .75em .6em;background:#111;color:#F5EFE5;font-family:var(--s);font-size:clamp(17px,1.35vw,20px);line-height:1.05;font-weight:500;letter-spacing:-.015em;opacity:0;transform:scale(.55) rotate(-5deg);transform-origin:var(--tl,18px) calc(100% + 20px);transition:opacity .14s var(--e),transform .18s var(--e)}
+.pz-lb span::after{content:"";position:absolute;left:var(--tl,18px);top:calc(100% - 1px);width:20px;height:21px;background:#111;clip-path:polygon(36% 0,100% 0,0 100%)}
+.pz-lb.flip span::after{clip-path:polygon(0 0,64% 0,100% 100%)}
+.pz-lb.on span{opacity:1;transform:none;transition:opacity .18s var(--e),transform .62s cubic-bezier(.34,1.7,.56,1)}
+@media (prefers-reduced-motion:reduce){.pz-lb span{transform:none!important;transition:opacity .15s linear!important}}
+.pz-x{position:absolute;right:-6px;top:-40px;background:none;border:0;font:inherit;font-size:12px;min-height:32px;cursor:pointer;color:#111}
+#p-about .ea-it{cursor:pointer}
+#p-about .ea-it.on .ea-sp{transform:rotate(var(--pv,18deg)) scale(1.18)}
+@media (max-width:900px){.pz{top:auto;bottom:16px;right:50%;transform:translateX(50%)}
+.pz-c{transform:translate(0,-100%) rotate(var(--r,-1.5deg))}}
+</style>
+<div class="pz" id="pz" aria-live="polite"></div><div class="pz-lb" id="pz-lb" aria-hidden="true"><span></span></div>
+<script>
+(()=>{
+const A='assets/';
+/* Une entrée par icône, dans l'ordre des icônes. Texte à la 1re personne, uniquement des faits donnés par Enzo. */
+const CARDS=[
+ {t:'Mon parcours',s:'Mon parcours, du bac à Ynov',items:[
+  {i:'provennica/rendu-01-lit-fenetre-arche.jpg',d:'Bac général à La Rochelle en 2025, lauréat du Prix Talents Lycéens de Formica, puis le B2 à Ynov Bordeaux.'}]},
+ {t:'Mes stages',s:'Mes stages, dont un décor d’aquarium',items:[
+  {i:'enzo/stage-greg-1.jpg',d:'Mars 2022, chez Greg, stage d’observation : je sculpte à la main un décor d’aquarium.'},
+  {i:'enzo/stage-greg-2.jpg',d:'Le décor en cours de sculpture.'},
+  {i:'enzo/stage-greg-4.jpg',d:'Le décor terminé.'},
+  {i:'',d:'Février 2022, stage chez Lionel Coutier, à La Rochelle.',ph:'Photo à venir'}]},
+ {t:'Mes lieux',s:'Les 5 lieux qui m’inspirent',items:[
+  {i:'carnet/ephemera-under-the-sea-800.jpg',d:'Ephemera « Under the Sea » : un décor sous l’océan fait de lumière et de projection.'},
+  {i:'carnet/maison-du-chat-800.jpg',d:'La Maison du Chat, 1926, seule maison néo-normande de sa rue. Je la regarde depuis l’enfance.'},
+  {i:'carnet/matmata-troglodyte-01-800.jpg',d:'Les troglodytes de Matmata, en Tunisie : un habitat berbère creusé dans le sol.'},
+  {i:'carnet/tozeur-medina-02-800.jpg',d:'La médina de Tozeur : ses briques répondent aux couleurs des tapis. La plus belle que j’aie vue.'},
+  {i:'carnet/grand-theatre-bordeaux-800.jpg',d:'Le Grand Théâtre de Bordeaux : j’en retiens l’escalier à double volée et l’immense hauteur.'}]},
+ {t:'Ce que je vise',s:'Ce que je vise : la scénographie',items:[
+  {i:'carnet/ephemera-under-the-sea-800.jpg',d:'Un décor fait de lumière et de projection, comme chez Ephemera : c’est la scénographie que je vise.'}]},
+ {t:'Dix ans de natation',s:'Dix ans de natation',items:[
+  {i:'',d:'J’ai nagé pendant dix ans.',ph:'Photo à venir'}]},
+ {t:'Mes voyages',s:'Mes voyages, de l’Europe à la Tunisie',items:[
+  {i:'carnet/tozeur-medina-02-800.jpg',d:'J’ai voyagé en Europe, aux Caraïbes et en Tunisie.'},
+  {i:'',d:'Europe et Caraïbes.',ph:'Photos à venir'}]},
+ {t:'Mes dessins',s:'Mes dessins au crayon',items:[
+  {i:'le-mouvement/croquis-final.jpg',d:'Le croquis final du stand Le Mouvement, au crayon.',fit:'contain'},
+  {i:'le-mouvement/croquis-interieur.jpg',d:'L’intérieur de l’arche, au crayon.',fit:'contain'},
+  {i:'',d:'D’autres dessins arrivent.',ph:'Dessins à venir'}]},
+ {t:'Ma vie',s:'Un peu de ma vie',items:[
+  {i:'enzo/portrait-ocean.jpg',d:'Face à l’océan.'},
+  {i:'enzo/portrait-micro.jpg',d:'Prise de parole, en lumière rouge.'},
+  {i:'',d:'Mon quotidien, entre Bordeaux et La Rochelle.',ph:'Photos à venir'}]},
+ {t:'Ma pellicule',s:'Mes paysages, ma pellicule',items:[
+  {i:'',d:'Les paysages que je photographie.',ph:'Photos à venir'}]}
+];
+const pz=document.getElementById('pz'),its=[...document.querySelectorAll('#av .ea-it')];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=null,ix=0,card=null;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function body(c,k){const it=c.items[k],n=c.items.length;
+ return `<div class="pz-im">${it.i?`<img src="${A+it.i}" alt="" style="object-fit:${it.fit||'cover'};${it.fit?'background:#fff':''}">`:`<span class="pz-ph">${it.ph}</span>`}</div>
+ <h2 class="pz-t">${c.t}</h2><p class="pz-d">${esc(it.d)}</p>
+ <div class="pz-f"><span>${n>1?(k+1)+' / '+n:''}</span>${n>1?'<button type="button" class="pz-n">Suivante</button>':''}</div>
+ <button type="button" class="pz-x" aria-label="Fermer la carte">Fermer ×</button>`}
+const MOB=()=>matchMedia('(max-width:900px)').matches;
+const rot=el=>el.style.getPropertyValue('--r');
+const base=el=>MOB()?`translate(0,-100%) rotate(${rot(el)})`:`translate(0,-50%) rotate(${rot(el)})`;
+const off=el=>{if(MOB())return `translate(0,40px) rotate(4deg)`;const gap=innerWidth-pz.getBoundingClientRect().right;return `translate(${Math.round(el.offsetWidth+gap+60)}px,-50%) rotate(9deg)`};
+const IN='cubic-bezier(.16,1,.3,1)',OUT='cubic-bezier(.5,0,.75,0)';
+function enter(el){if(RM){el.animate([{opacity:0},{opacity:1}],{duration:200});return}
+ const MB=MOB(),k0=MB?{transform:off(el).replace('translate(0,40px)','translate(0,-60%)'),opacity:0}:{transform:off(el)};
+ el.animate([{...k0,filter:'blur(6px)'},{filter:'blur(0px)',offset:.45},{transform:base(el),filter:'blur(0px)',opacity:1}],{duration:1100,easing:IN,fill:'backwards'})}
+function leave(el){if(!el)return;el.classList.add('out');
+ if(RM){el.parentNode&&el.parentNode.removeChild(el);return}
+ const a=el.animate([{transform:base(el),filter:'blur(0px)',opacity:1},{transform:off(el),filter:'blur(5px)',opacity:MOB()?0:1}],{duration:480,easing:OUT,fill:'forwards'});a.onfinish=()=>{el.parentNode&&el.parentNode.removeChild(el)}}
+window.pzOpen=it=>{const k=its.indexOf(it);if(k<0)return;
+ its.forEach(x=>x.classList.toggle('on',x===it));
+ if(cur===k){ix=(ix+1)%CARDS[k].items.length;fill();return}
+ cur=k;ix=0;leave(card);
+ card=document.createElement('article');card.className='pz-c';card.style.setProperty('--r',(k%2?2:-2)+'deg');
+ card.innerHTML=body(CARDS[k],0);pz.appendChild(card);
+ card.addEventListener('click',e=>{if(e.target.closest('.pz-x'))return pzClose();if(e.target.closest('.pz-n')){ix=(ix+1)%CARDS[cur].items.length;fill()}});
+ enter(card)};
+function fill(){if(!card)return;const c=card;
+ if(RM){c.innerHTML=body(CARDS[cur],ix);return}
+ c.animate([{transform:base(c)},{transform:base(c)+' translateX(-10px) rotate(-1.5deg)'},{transform:base(c)}],{duration:700,easing:'cubic-bezier(.3,0,.2,1)'});
+ const im=c.querySelector('.pz-im');im.animate([{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(6px)'}],{duration:200,easing:'linear',fill:'forwards'}).onfinish=()=>{c.innerHTML=body(CARDS[cur],ix);c.querySelector('.pz-im').animate([{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)'}],{duration:700,easing:'cubic-bezier(.16,1,.3,1)'});c.querySelector('.pz-d').animate([{opacity:0},{opacity:1}],{duration:400,delay:120,fill:'backwards'})}}
+const lb=document.getElementById('pz-lb');let hov=null,lbRaf=0;
+function lbPlace(){if(!hov)return;const r=hov.getBoundingClientRect(),sp=lb.firstElementChild,w=sp.offsetWidth,h=sp.offsetHeight,cx=r.left+r.width*.55,fl=cx-18+w>innerWidth-12;
+ lb.classList.toggle('flip',fl);sp.style.setProperty('--tl',(fl?w-38:18)+'px');
+ lb.style.transform=`translate(${Math.round(fl?cx-w+20:cx-18)}px,${Math.round(r.top-h-16)}px)`;lbRaf=requestAnimationFrame(lbPlace)}
+its.forEach((it,k)=>{const c=CARDS[k];if(!c)return;it.setAttribute('role','button');it.setAttribute('tabindex','0');it.setAttribute('aria-label',c.t+' : '+c.s);
+ const show=()=>{hov=it;lb.querySelector('span').textContent=c.s;cancelAnimationFrame(lbRaf);lbPlace();lb.classList.add('on')};
+ const hide=()=>{if(hov!==it)return;hov=null;cancelAnimationFrame(lbRaf);lb.classList.remove('on')};
+ it.addEventListener('pointerenter',show);it.addEventListener('pointerleave',hide);it.addEventListener('focus',show);it.addEventListener('blur',hide);
+ it.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pzOpen(it)}})});
+window.pzClose=()=>{leave(card);card=null;cur=null;its.forEach(x=>x.classList.remove('on'))};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&card){e.stopImmediatePropagation();pzClose()}},true);
+addEventListener('hashchange',()=>card&&pzClose());
 })();
 </script>
 </body>

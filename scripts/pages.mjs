@@ -67,6 +67,7 @@ function body(p) {
     if (x.note) return `<section class="note"><h2>${anon(x.note[0])}</h2>${anon(x.note[1])}</section>`;
     if (x.pend) return `<section class="note"><h2>${anon(x.pend[0])}</h2><p>${anon(x.pend[1])}</p></section>`;
     if (x.pair) return `<div class="duo">${x.pair[0].map(f).join('')}</div><section class="note"><h2>${anon(x.pair[1])}</h2>${anon(x.pair[2])}</section>`;
+    if (x.video) return `<figure><video src="/assets/${x.video[0]}" poster="/assets/${x.video[1]}" controls playsinline preload="none" style="width:100%"></video><figcaption>${esc(x.video[2])}</figcaption></figure>`;
     if (x.mats) return `<section class="note"><h2>Matières</h2><p>Les trois matières du projet, traduites en stratifiés.</p></section><div class="trio">${x.mats.map(f).join('')}</div>`;
     return f(x);
   }).join('\n');
@@ -75,7 +76,7 @@ function body(p) {
 function facts(p) {
   const rows = [['Catégorie', p.cat], ['Lieu', p.lieu], ['Date', p.date], ['Surface', p.m2 ? p.m2 + ' m²' : ''], ['Cadre', p.cadre], ['Logiciels', p.log],
     ...(p.ex || []).filter(([k]) => !['Budget', 'Mission'].includes(k))].filter(([, v]) => v);
-  return `<dl class="fk">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(anon(v))}</dd></div>`).join('')}</dl>`;
+  return `<dl class="fk">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(anon(v).replace(/<[^>]+>/g, ''))}</dd></div>`).join('')}</dl>`;
 }
 
 const CSS = `:root{--paper:#F5EFE5;--ink:#000;--ink2:#5E5C57;--rule:#CFCBC2;--m:16px;--g:"Archivo","Helvetica Neue",Arial,sans-serif;--s:"Familjen Grotesk","Archivo",Helvetica,Arial,sans-serif}

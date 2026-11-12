@@ -6,3 +6,4 @@ scripts/
 assets/MANIFEST.txt
 .DS_Store
 node_modules/
+maquette-*.html
