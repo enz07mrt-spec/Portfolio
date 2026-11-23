@@ -1618,7 +1618,7 @@ renderIndex=()=>{setOn(null);tb.hidden=X.v!=='liste';gr.hidden=X.v!=='grille';se
 
 /* ===== Page projet ===== */
 let mapIO=null;
-function fig(p,x,k,n){const fid='pl-'+k,dw=x.k==='d',small=dw&&x.w<1400?` style="max-width:${Math.round(Math.max(x.w*1.6,420))}px;margin-inline:auto;width:100%"`:'';
+function fig(p,x,k,n){const fid='pl-'+k,dw=x.k==='d',small=dw&&x.h>x.w*1.8?` style="max-width:min(${Math.round(x.w*1.6)}px,calc(80vh*${(x.w/x.h).toFixed(3)}));margin-inline:auto;width:100%"`:dw&&x.w<1400?` style="max-width:${Math.round(Math.max(x.w*1.6,420))}px;margin-inline:auto;width:100%"`:'';
  const med=`<div class="med${dw?' dwg':''}${x.k==='w'?' wm':''}"${dw?` data-zoom="${fid}" aria-hidden="true"`:''} style="aspect-ratio:${R(x)}">${img(x,altOf(p,x))}</div>`;
  return `<figure class="pl" id="${fid}" data-t="${esc(x.t)}" data-r="${R(x)}" data-d="${dw?1:0}" data-src="${x.f}"${small}>${med}${dw?`<button type="button" class="sr zb" data-zoom="${fid}">Agrandir : ${esc(x.t)}</button>`:''}</figure>`}
 const idc=p=>{let best='#111',bs=.22;(p.c||[]).forEach(h=>{const n=parseInt(h.slice(1),16),r=(n>>16)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),L=.2126*r+.7152*g+.0722*b,S=mx?(mx-mn)/mx:0;if(S>bs&&L<.52){bs=S;best=h}});return best};
@@ -2070,24 +2070,19 @@ const CARDS=[
   {i:'enzo/stage-greg-4.jpg',d:'Le décor terminé.'}]},
  {t:'Ce que je vise',s:'Ce que je vise : la scénographie',items:[
   {i:'carnet/ephemera-under-the-sea-800.jpg',d:'Un décor fait de lumière et de projection, comme chez Ephemera : c’est la scénographie que je vise.'}]},
- {t:'Lieux et voyages',s:'Mes lieux, mes voyages, ma pellicule',items:[
+ {t:'Lieux et voyages',s:'Mes lieux et mes voyages',items:[
   {i:'carnet/ephemera-under-the-sea-800.jpg',d:'Ephemera « Under the Sea » : un décor sous l’océan fait de lumière et de projection.'},
   {i:'carnet/maison-du-chat-800.jpg',d:'La Maison du Chat, 1926, seule maison néo-normande de sa rue. Je la regarde depuis l’enfance.'},
   {i:'carnet/matmata-troglodyte-01-800.jpg',d:'Les troglodytes de Matmata, en Tunisie : un habitat berbère creusé dans le sol.'},
   {i:'carnet/tozeur-medina-02-800.jpg',d:'La médina de Tozeur : ses briques répondent aux couleurs des tapis. La plus belle que j’aie vue.'},
-  {i:'carnet/grand-theatre-bordeaux-800.jpg',d:'Le Grand Théâtre de Bordeaux : j’en retiens l’escalier à double volée et l’immense hauteur.'},
-  {i:'',d:'J’ai aussi voyagé en Europe et aux Caraïbes.',ph:'Photos à venir'},
-  {i:'',d:'Les paysages que je photographie, ma pellicule.',ph:'Photos à venir'}]},
+  {i:'carnet/grand-theatre-bordeaux-800.jpg',d:'Le Grand Théâtre de Bordeaux : j’en retiens l’escalier à double volée et l’immense hauteur.'}]},
  {t:'Mes dessins',s:'Mes dessins au crayon',items:[
   {i:'le-mouvement/croquis-final.jpg',d:'Le croquis final du stand Le Mouvement, au crayon.',fit:'contain'},
-  {i:'le-mouvement/croquis-interieur.jpg',d:'L’intérieur de l’arche, au crayon.',fit:'contain'},
-  {i:'',d:'D’autres dessins arrivent.',ph:'Dessins à venir'}]},
+  {i:'le-mouvement/croquis-interieur.jpg',d:'L’intérieur de l’arche, au crayon.',fit:'contain'}]},
  {t:'Ma vie',s:'Un peu de ma vie',items:[
   {i:'enzo/portrait-ocean.jpg',d:'Face à l’océan.'},
   {i:'enzo/portrait-micro.jpg',d:'Prise de parole, en lumière rouge.'},
-  {i:'enzo/portrait-falaise.jpg',d:'Au bord de la falaise, face à la mer.'},
-  {i:'',d:'J’ai nagé pendant dix ans.',ph:'Photo à venir'},
-  {i:'',d:'Mon quotidien, entre Bordeaux et La Rochelle.',ph:'Photos à venir'}]}
+  {i:'enzo/portrait-falaise.jpg',d:'Au bord de la falaise, face à la mer.'}]}
 ];
 const pz=document.getElementById('pz'),its=[...document.querySelectorAll('#av .ea-it')];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
