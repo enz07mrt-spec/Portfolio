@@ -1190,7 +1190,9 @@ const P=[
     'Tout se range dans les murs','<ol class="rooms"><li><b>Le défi.</b> Une chambre moderne, fonctionnelle et pratique, avec un lit, un bureau, des assises et des rangements.</li><li><b>Les faux murs.</b> Ils créent des rangements naturels de chaque côté : un placard, un bureau et des étagères.</li><li><b>Le lit.</b> Légèrement encastré, avec des rangements au-dessus de la tête de lit.</li><li><b>La table.</b> Une table à manger amovible et deux chaises, qui se rangent dans le mur.</li></ol>']},
    I('provennica/elevation-ouest.jpg',1108,601,'Élévation ouest','Élévation intérieure','d'),I('provennica/elevation-est.jpg',1128,604,'Élévation est','Élévation intérieure','d'),I('provennica/elevation-sud.jpg',977,631,'Élévation sud','Élévation intérieure','d'),I('provennica/elevation-nord.jpg',944,608,'Élévation nord','Élévation intérieure','d'),
    I('provennica/axonometrie.jpg',693,628,'Axonométrie de la chambre','Axonométrie','d'),
-   {mats:[I('provennica/matiere-platre-truelle.jpg',1000,1000,'Plâtre blanc à la truelle','Matière','m'),I('provennica/matiere-bois-pin.jpg',1024,1024,'Pin','Matière','m'),I('provennica/matiere-beton-fonce.jpg',960,540,'Béton foncé','Matière','m')]}]},
+   {mats:[I('provennica/matiere-platre-truelle.jpg',1000,1000,'Plâtre blanc à la truelle','Matière','m'),I('provennica/matiere-bois-pin.jpg',1024,1024,'Pin','Matière','m'),I('provennica/matiere-beton-fonce.jpg',960,540,'Béton foncé','Matière','m')]},
+   {pair:[[I('enzo/prix-formica-remise.jpg',1200,1600,'Enzo reçoit le Prix Talents Lycéens, concours Ynov × Formica','Remise du prix','d'),I('enzo/prix-formica-expo.jpg',586,1040,'Le jour de la présentation du concours Ynov × Formica','Présentation','d')],
+    'Lauréat du Prix Talents Lycéens','<p>Avec Provennica, j’ai remporté le Prix Talents Lycéens du concours national Ynov × Formica, en 2025.</p>']}]},
  {n:'002',s:'eclipse',t:'Eclipse',cat:'Culture, bibliothèque',lieu:'Bordeaux, rue Saint-François',date:'Janvier à mars 2026',m2:'500',cadre:'En binôme avec Alexis Rivet',log:'AutoCAD, Photoshop, InDesign',
   ex:[['Budget','750 000 à 825 000 €'],['Mission','Réaménagement d’un lieu existant']],
   c:['#32312F','#B3B1AD','#F4F2EE'],mn:['Béton sombre','Gris de lumière','Oculus'],
@@ -2038,6 +2040,8 @@ if(ouvOn())OUV.boot();
 .pz-d{margin:0;font-size:13px;line-height:18px;max-width:36ch;min-height:36px}
 .pz-f{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px;color:var(--g)}
 .pz-n{background:none;border:0;padding:0;min-height:32px;font:inherit;color:#111;cursor:pointer;border-bottom:1px solid #111}
+.pz-cta{display:inline-flex;align-items:center;gap:.4em;margin:.2em 0 .9em;min-height:32px;color:#111;text-decoration:none;border-bottom:1px solid #111;font-weight:500}
+.pz-cta span{transition:transform .3s var(--e)}.pz-cta:hover span{transform:translateX(4px)}
 .pz-lb{position:fixed;left:0;top:0;z-index:4900;pointer-events:none}
 .pz-lb span{position:relative;display:block;width:max-content;max-width:12em;padding:.55em .75em .6em;background:#111;color:#F5EFE5;font-family:var(--s);font-size:clamp(17px,1.35vw,20px);line-height:1.05;font-weight:500;letter-spacing:-.015em;opacity:0;transform:scale(.55) rotate(-5deg);transform-origin:var(--tl,18px) calc(100% + 20px);transition:opacity .14s var(--e),transform .18s var(--e)}
 .pz-lb span::after{content:"";position:absolute;left:var(--tl,18px);top:calc(100% - 1px);width:20px;height:21px;background:#111;clip-path:polygon(36% 0,100% 0,0 100%)}
@@ -2057,7 +2061,9 @@ const A='assets/';
 /* Une entrée par icône, dans l'ordre des icônes. Texte à la 1re personne, uniquement des faits donnés par Enzo. */
 const CARDS=[
  {t:'Mon parcours',s:'Mon parcours, du bac à Ynov',items:[
-  {i:'provennica/rendu-01-lit-fenetre-arche.jpg',d:'Bac général à La Rochelle en 2025, lauréat du Prix Talents Lycéens de Formica, puis le B2 à Ynov Bordeaux.'}]},
+  {i:'provennica/rendu-01-lit-fenetre-arche.jpg',d:'Bac général à La Rochelle en 2025, lauréat du Prix Talents Lycéens de Formica, puis le B2 à Ynov Bordeaux.'},
+  {i:'enzo/prix-formica-remise.jpg',d:'La remise du Prix Talents Lycéens, concours Ynov × Formica, pour ma chambre Provennica.'},
+  {i:'enzo/prix-formica-expo.jpg',d:'Le jour de la présentation du concours Ynov × Formica.'}],cta:['Voir le projet Provennica','#/projet/provennica']},
  {t:'Mon stage',s:'Mon stage : un décor d’aquarium',items:[
   {i:'enzo/stage-greg-1.jpg',d:'Mars 2022, chez Greg, indépendant à Andilly : en stage d’observation, je sculpte un décor d’aquarium.'},
   {i:'enzo/stage-greg-2.jpg',d:'Le décor en cours de sculpture.'},
@@ -2079,6 +2085,7 @@ const CARDS=[
  {t:'Ma vie',s:'Un peu de ma vie',items:[
   {i:'enzo/portrait-ocean.jpg',d:'Face à l’océan.'},
   {i:'enzo/portrait-micro.jpg',d:'Prise de parole, en lumière rouge.'},
+  {i:'enzo/portrait-falaise.jpg',d:'Au bord de la falaise, face à la mer.'},
   {i:'',d:'J’ai nagé pendant dix ans.',ph:'Photo à venir'},
   {i:'',d:'Mon quotidien, entre Bordeaux et La Rochelle.',ph:'Photos à venir'}]}
 ];
@@ -2088,7 +2095,7 @@ let cur=null,ix=0,card=null;
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function body(c,k){const it=c.items[k],n=c.items.length;
  return `<div class="pz-im">${it.i?`<img src="${A+it.i}" alt="" decoding="async" style="object-fit:${it.fit||'cover'};${it.fit?'background:#fff':''}">`:`<span class="pz-ph">${it.ph}</span>`}</div>
- <h2 class="pz-t">${c.t}</h2><p class="pz-d">${esc(it.d)}</p>
+ <h2 class="pz-t">${c.t}</h2><p class="pz-d">${esc(it.d)}</p>${c.cta?`<a class="pz-cta" href="${c.cta[1]}">${c.cta[0]} <span aria-hidden="true">→</span></a>`:''}
  <div class="pz-f"><span>${n>1?(k+1)+' / '+n:''}</span>${n>1?'<button type="button" class="pz-n">Suivante</button>':''}</div>
  <button type="button" class="pz-x" aria-label="Fermer la carte">Fermer ×</button>`}
 /* Images des cartes : chargées et décodées à l'avance (survol d'une icône, ou au repos une fois la gerbe sortie) pour que la carte arrive sans à-coup */
@@ -2111,7 +2118,7 @@ window.pzOpen=it=>{const k=its.indexOf(it);if(k<0)return;
  cur=k;ix=0;leave(card);
  card=document.createElement('article');card.className='pz-c';card.style.setProperty('--r',(k%2?2:-2)+'deg');
  card.innerHTML=body(CARDS[k],0);pz.appendChild(card);
- card.addEventListener('click',e=>{if(e.target.closest('.pz-x'))return pzClose();if(e.target.closest('.pz-n')){ix=(ix+1)%CARDS[cur].items.length;fill()}});
+ card.addEventListener('click',e=>{if(e.target.closest('.pz-cta')){pzClose();return}if(e.target.closest('.pz-x'))return pzClose();if(e.target.closest('.pz-n')){ix=(ix+1)%CARDS[cur].items.length;fill()}});
  enter(card)};
 function fill(){if(!card)return;const c=card;
  if(RM){c.innerHTML=body(CARDS[cur],ix);return}
